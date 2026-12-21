@@ -13,6 +13,17 @@
 >
 > 📌 **v2.0.0 导演台版本**：自定义节点包，支持动态增删分镜头，git clone 即装即用。
 
+## 🧭 本仓库包含两条工作流
+
+| 工作流 | 文件 | 用途 | 文档 |
+|---|---|---|---|
+| **长视频导演台** v2.1.0 | [`minimax_h3_r2v_longvideo_v2.1.0.json`](minimax_h3_r2v_longvideo_v2.1.0.json) | 多分镜长视频、相机运镜、段间音频延续 | 本页下文 |
+| **动作迁移** v1.11 | [`workflows/minimax_h3_r2v_action_transfer_v1.11.json`](workflows/minimax_h3_r2v_action_transfer_v1.11.json) | 动作参考视频驱动人物、2× 超分、60fps 补帧 | [docs/action-transfer.md](docs/action-transfer.md) |
+
+两条工作流互不依赖，版本号各自演进（导演台 2.x / 动作迁移 1.x）。
+
+---
+
 ---
 
 ## ⚡ 速度对比
@@ -422,6 +433,134 @@ MiniMax-H3 的视频帧数必须符合 `17×k+5` 网格，导演台节点自动�
 
 ---
 
+## 🎞️ 动作迁移工作流（v1.11）
+
+一段**动作参考视频** + 一张**人物参考图** → **10 秒 9:16 竖版短片**（默认 1088×1920 / 60fps）。
+
+动作来自实拍素材（节拍、惯性、重心都是真的），人物外观来自参考图（五官、发型、服饰、配饰 1:1 锁定），MiniMax-H3 Ref2VA 把两者合成后，再由 SeedVR2 放大 2 倍、RIFE 补到 60fps。
+
+### 演示
+
+<p align="center">
+  <a href="https://ironmanvincent.github.io/comfyui-minimax-h3-r2v-longvideo/assets/examples/action_transfer_demo.mp4" target="_blank">
+    <img src="assets/examples/action_transfer_demo_poster.jpg" alt="点击播放动作迁移演示" width="300" style="border-radius: 8px; border: 2px solid #e1e4e8;">
+  </a>
+</p>
+
+| 素材 | 文件 | 说明 |
+|---|---|---|
+| 演示成片 | [`assets/examples/action_transfer_demo.mp4`](assets/examples/action_transfer_demo.mp4) | 1088×1920 / 60fps / 594 帧 / 9.9s / 8.5MB，四开关全开产出 |
+| 动作参考视频（白模） | [`assets/examples/reference_motion.mp4`](assets/examples/reference_motion.mp4) | 352×640 / 24fps / 230 帧 / 9.6s / 911KB，纯深度灰度图，无人物可识别信息，可直接下载复现 |
+| 演示海报 | `assets/examples/action_transfer_demo_poster.jpg` | 演示首帧（半身裁剪） |
+
+复现三步：白模视频是现成的 → 把 `reference_motion.mp4` 放进 `ComfyUI/input/`，节点 1 选中它；节点 3 选你自己的人像参考图（任意 720P–1080P 竖版）；节点 60 选一段带音乐的 10 秒视频作为节拍参考（也可关掉 `SW_AUD` 走模型自生成）。四个开关保持默认，点运行即可得到同规格成片。
+
+```mermaid
+flowchart LR
+  A["人物参考图<br/>（任意 720P-1080P）"] --> D
+  B["动作参考视频<br/>（建议 352×640 / 24fps）"] --> D
+  C["参考音轨"] --> D
+  D["① H3 Ref2VA 一采<br/>544×960 · 243 帧 · 24fps · 8 步"] --> E
+  E["② SeedVR2 3B ×2<br/>1088×1920"] --> F
+  F["③ RIFE 4.26 heavy ×5<br/>60fps · 594 帧"] --> G["④ 合音频<br/>输出 mp4"]
+```
+
+### 四段流水线
+
+| 段 | 作用 | 关键参数 |
+|---|---|---|
+| ① 一采 | H3 Ref2VA 参考生视频 | 544×960 · 243 帧 · 24fps · 8 步 · Turbo LoRA v4 |
+| ② 超分 | SeedVR2 3B ×2 → 1088×1920 | denoise 0.25 · chunk 25 · overlap 1 · adain |
+| ③ 补帧 | RIFE 4.26 heavy ×5 → 60fps | 9 段 × 27 帧 → 594 帧 |
+| ④ 音频 | 原声覆盖 / 模型自生成 | 有效开关 = `SW_REF AND SW_AUD` |
+
+### 四个开关（默认全开，可任意拆分）
+
+| 开关 | true | false |
+|---|---|---|
+| `SW_REF` 参考视频 | 参考视频锁动作 + 参考音轨 | 纯参考图 + 提示词生成 |
+| `SW_SUP` 超分 | 1088×1920 | 544×960 |
+| `SW_INT` 插帧 | 60fps | 24fps |
+| `SW_AUD` 原声 | 参考音轨 | 模型自生成音轨 |
+
+### 适用性与特点
+
+- ✅ 动作复用 + 换人物：舞蹈、镜头表演、走位都能迁移，节拍与动线跟随参考视频
+- ✅ 单图出片：关掉 `SW_REF` 就是一个「一张图 + 提示词」的竖版表演短片生成器
+- ✅ 提示词通配：外观只写「以 `<Picture 1>` 为准」，不写死发型服饰，换参考图不用改提示词
+- ✅ 提示词内置去 AI 感写法：真人实拍质感、解剖与惯性、按拍点的脸部表演
+- ⚠️ 构图由参考视频决定（腰部以上中近景），全身动作需改景别与白模尺寸
+- ❌ 不支持多人、多镜头、> 12 秒长视频（长视频请用导演台工作流）
+
+### 快速开始
+
+1. 参考图放 `input/`，在节点 3 选择（工作流默认留空）
+2. 动作参考视频放 `input/`，节点 1 选择（仓库 `assets/examples/reference_motion.mp4` 就是本文档演示用的白模，可直接下载）；**建议先降到 352×640 / 24fps**，否则视觉编码器采帧会撑爆 8GB 显存：
+   ```bash
+   ffmpeg -i your_motion.mp4 -vf "fps=24,scale=352:640:flags=lanczos" -an -c:v libx264 -crf 16 reference_motion.mp4
+   ```
+3. 提示词二选一（节点 4 有参考版 / 节点 210 无参考版），标签必须与实际接线一致
+4. 右上开关区按需切换，点运行
+
+### 实测耗时（RTX 5060 8GB，243 帧 / 10 秒）
+
+| 组合 | 耗时 | 输出 |
+|---|---|---|
+| 四开关全开（v1.11，当前版本） | 34m13s | 1088×1920 / 60fps |
+| 四开关全开（v1.1） | 34m15s | 1088×1920 / 60fps |
+| 动作迁移 + 超分 | 1023s | 1088×1920 / 24fps |
+| 动作迁移 + 补帧 | 1085s | 544×960 / 60fps |
+| 动作迁移直出 | 1065s | 544×960 / 24fps |
+| 提示词直出 + 补帧 | 75s（一采命中缓存） | 544×960 / 60fps |
+
+一采约占全链一半、超分约三分之一、补帧几分钟。完整数据与优化记录见 [docs/action-transfer.md](docs/action-transfer.md)。
+
+### 与导演台工作流的区别
+
+| | 动作迁移 v1.11 | 长视频导演台 v2.1.0 |
+|---|---|---|
+| 输入 | 参考图 + 动作参考视频 + 音轨 | 参考图 ×3 + 分镜提示词 |
+| 时长 | 单镜 10 秒 | 多段拼接，可到 15 秒以上 |
+| 动作来源 | 参考视频（真实动作） | 提示词描述 |
+| 后处理 | 内建 2× 超分 + 60fps 补帧 | 无（可选另接） |
+| 依赖 | Turbo LoRA + SeedVR2 + RIFE | 导演台自定义节点 |
+
+### 常见问题
+
+<details>
+<summary>为什么一定要把参考视频降到 352×640？</summary>
+
+H3 的视觉编码器会按 2fps 抽帧编码参考视频。1920 宽的原片在 10 秒里会编出约 2.4 万个 token，8GB 卡直接 OOM；降到 352×640 后约 5500 个 token，动作轨迹不变，显存占用降到可跑范围。
+</details>
+
+<details>
+<summary>成片里人物的表情、闭眼、手挡脸跟参考视频一模一样，能改吗？</summary>
+
+参考视频的动作轨迹优先级高于提示词。这类画面来自参考素材本身，提示词只能微调不能覆写。需要完全自由表演时关掉 `SW_REF`，用提示词直出。
+</details>
+
+<details>
+<summary>为什么补帧后时长比设置短一点？</summary>
+
+分块补帧在段边界不插值，594 帧 ÷ 60fps ≈ 9.89 秒，源片 10.125 秒，差约 0.23 秒。属正常损耗。
+</details>
+
+<details>
+<summary>超分后脸部怎么反而比 544×960 直出略软？</summary>
+
+SeedVR2 走 int8 + 25 帧分块，锐度会有约 10% 的损失。可以把超分段的 denoise 从 0.25 提到 0.3–0.35 做 A/B，或用后处理补锐化。
+</details>
+
+<details>
+<summary>能不能做全身、多人、更长时长？</summary>
+
+可以扩，但要改结构：全身需改白模尺寸与景别提示词（参考图留白要够）；多人属于 H3 单主体约束之外，需另做；超过 12 秒请改用导演台工作流做多段拼接。
+</details>
+
+---
+
+---
+
 ## 🗺️ 开发路线图
 
 ### 已完成
@@ -494,6 +633,9 @@ MiniMax-H3 的视频帧数必须符合 `17×k+5` 网格，导演台节点自动�
 - [Comfy-Org/MiniMax-H3](https://huggingface.co/Comfy-Org/MiniMax-H3) — 官方模型权重
 - [pythongosssss/ComfyUI-Custom-Scripts](https://github.com/pythongosssss/ComfyUI-Custom-Scripts) — 工具节点
 - [Kosinkadink/ComfyUI-VideoHelperSuite](https://github.com/Kosinkadink/ComfyUI-VideoHelperSuite) — VHS 视频拼接节点
+- [numz/ComfyUI-SeedVR2_VideoUpscaler](https://github.com/numz/ComfyUI-SeedVR2_VideoUpscaler) — SeedVR2 视频超分节点
+- [Fannovel16/ComfyUI-Frame-Interpolation](https://github.com/Fannovel16/ComfyUI-Frame-Interpolation) — RIFE 补帧节点
+- [yolain/ComfyUI-Easy-Use](https://github.com/yolain/ComfyUI-Easy-Use) — Loop 内索引换算节点
 
 ---
 
