@@ -1,6 +1,8 @@
 # 动作迁移工作流（白模视频 → 人物动作迁移 + 2× 超分 + 60fps 补帧）
 
-> 工作流文件：`workflows/minimax_h3_r2v_action_transfer_v1.11.json`
+> 返回项目主页：[README](../README.md)
+>
+> 工作流文件：[`workflows/minimax_h3_r2v_action_transfer_v1.11.json`](../workflows/minimax_h3_r2v_action_transfer_v1.11.json)
 > 适用模型：MiniMax-H3 Ref2VA（参考图生视频）+ SeedVR2 3B（超分）+ RIFE 4.26（补帧）
 > 与导演台（`minimax_h3_r2v_longvideo_v2.x`）是**两条独立工作流**，互不依赖、版本号各自演进。
 
