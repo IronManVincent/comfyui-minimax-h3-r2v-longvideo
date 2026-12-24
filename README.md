@@ -4,6 +4,7 @@
 ![Platform](https://img.shields.io/badge/Platform-ComfyUI-blue)
 ![Model](https://img.shields.io/badge/MiniMax--H3-orange)
 ![Version](https://img.shields.io/badge/Version-v2.1.0-purple)
+![Portrait](https://img.shields.io/badge/Portrait%20Photo%20Enhance-v0.12-orange)
 ![GPU](https://img.shields.io/badge/GPU-RTX%205060%208GB-red)
 ![Custom Node](https://img.shields.io/badge/Custom%20Node-✅%20即装即用-brightgreen)
 
@@ -13,14 +14,15 @@
 >
 > 📌 **v2.0.0 导演台版本**：自定义节点包，支持动态增删分镜头，git clone 即装即用。
 
-## 🧭 本仓库包含两条工作流
+## 🧭 本仓库包含三条工作流
 
 | 工作流 | 文件 | 用途 | 文档 |
 |---|---|---|---|
 | **长视频导演台** v2.1.0 | [`minimax_h3_r2v_longvideo_v2.1.0.json`](minimax_h3_r2v_longvideo_v2.1.0.json) | 多分镜长视频、相机运镜、段间音频延续 | 本页下文 |
 | **动作迁移** v1.11 | [`workflows/minimax_h3_r2v_action_transfer_v1.11.json`](workflows/minimax_h3_r2v_action_transfer_v1.11.json) | 动作参考视频驱动人物、2× 超分、60fps 补帧 | [docs/action-transfer.md](docs/action-transfer.md) |
+| **人像后期** v0.12 | [`workflows/portrait_photo_enhance_v0.12.json`](workflows/portrait_photo_enhance_v0.12.json) | 原图受控重绘、氛围感水光妆、单反虚化、全图 4K 细节 | [docs/portrait-photo-enhance.md](docs/portrait-photo-enhance.md) |
 
-两条工作流互不依赖，版本号各自演进（导演台 2.x / 动作迁移 1.x）。
+三条工作流互不依赖，版本号各自演进（导演台 2.x / 动作迁移 1.x / 人像后期 0.12）。
 
 ---
 
@@ -558,6 +560,144 @@ SeedVR2 走 int8 + 25 帧分块，锐度会有约 10% 的损失。可以把超�
 </details>
 
 ---
+
+## 🖼️ 人像后期工作流（v0.12）
+
+一张普通人像照片输入，**保留原有五官、妆容、服饰、配饰与背景**，在原有基础上做适度重绘美化、氛围感水光妆、单反浅景深虚化与全图 4K 真实细节重建。唯一默认风格为**氛围感水光妆**，输出 2160×3840 竖版 PNG。
+
+### 效果对比
+
+<p align="center">
+  <img src="assets/examples/photo_enhance/bright_before_after.jpg" alt="明亮场景处理前后对比" width="420">
+  &nbsp;&nbsp;
+  <img src="assets/examples/photo_enhance/dark_before_after.jpg" alt="暗光场景处理前后对比" width="420">
+</p>
+
+- **左：明亮场景**（窗边自然光）：自动走亮图保护分支，不把本来明亮的图洗白，保留米白开衫原色与织纹，同时匀净去黄、柔和窗边高光。
+- **右：暗光场景**（夜间街角）：自动走暗图提亮分支，脸部由暗沉提亮为通透白里透红，黑色大衣仍保持深色，夜景灯光柔化为散景。
+
+**1:1 细节对比（左：原图 2× 对齐；右：4K 输出原生 100%）**
+
+<p align="center">
+  <img src="assets/examples/photo_enhance/bright_details.jpg" alt="明亮场景1:1细节" width="100%">
+</p>
+
+<p align="center">
+  <img src="assets/examples/photo_enhance/dark_details.jpg" alt="暗光场景1:1细节" width="100%">
+</p>
+
+### 处理链路
+
+```mermaid
+flowchart LR
+  A["LoadImage 原图"] --> B["最大保留裁切V2<br/>1080×1920 只去白边"]
+  B --> C["Qwen2.1 受控适度重绘<br/>864×1536 / 24步 / cfg1"]
+  C --> D["受控融合<br/>重绘0.62 + 纹理0.55 + 眼周0.50"]
+  D --> E["高调瓷感调色<br/>auto_exposure 亮度自适应"]
+  E --> F["氛围感水光妆层<br/>唯一固定风格"]
+  F --> G["单反背景虚化<br/>人像分割 + 多半径散景"]
+  G --> H["Lanczos 4K 底图"]
+  G --> I["RealESRGAN 4× 细节层"]
+  H --> J["全图4K真实细节重建"]
+  I --> J
+  J --> K["SaveImage 4K PNG"]
+  J --> L["PE 瓷感双目标质检"]
+```
+
+### 原有元素优先（红线）
+
+| 对象 | 处理原则 |
+|---|---|
+| 人物五官 / 身份 | 锁定原图骨相、五官比例、表情与妆容风格，不换脸、不液化、不瘦脸 |
+| 眼睛 | 眼周保留 50% 原图；不重画瞳孔/虹膜颜色纹理，不放大眼睛、不漂白眼白 |
+| 皮肤 | 保留毛孔、细绒毛、细纹与轻微不均匀；低磨皮，不做塑料蛋壳脸 |
+| 服饰 | 保留原始版型、颜色与面料；白色/浅色不会变成奶油白，只增强织纹质感 |
+| 配饰 / 背景 | 不新增、不替换、不删除；背景只做自然浅景深虚化 |
+| 亮度 | 按参考图原有曝光自适应：暗图提亮，亮图接近零提亮 + 高光软肩 |
+
+### 关键参数（默认通用档）
+
+| 阶段 | 默认参数 |
+|---|---|
+| 最大保留裁切 V2 | 1080×1920；只去白边、不补边；`left_trim_percent=0` |
+| Qwen-Image 2.1 受控重绘 | 864×1536 预缩放、24 步、cfg=1.0、euler/simple、denoise=1.0、seed=20261223 |
+| 受控融合 | 重绘 0.62、纹理回叠 0.55、眼周保留 0.50 |
+| 高调瓷感调色（自适应） | 暗图 EV+0.24 / gamma 1.08 / 去黄 3.3 / 肤色 +4.0；亮图自动降到 EV+0.03 / gamma 1.00 / 柔光 1% / 肤色 +1.5 |
+| 氛围感水光妆 | 水光 0.65、腮红 0.55、唇釉 0.60 |
+| 单反背景虚化 | 强度 48、边缘羽化 3.0、高光增强 0.08 |
+| 全图 4K 细节重建 | 全图 L 细节 0.82、皮肤比例 0.78、色度混入 0.12 |
+| 自动质检 | `auto_exposure=true`，亮图/暗图两套阈值，仅作预警 |
+
+### 实测性能开销（RTX 5060 8GB）
+
+| 场景 | 输入 → 输出 | 全链耗时 | 峰值显存 | 平均 GPU 利用率 | 输出大小 |
+|---|---|---:|---:|---:|---:|
+| 明亮场景 | 1088×1920 → 2160×3840 | 105.3s | 7395 MiB / 8151 MiB | 78.6% | 7.75 MB |
+| 暗光场景 | 1088×1920 → 2160×3840 | 101.0s | 7437 MiB / 8151 MiB | 82.0% | 6.45 MB |
+
+| 效果指标 | 明亮场景 | 暗光场景 |
+|---|---:|---:|
+| 全局平均亮度 L（0–255） | 145.8 → 155.2 | 20.5 → 28.7 |
+| 高光 ≥245 像素占比 | 8.47% → 8.31%（未增加） | 0.65% → 0.52%（未增加） |
+| 皮肤 L（质检节点口径） | 149.7 → 160.6（+10.9） | 63.7 → 138.6（+74.9） |
+| 皮肤去黄（LAB b 降低） | 4.5 | 2.0 |
+| 皮肤纹理保留比 | 0.87 | 1.29 |
+| 眼部细节能量 | 1.05 | 1.39 |
+| 眼部色度偏移 Δ(a,b) | 2.73 | 3.21 |
+
+> 8GB 显存可跑单张，峰值约 7.4GB；首次运行含模型加载时间。完整说明见 [docs/portrait-photo-enhance.md](docs/portrait-photo-enhance.md)。
+
+### 安装与使用
+
+工作流文件：[`workflows/portrait_photo_enhance_v0.12.json`](workflows/portrait_photo_enhance_v0.12.json)；自定义节点：[`custom_nodes/ComfyUI-PhotoEnhancePost`](custom_nodes/ComfyUI-PhotoEnhancePost/README.md)。
+
+```bash
+# 1. 复制自定义节点到 ComfyUI
+cp -r custom_nodes/ComfyUI-PhotoEnhancePost ComfyUI/custom_nodes/
+pip install -r ComfyUI/custom_nodes/ComfyUI-PhotoEnhancePost/requirements.txt
+# 2. 重启 ComfyUI，拖入 workflows/portrait_photo_enhance_v0.12.json
+# 3. 在节点 10 LoadImage 选择照片（默认留空），保持 auto_exposure=true，运行
+```
+
+模型：Qwen-Image 2.1 int8 UNet `qwen_image_2.1_int8_convrot.safetensors`、Qwen3VL 8B int8 CLIP `qwen3vl_8b_int8_convrot.safetensors`、Qwen VAE `qwen_image_2.1_vae_bf16.safetensors`、`RealESRGAN_x4plus.safetensors`。4K 原始测试输出与对比图见 GitHub Release `portrait-v0.12`。
+
+### 常见问题
+
+<details>
+<summary>为什么我的亮图看起来没有被明显提亮？</summary>
+
+工作流默认开启 `auto_exposure=true`。原图本身曝光充足时自动接近零提亮并做高光软肩，只做匀净、去黄和细节增强，避免把亮图洗白过曝；暗图/夜景才会走完整提亮分支。
+</details>
+
+<details>
+<summary>它会不会把白色衣服改成奶油白，或者换背景、加配饰？</summary>
+
+不会。Qwen 提示词以原图为唯一事实来源，明确锁定服饰款式、颜色、面料、配饰与背景；受控融合保留大量原图结构与高频纹理。若发现个别模型发散，可降低 `repaint_strength`（如 0.62→0.58）或提高 `texture_restore`。
+</details>
+
+<details>
+<summary>为什么说是全图 4K 真实细节，而不是只锐化眼睛？</summary>
+
+`PE_Global4KDetail` 把 RealESRGAN 的亮度细节层与 Lanczos 色度/结构锚定在全图融合，所有像素都参与：全图 L 细节 0.82、皮肤区 0.64、色度混入 0.12。眼睛、发丝、面料、皮肤和背景都会提升清晰度，同时保护眼妆和服饰原色，避免假超分和局部过锐。
+</details>
+
+<details>
+<summary>自动质检报告不通过 / 有预警怎么办？</summary>
+
+质检节点只作自动预警。先看是不是亮图大光比、逆光或夜景强光源导致高光分位/眼部高频结构波动；再在未压缩 PNG 上 1:1 复核双眼皮、睫毛、虹膜、皮肤纹理与面料。必要时按 `docs/portrait-photo-enhance.md` 的调参速查微调。
+</details>
+
+<details>
+<summary>8GB 显存能跑吗？大概多久？</summary>
+
+可以，RTX 5060 8GB 实测两张均为 101–105 秒，峰值显存约 7.4GB / 8.15GB。建议单任务运行并关闭其他占显存程序；首次运行需加模型加载时间。
+</details>
+
+<details>
+<summary>原图左侧有路人怎么处理？</summary>
+
+在节点 11 设置 `left_trim_percent`（源图宽度百分比，例如 25.8 表示裁掉左侧 25.8%）；只去白边时保持 0。
+</details>
 
 ---
 

@@ -1,0 +1,2105 @@
+{
+  "id": "fe8d7b41-1b4d-48a7-94bc-794f0087a94a",
+  "revision": 0,
+  "last_node_id": 101,
+  "last_link_id": 32,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "MarkdownNote",
+      "pos": [
+        80,
+        60
+      ],
+      "size": [
+        760,
+        620
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Note: 人像后期·氛围感水光妆·自适应亮度·全图4K真实细节重建 v0.12",
+      "properties": {},
+      "widgets_values": [
+        "## 人像后期 · 氛围感水光妆 · 自适应亮度 · 全图 4K 真实细节重建 v0.12\n**定位**：把一张普通人像照片，在保留原有五官、妆容、服饰与背景的前提下，做适度重绘美化、氛围感水光妆、单反背景虚化和全图 4K 真实细节重建。\n**唯一默认风格**：氛围感水光妆（无预设切换）。\n\n### 主流程\n`LoadImage → 最大保留裁切V2 → Qwen2.1 本地受控适度重绘（864）→ PE 受控融合 → PE 高调瓷感调色（auto_exposure）→ PE 氛围感水光妆层 → PE 单反背景虚化 → Lanczos 4K 底图 + RealESRGAN 细节层 → PE 全图4K真实细节重建 → SaveImage + PE 瓷感双目标质检`\n\n### 核心特性\n1. **参考图亮度自适应**（节点 40/100 `auto_exposure=true`）：原图偏暗（夜景、室内暗光）自动提亮、提肤色、去黄；原图本来明亮时接近零提亮并加高光软肩，避免洗白、过曝。\n2. **原有元素优先**：Qwen 提示词以原图为唯一事实来源，锁定人物、五官、服饰、配饰、背景；服饰保留原始版型、颜色、面料，只增强织纹与质感，禁止把白色改成奶油白、换装、换背景、新增配饰或文字。\n3. **保护眼睛与皮肤纹理**：眼周保留 50% 原图；保留毛孔、细绒毛与轻微肤色不均；不液化、不瘦脸、不放大眼睛、不改虹膜颜色、不漂白眼白。\n4. **全图 4K 真实细节**：不是只锐化眼睛。RealESRGAN 细节层与 Lanczos 色度/结构锚定在全图融合：全图 L 细节 0.82、皮肤区 0.64、色度混入 0.12，提升发丝、面料、皮肤、背景整体清晰度，同时保护眼妆与服饰原色。\n5. **单反背景虚化**：MediaPipe 人像分割保护主体，背景多半径散景 + 高光柔化，主体边缘羽化。\n\n### 安装与模型\n- 自定义节点：将本仓库 `custom_nodes/ComfyUI-PhotoEnhancePost` 复制到 `ComfyUI/custom_nodes/`，重启 ComfyUI。依赖：`torch, numpy, Pillow, mediapipe, opencv-python, scikit-image`（通常随 ComfyUI 环境已安装）。\n- 模型：Qwen-Image 2.1 int8 UNet `qwen_image_2.1_int8_convrot.safetensors`、Qwen3VL 8B int8 CLIP `qwen3vl_8b_int8_convrot.safetensors`、Qwen-Image 2.1 VAE `qwen_image_2.1_vae_bf16.safetensors`、`RealESRGAN_x4plus.safetensors`，放入 ComfyUI 对应模型目录。\n- 首次使用：在节点 10 选择自己的照片；参考图仅本地处理，不上传网络。\n\n### 关键默认参数\n- **裁切 V2（11）**：1080×1920，只去白边，不补边、不额外放大；`left_trim_percent=0`（左侧确有旁人时再手动调）。\n- **Qwen2.1（23/24）**：864×1536 预缩放，steps=24，cfg=1.0，euler/simple，denoise=1.0，seed=20261223。\n- **受控融合（30）**：重绘强度 0.62 / 纹理回叠 0.55 / 眼周保留 0.50。\n- **高调瓷感（40，自适应）**：暗图 EV+0.24、gamma 1.08、柔光 0.035、肤色 +4.0、去黄 3.3、红润 1.2、腮红 2.0、纹理回叠 1.0；亮图自动降到 EV+0.03、gamma 1.00、柔光 1.0%、肤色 +1.5。\n- **氛围感水光妆（45）**：水光 0.65 / 腮红 0.55 / 唇釉 0.60。\n- **单反背景虚化（50）**：强度 48 / 边缘羽化 3.0 / 高光增强 0.08。\n- **全图 4K 细节（80）**：全图 L 细节 0.82 / 皮肤比例 0.78 / 色度 0.12。\n- **质检（100）**：`auto_exposure=true`，暗图/亮图两套阈值；仅作自动预警，最终请在未压缩 PNG 上 1:1 复核。\n\n### 实测性能（RTX 5060 8GB，1088×1920 → 2160×3840）\n| 场景 | 耗时 | 峰值显存 | 平均 GPU 利用率 |\n|---|---:|---:|---:|\n| 明亮场景 | 105.3s | 7395 MiB / 8151 MiB | 78.6% |\n| 暗光场景 | 101.0s | 7437 MiB / 8151 MiB | 82.0% |\n\n### 红线\n- 不智能扩图、不生成补边、不换装换色、不换背景、不新增元素；不磨皮成蛋壳脸、不液化；眼睛瞳色、虹膜、眼神光不重绘；隐私照片仅本地处理保存。\n- 完整说明、效果对比与复现方式：`docs/portrait-photo-enhance.md`；公开示例：`assets/examples/photo_enhance/`。"
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 2,
+      "type": "MarkdownNote",
+      "pos": [
+        880,
+        60
+      ],
+      "size": [
+        760,
+        620
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Note: 调参速查（唯一风格：氛围感水光妆）",
+      "properties": {},
+      "widgets_values": [
+        "## 调参速查与 FAQ（唯一风格：氛围感水光妆）\n- **亮度自适应默认开启**：节点 40/100 `auto_exposure=true`。暗图保留完整提亮；原图本身较亮时自动接近零提亮并做高光软肩。不要把节点 40 的 EV 当成所有图通用固定值。\n- **风格固定**：本工作流只有氛围感水光妆一种风格，没有 A/B 预设切换；所有参数只做幅度微调。\n- **氛围妆太浓 / 太湿亮**：先降 `dewy_strength 0.65→0.50`、`blush_strength 0.55→0.40` 或 `lip_gloss_strength 0.60→0.45`；不要动受控融合与瓷感调色。\n- **4K 细节仍不够清晰**：先提高节点 80 `detail_strength 0.82→0.88`；皮肤敏感则同步 `skin_detail_scale 0.78→0.70`；`chroma_mix` 保持 ≤0.15，防服饰与眼妆偏色。\n- **磨皮 / 塑料感偏重**：提高 `texture_restore 0.55→0.62`，或降 `repaint_strength 0.62→0.58`；不要靠加锐化解决。\n- **眼睛过锐 / 假**：提高 `eye_keep_strength 0.50→0.58`，或降低 `repaint_strength`。\n- **背景虚化太强 / 主体边缘发虚**：降低 `bokeh_strength 48→42`，或提高 `edge_feather 3.0→4.0`。\n- **原图两侧有旁人**：手动设 `left_trim_percent` 或右裁比例；只去白边保持 0。\n\n### 质检与排错\n- 质检皮肤纹理 <0.55 提示磨皮风险；眼部高频结构 <0.82 提示眼睛可能被明显重绘，请在未压缩 PNG 上 1:1 人工复核。自动报告是预警，不替代目检。\n- 输出不是 2160×3840：检查节点 11 目标尺寸与节点 60/72 的 4K 尺寸是否被改动，且确认 RealESRGAN 模型已加载。\n- 显存不足：关闭其他占显存程序；8GB 卡请保持默认 int8 模型、864 预缩放与 24 步，不要同时放大输入图。\n- 妆容层没有生效：确认节点 45 已连接、输入人脸清晰可见；日志会区分未检测到人脸与蒙版异常。\n- 照片发灰 / 过曝：确认节点 40/100 的 `auto_exposure` 为 `true`；若原图高光已严重溢出，先降低节点 40 的提亮上限或换曝光正常的原图。\n- 隐私：本工作流不联网上传图片；输出目录仅在本机，发布到网络前请自行确认隐私与授权。\n\n布局说明：画布按「阶段分组自上而下、阶段内自左向右、同行中线对齐、列距 120 / 行距 60 / 分组间距 160」排布；说明区独立在顶部。"
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 10,
+      "type": "LoadImage",
+      "pos": [
+        160,
+        960
+      ],
+      "size": [
+        340,
+        360
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "COMBO",
+          "widget": {
+            "name": "image"
+          },
+          "link": null
+        },
+        {
+          "name": "upload",
+          "type": "IMAGEUPLOAD",
+          "widget": {
+            "name": "upload"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            1
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "title": "输入原图（本地处理，不上传）",
+      "widgets_values": [
+        "",
+        "image"
+      ],
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 11,
+      "type": "PE_ReframeCenterCropV2",
+      "pos": [
+        620,
+        880
+      ],
+      "size": [
+        460,
+        560
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 1
+        },
+        {
+          "name": "target_width",
+          "type": "INT",
+          "widget": {
+            "name": "target_width"
+          },
+          "link": null
+        },
+        {
+          "name": "target_height",
+          "type": "INT",
+          "widget": {
+            "name": "target_height"
+          },
+          "link": null
+        },
+        {
+          "name": "trim_blank_borders",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "trim_blank_borders"
+          },
+          "link": null
+        },
+        {
+          "name": "blank_luma_threshold",
+          "type": "INT",
+          "widget": {
+            "name": "blank_luma_threshold"
+          },
+          "link": null
+        },
+        {
+          "name": "blank_chroma_tolerance",
+          "type": "INT",
+          "widget": {
+            "name": "blank_chroma_tolerance"
+          },
+          "link": null
+        },
+        {
+          "name": "blank_line_ratio",
+          "type": "FLOAT",
+          "widget": {
+            "name": "blank_line_ratio"
+          },
+          "link": null
+        },
+        {
+          "name": "left_trim_percent",
+          "type": "FLOAT",
+          "widget": {
+            "name": "left_trim_percent"
+          },
+          "link": null
+        },
+        {
+          "name": "center_deadzone",
+          "type": "FLOAT",
+          "widget": {
+            "name": "center_deadzone"
+          },
+          "link": null
+        },
+        {
+          "name": "center_x_override",
+          "type": "FLOAT",
+          "widget": {
+            "name": "center_x_override"
+          },
+          "link": null
+        },
+        {
+          "name": "face_confidence",
+          "type": "FLOAT",
+          "widget": {
+            "name": "face_confidence"
+          },
+          "link": null
+        },
+        {
+          "name": "fallback_center",
+          "type": "FLOAT",
+          "widget": {
+            "name": "fallback_center"
+          },
+          "link": null
+        },
+        {
+          "name": "vertical_anchor",
+          "type": "COMBO",
+          "widget": {
+            "name": "vertical_anchor"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "最大保留居中裁切",
+          "type": "IMAGE",
+          "links": [
+            3,
+            13,
+            30
+          ]
+        },
+        {
+          "name": "裁切决策信息",
+          "type": "STRING",
+          "links": [
+            2
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PE_ReframeCenterCropV2"
+      },
+      "title": "PE 最大保留裁切V2（只去白边 / 不额外放大）",
+      "widgets_values": [
+        1080,
+        1920,
+        true,
+        238,
+        18,
+        0.95,
+        0.0,
+        0.03,
+        0.0,
+        0.35,
+        0.5,
+        "top"
+      ],
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 12,
+      "type": "ShowText|pysssss",
+      "pos": [
+        1140,
+        980
+      ],
+      "size": [
+        440,
+        360
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "link": 2
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ShowText|pysssss"
+      },
+      "title": "裁切决策日志",
+      "color": "#333",
+      "bgcolor": "#444"
+    },
+    {
+      "id": 26,
+      "type": "ImageScale",
+      "pos": [
+        1480,
+        1880
+      ],
+      "size": [
+        360,
+        160
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 3
+        },
+        {
+          "name": "upscale_method",
+          "type": "COMBO",
+          "widget": {
+            "name": "upscale_method"
+          },
+          "link": null
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "widget": {
+            "name": "width"
+          },
+          "link": null
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "widget": {
+            "name": "height"
+          },
+          "link": null
+        },
+        {
+          "name": "crop",
+          "type": "COMBO",
+          "widget": {
+            "name": "crop"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            4
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageScale"
+      },
+      "title": "Qwen 工作输入预缩放 864×1536（Lanczos）",
+      "widgets_values": [
+        "lanczos",
+        864,
+        1536,
+        "disabled"
+      ],
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 20,
+      "type": "UNETLoader",
+      "pos": [
+        160,
+        1900
+      ],
+      "size": [
+        400,
+        120
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "unet_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "unet_name"
+          },
+          "link": null
+        },
+        {
+          "name": "weight_dtype",
+          "type": "COMBO",
+          "widget": {
+            "name": "weight_dtype"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            5
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "UNETLoader"
+      },
+      "title": "Qwen2.1 UNET（int8_convrot 本地）",
+      "widgets_values": [
+        "qwen_image_2.1_int8_convrot.safetensors",
+        "default"
+      ],
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 21,
+      "type": "CLIPLoader",
+      "pos": [
+        600,
+        1900
+      ],
+      "size": [
+        420,
+        120
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "clip_name"
+          },
+          "link": null
+        },
+        {
+          "name": "type",
+          "type": "COMBO",
+          "widget": {
+            "name": "type"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            6
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPLoader"
+      },
+      "title": "Qwen3VL 8B CLIP（本地）",
+      "widgets_values": [
+        "qwen3vl_8b_int8_convrot.safetensors",
+        "qwen_image"
+      ],
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 22,
+      "type": "VAELoader",
+      "pos": [
+        1060,
+        1900
+      ],
+      "size": [
+        380,
+        120
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "vae_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "vae_name"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            7,
+            12
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAELoader"
+      },
+      "title": "Qwen2.1 VAE（本地）",
+      "widgets_values": [
+        "qwen_image_2.1_vae_bf16.safetensors"
+      ],
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 23,
+      "type": "TextEncodeQwenImage21",
+      "pos": [
+        1880,
+        1880
+      ],
+      "size": [
+        600,
+        720
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 6
+        },
+        {
+          "name": "prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "prompt"
+          },
+          "link": null
+        },
+        {
+          "name": "negative_prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "negative_prompt"
+          },
+          "link": null
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 7
+        },
+        {
+          "name": "resolution",
+          "type": "INT",
+          "widget": {
+            "name": "resolution"
+          },
+          "link": null
+        },
+        {
+          "name": "images.image_1",
+          "type": "IMAGE",
+          "link": 4
+        }
+      ],
+      "outputs": [
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "links": [
+            8
+          ]
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "links": [
+            9
+          ]
+        },
+        {
+          "name": "latent",
+          "type": "LATENT",
+          "links": [
+            10
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "TextEncodeQwenImage21"
+      },
+      "title": "Qwen2.1 受控美化重绘提示词（原图所有元素唯一依据，resolution=0沿用864输入）",
+      "widgets_values": [
+        "以<image1>为唯一事实来源，做克制的真实人像后期美化重绘，只提升照片质感，不重新设计画面。严格保留<image1>的人物身份、五官形状比例、脸型骨相、表情、肤色底调、唇形、手姿手势、身材比例、发型发色发际线与卷度、所有发饰头饰、服饰的原有款式版型颜色图案、所有配饰，以及背景里已有的景物、招牌、灯光、文字、构件的位置、数量、颜色和整体构图机位；所有对象一律在原有基础上优化，不改变、不替换、不新增、不删除。\n画面与质感：减轻手机夜景噪点与压缩涂抹，让发丝根根分明有自然光泽、眼睛清晰但不过锐、服饰原有面料的织纹绒毛纹理与图案更清楚、颜色保持原样不偏色；背景仅做自然浅景深柔化，把原有灯光柔和化开成真实镜头散景，不新增任何灯珠、光斑、物体或文字。\n瓷感肌肤：先判断<image1>原有曝光——原图偏暗才在原肤色底调上自然提亮、匀净、减轻暗沉蜡黄，呈现白里透红、通透柔润的瓷感；原图曝光已充足或偏亮时保持原有亮度，不再整体提亮，只做克制匀净与局部去黄，肤色不过白不惨白，脸颈手肤色协调，背景不泛白不过曝；保留细小毛孔、细软绒毛、细纹与自然轻微不均匀，克制低磨皮，不做塑料光滑蛋壳脸；保留原有妆容风格，仅让妆面更干净清透，唇色自然红润、双颊淡粉。\n眼部红线：严格保持原有眼球虹膜颜色纹理、瞳孔大小、眼神光、有无美瞳与花纹边界、双眼皮褶、眼线、睫毛和眼妆形状，不重画、不替换、不放大眼睛、不漂白眼白。\n收束：保持真实手机/相机摄影质感，不塑料、不蜡像、不3D、不油画；不改变脸型五官比例，不瘦脸瘦身、不液化、不换装、不改衣服颜色为其他颜色、不换背景；不新增人物、饰品、衣料、文字、logo或水印。",
+        "换脸,换人,改变五官比例,换装,改变服饰颜色,把白色改成奶油色,换背景,新增人物,新增饰品,新增衣料,磨皮塑料脸,过度美颜,蛋壳肌,蜡像感,3D渲染,油画感,眼睛重绘,改变虹膜颜色,大眼特效,过曝,死白,泛白,曝光过度,高光溢出,文字,水印,logo,低清晰度",
+        0
+      ],
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 24,
+      "type": "KSampler",
+      "pos": [
+        2600,
+        1880
+      ],
+      "size": [
+        420,
+        480
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 5
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 8
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 9
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 10
+        },
+        {
+          "name": "seed",
+          "type": "INT",
+          "widget": {
+            "name": "seed"
+          },
+          "link": null
+        },
+        {
+          "name": "control_after_generate",
+          "type": "COMBO",
+          "widget": {
+            "name": "control_after_generate"
+          },
+          "link": null
+        },
+        {
+          "name": "steps",
+          "type": "INT",
+          "widget": {
+            "name": "steps"
+          },
+          "link": null
+        },
+        {
+          "name": "cfg",
+          "type": "FLOAT",
+          "widget": {
+            "name": "cfg"
+          },
+          "link": null
+        },
+        {
+          "name": "sampler_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "sampler_name"
+          },
+          "link": null
+        },
+        {
+          "name": "scheduler",
+          "type": "COMBO",
+          "widget": {
+            "name": "scheduler"
+          },
+          "link": null
+        },
+        {
+          "name": "denoise",
+          "type": "FLOAT",
+          "widget": {
+            "name": "denoise"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            11
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "KSampler"
+      },
+      "title": "Qwen2.1 KSampler（steps24 cfg1 euler/simple）",
+      "widgets_values": [
+        20261223,
+        "fixed",
+        24,
+        1.0,
+        "euler",
+        "simple",
+        1.0
+      ],
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 25,
+      "type": "VAEDecode",
+      "pos": [
+        3140,
+        1900
+      ],
+      "size": [
+        360,
+        120
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 11
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 12
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            14
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEDecode"
+      },
+      "title": "Qwen2.1 VAE解码",
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 30,
+      "type": "PE_ControlledBeautyBlend",
+      "pos": [
+        160,
+        2880
+      ],
+      "size": [
+        500,
+        340
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "base_image",
+          "type": "IMAGE",
+          "link": 13
+        },
+        {
+          "name": "repaint_image",
+          "type": "IMAGE",
+          "link": 14
+        },
+        {
+          "name": "repaint_strength",
+          "type": "FLOAT",
+          "widget": {
+            "name": "repaint_strength"
+          },
+          "link": null
+        },
+        {
+          "name": "texture_restore",
+          "type": "FLOAT",
+          "widget": {
+            "name": "texture_restore"
+          },
+          "link": null
+        },
+        {
+          "name": "eye_keep_strength",
+          "type": "FLOAT",
+          "widget": {
+            "name": "eye_keep_strength"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "受控融合图像",
+          "type": "IMAGE",
+          "links": [
+            16
+          ]
+        },
+        {
+          "name": "融合信息",
+          "type": "STRING",
+          "links": [
+            15
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PE_ControlledBeautyBlend"
+      },
+      "title": "PE 受控融合（62%重绘+38%原图+高频回叠55%+眼周保留50%）",
+      "widgets_values": [
+        0.62,
+        0.55,
+        0.5
+      ],
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 31,
+      "type": "ShowText|pysssss",
+      "pos": [
+        700,
+        2880
+      ],
+      "size": [
+        620,
+        320
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "link": 15
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ShowText|pysssss"
+      },
+      "title": "受控融合日志",
+      "color": "#333",
+      "bgcolor": "#444"
+    },
+    {
+      "id": 40,
+      "type": "PE_CeramicGlowGrade",
+      "pos": [
+        160,
+        3380
+      ],
+      "size": [
+        520,
+        500
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 16
+        },
+        {
+          "name": "exposure_ev",
+          "type": "FLOAT",
+          "widget": {
+            "name": "exposure_ev"
+          },
+          "link": null
+        },
+        {
+          "name": "mid_gamma",
+          "type": "FLOAT",
+          "widget": {
+            "name": "mid_gamma"
+          },
+          "link": null
+        },
+        {
+          "name": "glow_strength",
+          "type": "FLOAT",
+          "widget": {
+            "name": "glow_strength"
+          },
+          "link": null
+        },
+        {
+          "name": "skin_brighten",
+          "type": "FLOAT",
+          "widget": {
+            "name": "skin_brighten"
+          },
+          "link": null
+        },
+        {
+          "name": "reduce_yellow",
+          "type": "FLOAT",
+          "widget": {
+            "name": "reduce_yellow"
+          },
+          "link": null
+        },
+        {
+          "name": "rosy",
+          "type": "FLOAT",
+          "widget": {
+            "name": "rosy"
+          },
+          "link": null
+        },
+        {
+          "name": "cheek_rosy",
+          "type": "FLOAT",
+          "widget": {
+            "name": "cheek_rosy"
+          },
+          "link": null
+        },
+        {
+          "name": "texture_restore",
+          "type": "FLOAT",
+          "widget": {
+            "name": "texture_restore"
+          },
+          "link": null
+        },
+        {
+          "name": "auto_exposure",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "auto_exposure"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "瓷感高调图像",
+          "type": "IMAGE",
+          "links": [
+            18
+          ]
+        },
+        {
+          "name": "瓷感调色信息",
+          "type": "STRING",
+          "links": [
+            17
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PE_CeramicGlowGrade"
+      },
+      "title": "PE 高调瓷感美化（自适应亮度：暗图提亮/亮图保曝光+高光软肩+肤色去黄增粉+纹理回叠）",
+      "widgets_values": [
+        0.24,
+        1.08,
+        0.035,
+        4.0,
+        3.3,
+        1.2,
+        2.0,
+        1.0,
+        true
+      ],
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 41,
+      "type": "ShowText|pysssss",
+      "pos": [
+        720,
+        3380
+      ],
+      "size": [
+        580,
+        360
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "link": 17
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ShowText|pysssss"
+      },
+      "title": "瓷感调色日志",
+      "color": "#333",
+      "bgcolor": "#444"
+    },
+    {
+      "id": 45,
+      "type": "PE_DewyMakeup",
+      "pos": [
+        1340,
+        3380
+      ],
+      "size": [
+        520,
+        480
+      ],
+      "flags": {},
+      "order": 16,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 18
+        },
+        {
+          "name": "dewy_strength",
+          "type": "FLOAT",
+          "widget": {
+            "name": "dewy_strength"
+          },
+          "link": null
+        },
+        {
+          "name": "blush_strength",
+          "type": "FLOAT",
+          "widget": {
+            "name": "blush_strength"
+          },
+          "link": null
+        },
+        {
+          "name": "lip_gloss_strength",
+          "type": "FLOAT",
+          "widget": {
+            "name": "lip_gloss_strength"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "氛围感水光妆图像",
+          "type": "IMAGE",
+          "links": [
+            20
+          ]
+        },
+        {
+          "name": "水光妆信息",
+          "type": "STRING",
+          "links": [
+            19
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PE_DewyMakeup"
+      },
+      "title": "PE 氛围感水光妆层（唯一固定：眼下粉晕+局部水光+珊瑚蜜桃水光唇）",
+      "widgets_values": [
+        0.65,
+        0.55,
+        0.6
+      ],
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 46,
+      "type": "ShowText|pysssss",
+      "pos": [
+        1900,
+        3380
+      ],
+      "size": [
+        600,
+        320
+      ],
+      "flags": {},
+      "order": 17,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "link": 19
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ShowText|pysssss"
+      },
+      "title": "氛围感水光妆日志",
+      "color": "#333",
+      "bgcolor": "#444"
+    },
+    {
+      "id": 50,
+      "type": "PE_BackgroundBokeh",
+      "pos": [
+        160,
+        4020
+      ],
+      "size": [
+        500,
+        320
+      ],
+      "flags": {},
+      "order": 18,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 20
+        },
+        {
+          "name": "bokeh_strength",
+          "type": "FLOAT",
+          "widget": {
+            "name": "bokeh_strength"
+          },
+          "link": null
+        },
+        {
+          "name": "edge_feather",
+          "type": "FLOAT",
+          "widget": {
+            "name": "edge_feather"
+          },
+          "link": null
+        },
+        {
+          "name": "highlight_boost",
+          "type": "FLOAT",
+          "widget": {
+            "name": "highlight_boost"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "背景虚化图像",
+          "type": "IMAGE",
+          "links": [
+            22,
+            23
+          ]
+        },
+        {
+          "name": "虚化信息",
+          "type": "STRING",
+          "links": [
+            21
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PE_BackgroundBokeh"
+      },
+      "title": "PE 单反背景虚化（本地人像分割保护主体+多半径散景）",
+      "widgets_values": [
+        48.0,
+        3.0,
+        0.08
+      ],
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 51,
+      "type": "ShowText|pysssss",
+      "pos": [
+        700,
+        4020
+      ],
+      "size": [
+        620,
+        280
+      ],
+      "flags": {},
+      "order": 19,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "link": 21
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ShowText|pysssss"
+      },
+      "title": "背景虚化日志",
+      "color": "#333",
+      "bgcolor": "#444"
+    },
+    {
+      "id": 60,
+      "type": "ImageScale",
+      "pos": [
+        160,
+        4660
+      ],
+      "size": [
+        360,
+        160
+      ],
+      "flags": {},
+      "order": 20,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 22
+        },
+        {
+          "name": "upscale_method",
+          "type": "COMBO",
+          "widget": {
+            "name": "upscale_method"
+          },
+          "link": null
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "widget": {
+            "name": "width"
+          },
+          "link": null
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "widget": {
+            "name": "height"
+          },
+          "link": null
+        },
+        {
+          "name": "crop",
+          "type": "COMBO",
+          "widget": {
+            "name": "crop"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            26
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageScale"
+      },
+      "title": "Lanczos 4K 底图（色度/结构锚）",
+      "widgets_values": [
+        "lanczos",
+        2160,
+        3840,
+        "disabled"
+      ],
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 70,
+      "type": "UpscaleModelLoader",
+      "pos": [
+        600,
+        4660
+      ],
+      "size": [
+        400,
+        80
+      ],
+      "flags": {},
+      "order": 21,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "UPSCALE_MODEL",
+          "type": "UPSCALE_MODEL",
+          "links": [
+            24
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "UpscaleModelLoader"
+      },
+      "title": "RealESRGAN x4plus",
+      "widgets_values": [
+        "RealESRGAN_x4plus.safetensors"
+      ],
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 71,
+      "type": "ImageUpscaleWithModel",
+      "pos": [
+        1060,
+        4640
+      ],
+      "size": [
+        320,
+        120
+      ],
+      "flags": {},
+      "order": 22,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "upscale_model",
+          "type": "UPSCALE_MODEL",
+          "link": 24
+        },
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 23
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            25
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageUpscaleWithModel"
+      },
+      "title": "RealESRGAN 4×",
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 72,
+      "type": "ImageScale",
+      "pos": [
+        1440,
+        4640
+      ],
+      "size": [
+        360,
+        160
+      ],
+      "flags": {},
+      "order": 23,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 25
+        },
+        {
+          "name": "upscale_method",
+          "type": "COMBO",
+          "widget": {
+            "name": "upscale_method"
+          },
+          "link": null
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "widget": {
+            "name": "width"
+          },
+          "link": null
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "widget": {
+            "name": "height"
+          },
+          "link": null
+        },
+        {
+          "name": "crop",
+          "type": "COMBO",
+          "widget": {
+            "name": "crop"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            27
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageScale"
+      },
+      "title": "Lanczos 缩到 2160×3840（细节层）",
+      "widgets_values": [
+        "lanczos",
+        2160,
+        3840,
+        "disabled"
+      ],
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 80,
+      "type": "PE_Global4KDetail",
+      "pos": [
+        1860,
+        4640
+      ],
+      "size": [
+        480,
+        380
+      ],
+      "flags": {},
+      "order": 24,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "base_image",
+          "type": "IMAGE",
+          "link": 26
+        },
+        {
+          "name": "detail_image",
+          "type": "IMAGE",
+          "link": 27
+        },
+        {
+          "name": "detail_strength",
+          "type": "FLOAT",
+          "widget": {
+            "name": "detail_strength"
+          },
+          "link": null
+        },
+        {
+          "name": "skin_detail_scale",
+          "type": "FLOAT",
+          "widget": {
+            "name": "skin_detail_scale"
+          },
+          "link": null
+        },
+        {
+          "name": "chroma_mix",
+          "type": "FLOAT",
+          "widget": {
+            "name": "chroma_mix"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "全图4K细节图像",
+          "type": "IMAGE",
+          "links": [
+            29,
+            31
+          ]
+        },
+        {
+          "name": "全图4K细节信息",
+          "type": "STRING",
+          "links": [
+            28
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PE_Global4KDetail"
+      },
+      "title": "PE 全图4K真实细节重建（全图L细节0.82/皮肤0.64/色度0.12）",
+      "widgets_values": [
+        0.82,
+        0.78,
+        0.12
+      ],
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 81,
+      "type": "ShowText|pysssss",
+      "pos": [
+        2380,
+        4640
+      ],
+      "size": [
+        620,
+        340
+      ],
+      "flags": {},
+      "order": 25,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "link": 28
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ShowText|pysssss"
+      },
+      "title": "全图4K细节日志",
+      "color": "#333",
+      "bgcolor": "#444"
+    },
+    {
+      "id": 90,
+      "type": "SaveImage",
+      "pos": [
+        160,
+        5380
+      ],
+      "size": [
+        420,
+        360
+      ],
+      "flags": {},
+      "order": 26,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 29
+        },
+        {
+          "name": "filename_prefix",
+          "type": "STRING",
+          "widget": {
+            "name": "filename_prefix"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "SaveImage"
+      },
+      "title": "保存最终4K PNG（photo_enhance_v0.12）",
+      "widgets_values": [
+        "photo_enhance/photo_enhance_v0.12"
+      ],
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 100,
+      "type": "PE_CeramicAudit",
+      "pos": [
+        700,
+        5380
+      ],
+      "size": [
+        540,
+        380
+      ],
+      "flags": {},
+      "order": 27,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "reference",
+          "type": "IMAGE",
+          "link": 30
+        },
+        {
+          "name": "final",
+          "type": "IMAGE",
+          "link": 31
+        },
+        {
+          "name": "min_global_lift",
+          "type": "FLOAT",
+          "widget": {
+            "name": "min_global_lift"
+          },
+          "link": null
+        },
+        {
+          "name": "min_skin_l_lift",
+          "type": "FLOAT",
+          "widget": {
+            "name": "min_skin_l_lift"
+          },
+          "link": null
+        },
+        {
+          "name": "min_yellow_reduction",
+          "type": "FLOAT",
+          "widget": {
+            "name": "min_yellow_reduction"
+          },
+          "link": null
+        },
+        {
+          "name": "min_skin_texture_ratio",
+          "type": "FLOAT",
+          "widget": {
+            "name": "min_skin_texture_ratio"
+          },
+          "link": null
+        },
+        {
+          "name": "max_eye_chroma_shift",
+          "type": "FLOAT",
+          "widget": {
+            "name": "max_eye_chroma_shift"
+          },
+          "link": null
+        },
+        {
+          "name": "auto_exposure",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "auto_exposure"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "瓷感双目标质检报告",
+          "type": "STRING",
+          "links": [
+            32
+          ]
+        },
+        {
+          "name": "通过",
+          "type": "BOOLEAN",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PE_CeramicAudit"
+      },
+      "title": "PE 瓷感双目标质检（自适应亮度阈值+高光溢出控制+眼肤细节保护）",
+      "widgets_values": [
+        0.06,
+        4.0,
+        1.5,
+        0.55,
+        5.0,
+        true
+      ],
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 101,
+      "type": "ShowText|pysssss",
+      "pos": [
+        1320,
+        5380
+      ],
+      "size": [
+        620,
+        360
+      ],
+      "flags": {},
+      "order": 28,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "link": 32
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ShowText|pysssss"
+      },
+      "title": "瓷感双目标质检报告文本",
+      "color": "#333",
+      "bgcolor": "#444"
+    }
+  ],
+  "links": [
+    [
+      1,
+      10,
+      0,
+      11,
+      0,
+      "IMAGE"
+    ],
+    [
+      2,
+      11,
+      1,
+      12,
+      0,
+      "STRING"
+    ],
+    [
+      3,
+      11,
+      0,
+      26,
+      0,
+      "IMAGE"
+    ],
+    [
+      4,
+      26,
+      0,
+      23,
+      5,
+      "IMAGE"
+    ],
+    [
+      5,
+      20,
+      0,
+      24,
+      0,
+      "MODEL"
+    ],
+    [
+      6,
+      21,
+      0,
+      23,
+      0,
+      "CLIP"
+    ],
+    [
+      7,
+      22,
+      0,
+      23,
+      3,
+      "VAE"
+    ],
+    [
+      8,
+      23,
+      0,
+      24,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      9,
+      23,
+      1,
+      24,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      10,
+      23,
+      2,
+      24,
+      3,
+      "LATENT"
+    ],
+    [
+      11,
+      24,
+      0,
+      25,
+      0,
+      "LATENT"
+    ],
+    [
+      12,
+      22,
+      0,
+      25,
+      1,
+      "VAE"
+    ],
+    [
+      13,
+      11,
+      0,
+      30,
+      0,
+      "IMAGE"
+    ],
+    [
+      14,
+      25,
+      0,
+      30,
+      1,
+      "IMAGE"
+    ],
+    [
+      15,
+      30,
+      1,
+      31,
+      0,
+      "STRING"
+    ],
+    [
+      16,
+      30,
+      0,
+      40,
+      0,
+      "IMAGE"
+    ],
+    [
+      17,
+      40,
+      1,
+      41,
+      0,
+      "STRING"
+    ],
+    [
+      18,
+      40,
+      0,
+      45,
+      0,
+      "IMAGE"
+    ],
+    [
+      19,
+      45,
+      1,
+      46,
+      0,
+      "STRING"
+    ],
+    [
+      20,
+      45,
+      0,
+      50,
+      0,
+      "IMAGE"
+    ],
+    [
+      21,
+      50,
+      1,
+      51,
+      0,
+      "STRING"
+    ],
+    [
+      22,
+      50,
+      0,
+      60,
+      0,
+      "IMAGE"
+    ],
+    [
+      23,
+      50,
+      0,
+      71,
+      1,
+      "IMAGE"
+    ],
+    [
+      24,
+      70,
+      0,
+      71,
+      0,
+      "UPSCALE_MODEL"
+    ],
+    [
+      25,
+      71,
+      0,
+      72,
+      0,
+      "IMAGE"
+    ],
+    [
+      26,
+      60,
+      0,
+      80,
+      0,
+      "IMAGE"
+    ],
+    [
+      27,
+      72,
+      0,
+      80,
+      1,
+      "IMAGE"
+    ],
+    [
+      28,
+      80,
+      1,
+      81,
+      0,
+      "STRING"
+    ],
+    [
+      29,
+      80,
+      0,
+      90,
+      0,
+      "IMAGE"
+    ],
+    [
+      30,
+      11,
+      0,
+      100,
+      0,
+      "IMAGE"
+    ],
+    [
+      31,
+      80,
+      0,
+      100,
+      1,
+      "IMAGE"
+    ],
+    [
+      32,
+      100,
+      0,
+      101,
+      0,
+      "STRING"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "① 输入与最大保留裁切（只去白边；左侧有旁人时可手动 left_trim_percent）",
+      "bounding": [
+        80,
+        720,
+        1580,
+        800
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    },
+    {
+      "id": 2,
+      "title": "② Qwen2.1 本地受控适度美化重绘（864，通用提示词锁定原图所有元素/不改服饰颜色/不换背景）",
+      "bounding": [
+        80,
+        1720,
+        3500,
+        1000
+      ],
+      "color": "#8A5A9E",
+      "flags": {}
+    },
+    {
+      "id": 3,
+      "title": "③ 受控融合 + 自适应高调瓷感 + 氛围感水光妆（唯一默认） + 单反背景虚化",
+      "bounding": [
+        80,
+        2740,
+        2520,
+        1780
+      ],
+      "color": "#9A5B6E",
+      "flags": {}
+    },
+    {
+      "id": 4,
+      "title": "④ 全图4K真实细节重建 + 保存 + 自适应双目标质检",
+      "bounding": [
+        80,
+        4540,
+        3040,
+        1400
+      ],
+      "color": "#6B5B95",
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.35,
+      "offset": [
+        600,
+        20
+      ]
+    }
+  },
+  "version": 0.4
+}

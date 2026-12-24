@@ -297,6 +297,36 @@ non_diegetic_music:
 
 ---
 
+## 四、人像后期示例（v0.12）
+
+### 测试输入
+
+两张测试原图均由 Qwen-Image 2.1 文生图生成（成人女性、日常着装、非真实人物），1088×1920 竖版：
+
+| 场景 | 内容 | 原图平均亮度 L |
+|---|---|---:|
+| 明亮场景 | 高层公寓窗边、米白针织开衫、白瓷杯、木桌与绿植书架 | 145.8（裁切后测值） |
+| 暗光场景 | 深夜街角咖啡馆外、黑色羊毛大衣、暖灯侧光与街灯夜景 | 20.5（裁切后测值） |
+
+### 处理结果
+
+| 场景 | 输出 | 全链耗时 | 峰值显存 |
+|---|---|---:|---:|
+| 明亮场景 | 2160×3840 PNG，7.75 MB | 105.3s | 7395 MiB / 8151 MiB |
+| 暗光场景 | 2160×3840 PNG，6.45 MB | 101.0s | 7437 MiB / 8151 MiB |
+
+完整前后对比与 1:1 细节图见 `assets/examples/photo_enhance/`，4K 原图见 GitHub Release `portrait-v0.12`：
+
+<p align="center">
+  <img src="../assets/examples/photo_enhance/bright_before_after.jpg" alt="明亮场景处理前后对比" width="420">
+  &nbsp;&nbsp;
+  <img src="../assets/examples/photo_enhance/dark_before_after.jpg" alt="暗光场景处理前后对比" width="420">
+</p>
+
+详细链路、参数与调优说明见 [docs/portrait-photo-enhance.md](portrait-photo-enhance.md)。
+
+---
+
 ## 相关链接
 
 - [主文档 README](../README.md)
