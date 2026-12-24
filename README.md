@@ -303,21 +303,21 @@ git clone https://github.com/pythongosssss/ComfyUI-Custom-Scripts.git
 ## 🏗️ 工作流架构
 
 ```mermaid
-graph LR
-    A[参考图] --> B[LoadImage]
-    C[UNETLoader] --> D[MiniMaxH3TurboLoRA]
-    E[CLIPLoader] --> F[导演台节点]
+flowchart LR
+    A["参考图"] --> B["LoadImage"]
+    C["UNETLoader"] --> D["MiniMaxH3TurboLoRA"]
+    E["CLIPLoader"] --> F["导演台节点"]
     D --> F
     B --> F
-    G[通用提示词] --> F
-    H[分镜头1-N提示词] --> F
-    F -->|逐段生成| I[MiniMaxH3TurboSampler]
-    I --> J[VAE解码 画面+音频]
-    J --> K[音频交叉淡入淡出拼接]
-    J --> L[画面硬切拼接]
-    K --> M[VHS_VideoCombine]
+    G["通用提示词"] --> F
+    H["分镜头 1-N 提示词"] --> F
+    F -->|逐段生成| I["MiniMaxH3TurboSampler"]
+    I --> J["VAE 解码（画面与音频）"]
+    J --> K["音频交叉淡入淡出拼接"]
+    J --> L["画面硬切拼接"]
+    K --> M["VHS_VideoCombine"]
     L --> M
-    M --> N[输出MP4]
+    M --> N["输出 MP4"]
 ```
 
 ### 导演节点内部流程
