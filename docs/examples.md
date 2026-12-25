@@ -1,4 +1,4 @@
-# 示例产出详细说明
+﻿# 示例产出详细说明
 
 本文档记录项目示例产出的详细信息，包括参考图生成参数、提示词、视频工作流配置等，供社区用户参考复现。
 
@@ -217,38 +217,41 @@ non_diegetic_music:
 
 ---
 
-## 五、动作迁移工作流示例（v1.11）
+## 五、动作迁移工作流示例（v1.13）
 
-动作迁移工作流与导演台工作流相互独立，输入是「一张人物参考图 + 一段动作参考视频」，输出 10 秒 9:16 竖版短片。
+动作迁移工作流与导演台工作流相互独立，输入是「一张人物参考图 + 一段原始动作参考视频」，工作流内部自动生成深度白模并完成动作迁移，输出 10 秒 9:16 竖版短片。上一稳定版 v1.11（手工白模链路）保留在仓库中供回退。
 
 ### 基本信息
 
 | 项目 | 内容 |
 |------|------|
-| 工作流 | `workflows/minimax_h3_r2v_action_transfer_v1.11.json` |
+| 工作流 | `workflows/minimax_h3_r2v_action_transfer_v1.13.json`（上一稳定版：`workflows/minimax_h3_r2v_action_transfer_v1.11.json`） |
 | 人物参考图 | 720×1280 竖版人像（与上方参考图同规格即可） |
-| 动作参考视频 | 建议预先降至 352×640 / 24fps / 10 秒 |
-| 输出 | 1088×1920 · 60fps · 约 594 帧 · 约 9.9 秒 |
+| 动作参考视频 | 原始 MP4 即可；工作流自动归一化为 24fps / 243 帧 / 10.125 秒并生成深度白模 |
+| 输出 | 1088×1920 · 60fps · 594 帧 · 约 9.89 秒 |
 | 音频 | 参考音轨覆盖（`SW_AUD=true`）或模型自生成（`SW_REF=false`） |
 
 ### 演示素材
 
 | 素材 | 文件 | 规格 |
 |---|---|---|
-| 演示成片 | `assets/examples/action_transfer_demo.mp4` | 1088×1920 / 60fps / 594 帧 / 9.9s |
-| 动作参考视频 | `assets/examples/reference_motion.mp4` | 352×640 / 24fps / 230 帧 / 纯深度灰度 |
-| 演示海报 | `assets/examples/action_transfer_demo_poster.jpg` | 360 宽 |
+| v1.13 成片 | `assets/examples/action_transfer_v113_demo.mp4` | 1088×1920 / 60fps / 594 帧 / 9.89s / AAC |
+| 自动深度白模（中间产物） | `assets/examples/action_transfer_v113_depth.mp4` | 368×640 / 24fps / 240 帧 / 10s / 无音轨 |
+| 人物参考图 | `assets/examples/action_transfer_v113_reference.jpg` | 720×1280 |
+| 三方同帧对比图 | `assets/examples/action_transfer_v113_compare.jpg` | 参考图 / 深度白模 / 成片（8.0s） |
+| v1.11 旧演示成片（备查） | `assets/examples/action_transfer_demo.mp4` | 1088×1920 / 60fps / 594 帧 / 9.9s |
+| v1.11 手工深度白模（备查） | `assets/examples/reference_motion.mp4` | 352×640 / 24fps / 230 帧 / 纯深度灰度 |
 
-在线预览：https://ironmanvincent.github.io/comfyui-minimax-h3-r2v-longvideo/assets/examples/action_transfer_demo.mp4
+在线预览：[深度白模 ↔ 成片同步播放](https://ironmanvincent.github.io/comfyui-minimax-h3-r2v-longvideo/docs/action-transfer-preview.html)（支持同步播放/暂停、共享时间轴、倍速与循环）
 
 ### 四段链路配置
 
 | 段 | 节点 | 关键参数 |
 |------|------|----------|
-| ① 一采 | MiniMax-H3 Turbo Sampler | 544×960 · 243 帧 · 24fps · 8 步 · shift 默认 · 稀疏注意力末 4 步 |
+| ① 自动深度白模 + 一采 | VHS_LoadVideo → DA3 深度子图 → ImageScaleToTotalPixels → MiniMax-H3 Turbo Sampler | 原始视频 24fps/243 帧 → DA3 Metric Large（10.125s / 728 / lower_bound_resize / v2_style）→ 0.22MP 深度 → H3 544×960 · 8 步 · 稀疏注意力末 4 步 |
 | ② 超分 | SeedVR2 3B Upscaler | ×2 → 1088×1920 · denoise 0.25 · chunk 25 · overlap 1 · adain · int8 |
-| ③ 补帧 | RIFE 4.26 heavy | ×5 · 9 段 × 27 帧 → 594 帧 / 60fps |
-| ④ 合流 | VHS VideoCombine | 叠加原音轨，crf 16 |
+| ③ 补帧 | RIFE 4.26 heavy | ×5 · 9 段 × 27 帧 → 594 帧 / 60fps；超分输出与 RIFE 之间由 VRAM_Debug 释放模型显存/RAM |
+| ④ 合流 | ConcatenateVideo + SaveVideo | 叠加原音轨，输出前缀 `video/MiniMax_H3_ActionTransfer_v1.13` |
 
 ### 开关矩阵
 
@@ -260,15 +263,18 @@ non_diegetic_music:
 | true | false | true | true | 动作迁移 + 补帧 544×960 / 60fps |
 | false | false | false | — | 提示词直出（模型自生成音轨） |
 
-### 实测耗时（RTX 5060 8GB）
+> `SW_REF=false` 只切换送入 H3 的输入；图中自动深度上游分支仍会被 ComfyUI 求值，不会自动跳过 DA3。
+
+### 实测耗时（RTX 5060 8GB / 16GB 内存 / 243 帧 / 10 秒）
 
 | 组合 | 耗时 | 备注 |
 |---|---|---|
-| 全链（四开关全开） | 34m13s（2053.5s） | 冷启动 |
-| 动作迁移直出 | 1065s | 一采 869s + VAE 116s |
-| 动作迁移 + 超分 | 1023s | 一采命中缓存，超分 953s |
-| 动作迁移 + 补帧 | 1085s | 一采 870s + RIFE 112s |
-| 提示词直出 | 675s | 无参考视频，token 更少 |
+| v1.13 全链（四开关全开） | 41m28s（2488s） | 自动白模约 2m；H3 一采及解码 20m08s（采样 16m06s）；SeedVR2 15m25s；RIFE 2m36s |
+| v1.11 全链（手工白模基线） | 34m13s（2053.5s） | 冷启动；v1.13 因新增白模链路与模型卸载增加约 7m15s |
+| v1.11 动作迁移直出 | 1065s | 一采 869s + VAE 116s |
+| v1.11 动作迁移 + 超分 | 1023s | 一采命中缓存，超分 953s |
+| v1.11 动作迁移 + 补帧 | 1085s | 一采 870s + RIFE 112s |
+| v1.11 提示词直出 | 675s | 无参考视频，token 更少 |
 
 ### 提示词（有参考视频版，节选结构）
 
@@ -287,13 +293,12 @@ non_diegetic_music:
 
 ### 经验总结
 
-1. 参考视频先降采样再进 H3，是本工作流能否在 8GB 显存跑通的决定性一步（参考 token 从约 2.4 万降到约 5500）。
+1. v1.13 输入原始视频即可，工作流会自动完成 24fps/243 帧归一化 → DA3 深度估计 → 0.22MP 降采样，无需手工制作深度白模；`SW_REF=false` 时深度上游仍会求值。
 2. 参考视频的动作轨迹优先级高于提示词：素材里的低头、闭眼、手挡脸会被忠实复现，提示词无法覆写。
 3. 后处理循环必须用 ComfyUI 原生 Loop 节点，段数与段长要在节点参数里同步改，只改一处会静默截断。
 4. 超分 denoise 低于 0.2 会明显软化，0.25 是画质与保真的平衡点；提高会增加皮肤细节但可能改变脸部特征。
 5. 补帧倍数与段长要满足「段长 ÷ 倍数 = 整数」，否则末段会报 `Failed to slice video`。
-
----
+6. 8GB 显存 + 16GB 内存环境保持 Dynamic VRAM 开启，并保留节点 304 `VRAM_Debug` 的 `unload_all_models=true`，避免补帧阶段 16GB 内存打满。
 
 ---
 

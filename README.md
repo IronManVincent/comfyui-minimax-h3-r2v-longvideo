@@ -2,6 +2,8 @@
 
 三条互不依赖的 ComfyUI 工作流，覆盖**长视频生成**、**动作迁移**与**人像后期**。每个工作流独立演进版本，按需取用。
 
+> **仓库命名说明**：仓库名 `comfyui-minimax-h3-r2v-longvideo` 沿用了最初的 MiniMax-H3 长视频导演台名称；当前仓库已扩展为三条互不依赖的影像工作流统一代码仓（长视频导演台 / 动作迁移 / 人像后期），各工作流独立版本、独立文档、按需取用。
+
 ![License](https://img.shields.io/badge/License-MIT-green)
 ![Platform](https://img.shields.io/badge/Platform-ComfyUI-blue)
 ![LongVideo](https://img.shields.io/badge/LongVideo-v2.1.0-orange)
