@@ -20,9 +20,20 @@ v1.13 的核心变化是**不再要求用户手工制作深度白模**：工作�
 
 ### 演示：参考图 → 自动深度白模 → 成片对比
 
+> ▶ **在线预览**：[打开「深度白模 ↔ 成片」同步播放页](https://ironmanvincent.github.io/comfyui-minimax-h3-r2v-longvideo/docs/action-transfer-preview.html)（推荐；支持同步播放/暂停、共享时间轴、倍速与循环）
+
 ![人物参考图、自动深度白模、v1.13 成片三方对比（8.0s）](../assets/examples/action_transfer_v113_compare.jpg)
 
-- 自动深度白模视频：[`../assets/examples/action_transfer_v113_depth.mp4`](../assets/examples/action_transfer_v113_depth.mp4)（368×640 / 24fps / 10s / 无音轨，仅保留轮廓与动作深度）
+<p align="center">
+  <video controls playsinline muted preload="metadata" poster="../assets/examples/action_transfer_v113_depth_poster.jpg" width="300">
+    <source src="../assets/examples/action_transfer_v113_depth.mp4" type="video/mp4">
+  </video>
+  <video controls playsinline preload="metadata" poster="../assets/examples/action_transfer_v113_demo_poster.jpg" width="300">
+    <source src="../assets/examples/action_transfer_v113_demo.mp4" type="video/mp4">
+  </video>
+</p>
+
+- 自动深度白模视频（中间产物）：[`../assets/examples/action_transfer_v113_depth.mp4`](../assets/examples/action_transfer_v113_depth.mp4)（368×640 / 24fps / 10s / 无音轨，仅保留轮廓与动作深度）
 - v1.13 成片视频：[`../assets/examples/action_transfer_v113_demo.mp4`](../assets/examples/action_transfer_v113_demo.mp4)（1088×1920 / 60fps / 594 帧 / 9.89s）
 - 人物参考图：[`../assets/examples/action_transfer_v113_reference.jpg`](../assets/examples/action_transfer_v113_reference.jpg)（720×1280）
 

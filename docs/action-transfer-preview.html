@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>动作迁移 v1.13 · 在线效果预览</title>
+  <meta name="description" content="ComfyUI 动作迁移 v1.13 在线预览：同步对比自动深度白模中间产物与最终成片。">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090d18;
+      --bg-soft: #111827;
+      --panel: rgba(255, 255, 255, 0.045);
+      --panel-strong: rgba(255, 255, 255, 0.075);
+      --border: rgba(255, 255, 255, 0.11);
+      --text: #eef2ff;
+      --muted: #9aa8c7;
+      --accent: #8b7cff;
+      --accent-2: #4fd1c5;
+      --danger: #fb7185;
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background:
+        radial-gradient(1100px 560px at 12% -10%, rgba(139, 124, 255, 0.24), transparent 60%),
+        radial-gradient(900px 520px at 95% 8%, rgba(79, 209, 197, 0.14), transparent 55%),
+        linear-gradient(180deg, #090d18 0%, #0b1222 55%, #090d18 100%);
+      line-height: 1.65;
+    }
+    a { color: #c7d2fe; }
+    a:hover { color: #fff; }
+    .wrap { width: min(1180px, calc(100% - 32px)); margin: 0 auto; padding: 40px 0 56px; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 34px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: 0.02em; color: #fff; text-decoration: none; }
+    .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow: 0 0 18px rgba(139, 124, 255, 0.8); }
+    .top-links { display: flex; gap: 18px; flex-wrap: wrap; font-size: 14px; }
+    .top-links a { color: var(--muted); text-decoration: none; }
+    .top-links a:hover { color: #fff; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #c7d2fe; background: rgba(139, 124, 255, 0.14); border: 1px solid rgba(139, 124, 255, 0.35); padding: 6px 12px; border-radius: 999px; }
+    h1 { margin: 16px 0 10px; font-size: clamp(28px, 4.2vw, 48px); line-height: 1.15; letter-spacing: -0.02em; }
+    .lead { margin: 0; max-width: 860px; color: var(--muted); font-size: clamp(14px, 1.6vw, 17px); }
+    .lead strong { color: #fff; font-weight: 600; }
+    .hint { margin-top: 14px; display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: #bbf7d0; background: rgba(34, 197, 94, 0.09); border: 1px solid rgba(34, 197, 94, 0.25); padding: 7px 12px; border-radius: 10px; }
+    .hint-dot { width: 7px; height: 7px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 10px rgba(74, 222, 128, 0.9); }
+
+    .controls {
+      margin: 28px 0 20px;
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--panel);
+      backdrop-filter: blur(10px);
+    }
+    .controls-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    button, select {
+      font: inherit;
+      color: var(--text);
+      background: var(--panel-strong);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 9px 14px;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    button:hover, select:hover { border-color: rgba(255, 255, 255, 0.28); background: rgba(255, 255, 255, 0.11); }
+    button:active { transform: translateY(1px); }
+    button.primary { background: linear-gradient(135deg, #7c6cff, #5b8cff); border-color: transparent; color: #fff; font-weight: 700; min-width: 132px; box-shadow: 0 10px 28px rgba(91, 140, 255, 0.28); }
+    button.primary:hover { filter: brightness(1.08); }
+    label.check { display: inline-flex; align-items: center; gap: 7px; font-size: 14px; color: var(--muted); user-select: none; cursor: pointer; }
+    label.check input { accent-color: var(--accent); width: 15px; height: 15px; }
+    .spacer { flex: 1; }
+    .state { font-size: 13px; color: var(--muted); min-width: 92px; text-align: right; }
+
+    .timeline { margin-top: 14px; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; }
+    .timeline span { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+
+    .compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin-top: 22px; }
+    .card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.025));
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .card-head { padding: 16px 18px 12px; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .card-title { margin: 0; font-size: 17px; line-height: 1.35; }
+    .card-sub { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+    .badge { flex: none; font-size: 11px; letter-spacing: 0.06em; padding: 4px 9px; border-radius: 999px; border: 1px solid; white-space: nowrap; margin-top: 2px; }
+    .badge.depth { color: #99f6e4; border-color: rgba(45, 212, 191, 0.38); background: rgba(45, 212, 191, 0.10); }
+    .badge.demo { color: #ddd6fe; border-color: rgba(167, 139, 250, 0.42); background: rgba(139, 92, 246, 0.12); }
+    .video-shell { background: #020409; display: flex; justify-content: center; align-items: center; padding: 0 12px 12px; }
+    .video-shell video { display: block; width: 100%; max-width: 372px; height: auto; max-height: 70vh; background: #000; border-radius: 12px; outline: none; }
+    .card-foot { padding: 12px 18px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 12.5px; color: var(--muted); }
+    .card-foot a { color: #c7d2fe; text-decoration: none; border-bottom: 1px dashed rgba(199, 210, 254, 0.45); }
+    .card-foot a:hover { border-bottom-style: solid; color: #fff; }
+
+    .privacy {
+      margin-top: 22px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      border: 1px solid rgba(251, 113, 133, 0.25);
+      background: rgba(251, 113, 133, 0.065);
+      color: #fecdd3;
+      font-size: 13.5px;
+    }
+    .privacy strong { color: #fff; }
+
+    .refs { margin-top: 26px; display: grid; grid-template-columns: 200px 1fr; gap: 18px; align-items: center; padding: 16px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--panel); }
+    .refs img { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border); display: block; }
+    .refs h2 { margin: 0 0 6px; font-size: 16px; }
+    .refs p { margin: 0; color: var(--muted); font-size: 13.5px; }
+    .refs a { display: inline-block; margin-top: 8px; font-size: 13px; }
+
+    footer { margin-top: 34px; padding-top: 18px; border-top: 1px solid var(--border); color: var(--muted); font-size: 12.5px; display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: #fff; }
+
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 22px, 1180px); padding-top: 22px; }
+      .compare { grid-template-columns: 1fr; gap: 16px; }
+      .refs { grid-template-columns: 1fr; }
+      .refs img { max-width: 240px; }
+      .state { text-align: left; }
+      .topbar { margin-bottom: 22px; }
+      .video-shell video { max-height: 66vh; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="topbar">
+        <a class="brand" href="../"><span class="brand-dot"></span>ComfyUI MiniMax-H3 影像工作流</a>
+        <nav class="top-links" aria-label="页面导航">
+          <a href="action-transfer-preview.html#compare">双视频预览</a>
+          <a href="https://ironmanvincent.github.io/comfyui-minimax-h3-r2v-longvideo/docs/action-transfer.html">工作流文档</a>
+          <a href="https://github.com/IronManVincent/comfyui-minimax-h3-r2v-longvideo/releases/tag/action-transfer-v1.13">GitHub Release</a>
+        </nav>
+      </div>
+      <span class="eyebrow">Action Transfer · v1.13 · Online Preview</span>
+      <h1>动作迁移 v1.13 在线效果预览</h1>
+      <p class="lead">输入只需<strong>人物参考图 + 原始动作参考视频</strong>：工作流先自动生成深度白模，再由 MiniMax-H3 迁移到参考人物，经 SeedVR2 2× 超分与 RIFE 60fps 补帧输出最终成片。左侧为中间产物深度白模，右侧为最终成片，可直接在线播放对比。</p>
+      <p class="hint"><span class="hint-dot"></span>点击下方「同步播放」，两个视频将同时开始播放；移动时间轴可对照同一时刻的画面。</p>
+    </header>
+
+    <section class="controls" aria-label="播放控制">
+      <div class="controls-row">
+        <button class="primary" id="playToggle" type="button" aria-pressed="false">▶ 同步播放</button>
+        <button id="replayBtn" type="button">↺ 重播</button>
+        <label class="check"><input id="loopChk" type="checkbox" checked>循环播放</label>
+        <label class="check" for="rateSel">倍速</label>
+        <select id="rateSel" aria-label="播放倍速">
+          <option value="0.5">0.5×</option>
+          <option value="1" selected>1.0×</option>
+          <option value="1.5">1.5×</option>
+          <option value="2">2.0×</option>
+        </select>
+        <span class="spacer"></span>
+        <span class="state" id="stateLabel">已暂停</span>
+      </div>
+      <div class="timeline">
+        <span id="timeLabel">0.0s / 0.0s</span>
+        <input id="seek" type="range" min="0" max="1000" value="0" step="1" aria-label="预览进度">
+        <span>同步进度</span>
+      </div>
+    </section>
+
+    <section class="compare" id="compare" aria-label="视频对比">
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">自动深度白模</h2>
+            <p class="card-sub">工作流中间产物 · DA3 Metric Large</p>
+          </div>
+          <span class="badge depth">中间产物</span>
+        </div>
+        <div class="video-shell">
+          <video id="depthVideo" controls playsinline muted preload="metadata"
+            poster="../assets/examples/action_transfer_v113_depth_poster.jpg">
+            <source src="../assets/examples/action_transfer_v113_depth.mp4" type="video/mp4">
+            您的浏览器不支持视频播放，请<a href="../assets/examples/action_transfer_v113_depth.mp4">下载深度白模视频</a>。
+          </video>
+        </div>
+        <div class="card-foot">
+          <span>368×640 · 24fps · 10s · 无音轨 · 无人脸/服饰细节</span>
+          <a href="../assets/examples/action_transfer_v113_depth.mp4" download>下载 MP4</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">v1.13 最终成片</h2>
+            <p class="card-sub">H3 迁移 + SeedVR2 2× + RIFE 60fps</p>
+          </div>
+          <span class="badge demo">最终成片</span>
+        </div>
+        <div class="video-shell">
+          <video id="demoVideo" controls playsinline preload="metadata"
+            poster="../assets/examples/action_transfer_v113_demo_poster.jpg">
+            <source src="../assets/examples/action_transfer_v113_demo.mp4" type="video/mp4">
+            您的浏览器不支持视频播放，请<a href="../assets/examples/action_transfer_v113_demo.mp4">下载成片视频</a>。
+          </video>
+        </div>
+        <div class="card-foot">
+          <span>1088×1920 · 60fps · 594 帧 · 9.89s · AAC 原声</span>
+          <a href="../assets/examples/action_transfer_v113_demo.mp4" download>下载 MP4</a>
+        </div>
+      </article>
+    </section>
+
+    <div class="privacy">
+      <strong>隐私说明：</strong>原始动作参考视频及原始音轨涉及隐私，不随仓库与 Release 发布。公开素材仅包含人物参考图、去除人物具体信息的深度白模视频，以及最终成片。
+    </div>
+
+    <section class="refs" aria-label="参考图与三方对比图">
+      <img src="../assets/examples/action_transfer_v113_reference.jpg" alt="人物参考图（720×1280）">
+      <div>
+        <h2>人物参考图与三方同帧对比</h2>
+        <p>参考图提供人物五官、发型与服饰；深度白模提供动作与轮廓；成片由两者结合生成。原图 720×1280，成片 1088×1920。</p>
+        <a href="../assets/examples/action_transfer_v113_compare.jpg" target="_blank" rel="noopener">查看「参考图 / 深度白模 / 成片」同帧对比大图 ↗</a>
+      </div>
+    </section>
+
+    <footer>
+      <span>动作迁移 v1.13 · 自动深度白模全链版</span>
+      <span>
+        <a href="https://ironmanvincent.github.io/comfyui-minimax-h3-r2v-longvideo/docs/action-transfer.html">详细文档</a> ·
+        <a href="../">项目主页</a> ·
+        <a href="https://github.com/IronManVincent/comfyui-minimax-h3-r2v-longvideo/releases/tag/action-transfer-v1.13">Release</a>
+      </span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var depth = document.getElementById('depthVideo');
+      var demo = document.getElementById('demoVideo');
+      var playToggle = document.getElementById('playToggle');
+      var replayBtn = document.getElementById('replayBtn');
+      var loopChk = document.getElementById('loopChk');
+      var rateSel = document.getElementById('rateSel');
+      var seek = document.getElementById('seek');
+      var timeLabel = document.getElementById('timeLabel');
+      var stateLabel = document.getElementById('stateLabel');
+      var dragging = false;
+
+      function applyLoop() {
+        depth.loop = loopChk.checked;
+        demo.loop = loopChk.checked;
+      }
+      function applyRate() {
+        var r = Number(rateSel.value) || 1;
+        depth.playbackRate = r;
+        demo.playbackRate = r;
+      }
+      function fmt(t) {
+        return (isFinite(t) ? t.toFixed(1) : '0.0') + 's';
+      }
+      function updateTime() {
+        var d = isFinite(demo.duration) && demo.duration > 0 ? demo.duration : 9.89;
+        if (!dragging) {
+          seek.value = String(Math.round((demo.currentTime / d) * 1000));
+        }
+        timeLabel.textContent = fmt(demo.currentTime) + ' / ' + fmt(d);
+      }
+      function updateState() {
+        var playing = !demo.paused || !depth.paused;
+        stateLabel.textContent = playing ? '播放中' : '已暂停';
+        playToggle.innerHTML = playing ? '⏸ 同步暂停' : '▶ 同步播放';
+        playToggle.setAttribute('aria-pressed', playing ? 'true' : 'false');
+      }
+      function resetBoth() {
+        try { demo.pause(); depth.pause(); } catch (e) {}
+        if (demo.readyState >= 1) demo.currentTime = 0;
+        if (depth.readyState >= 1) depth.currentTime = 0;
+        updateTime();
+        updateState();
+      }
+      function playBoth() {
+        if (demo.ended || depth.ended) {
+          if (demo.readyState >= 1) demo.currentTime = 0;
+          if (depth.readyState >= 1) depth.currentTime = 0;
+        }
+        applyLoop();
+        applyRate();
+        var p1 = demo.play();
+        var p2 = depth.play();
+        if (p1 && p1.catch) p1.catch(function () {});
+        if (p2 && p2.catch) p2.catch(function () {});
+      }
+      function pauseBoth() {
+        demo.pause();
+        depth.pause();
+      }
+
+      playToggle.addEventListener('click', function () {
+        if (demo.paused && depth.paused) { playBoth(); } else { pauseBoth(); }
+      });
+      replayBtn.addEventListener('click', function () {
+        resetBoth();
+        playBoth();
+      });
+      loopChk.addEventListener('change', applyLoop);
+      rateSel.addEventListener('change', applyRate);
+
+      seek.addEventListener('pointerdown', function () { dragging = true; });
+      seek.addEventListener('input', function () {
+        var ratio = Number(seek.value) / 1000;
+        var dd = isFinite(demo.duration) && demo.duration > 0 ? demo.duration : 9.89;
+        var dp = isFinite(depth.duration) && depth.duration > 0 ? depth.duration : 10;
+        if (demo.readyState >= 1) demo.currentTime = Math.min(ratio * dd, Math.max(0, dd - 0.03));
+        if (depth.readyState >= 1) depth.currentTime = Math.min(ratio * dp, Math.max(0, dp - 0.03));
+        timeLabel.textContent = fmt(ratio * dd) + ' / ' + fmt(dd);
+      });
+      function endDrag() {
+        if (dragging) { dragging = false; updateTime(); }
+      }
+      seek.addEventListener('pointerup', endDrag);
+      seek.addEventListener('change', endDrag);
+
+      demo.addEventListener('timeupdate', updateTime);
+      demo.addEventListener('loadedmetadata', updateTime);
+      demo.addEventListener('durationchange', updateTime);
+      demo.addEventListener('play', updateState);
+      demo.addEventListener('pause', updateState);
+      depth.addEventListener('play', updateState);
+      depth.addEventListener('pause', updateState);
+      demo.addEventListener('ended', function () { depth.pause(); updateState(); });
+      depth.addEventListener('ended', function () { demo.pause(); updateState(); });
+
+      applyLoop();
+      applyRate();
+      updateState();
+      updateTime();
+    })();
+  </script>
+</body>
+</html>

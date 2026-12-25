@@ -36,8 +36,10 @@
 | 工作流 | 版本 | 输入 → 输出 | 核心能力 | 文档 |
 |---|---|---|---|---|
 | **长视频导演台** | v2.1.0 | 参考图 + 分镜提示词 → 带音频长视频 | 多段分镜、镜头与运镜、段间 audio 上下文延续、Larry Turbo 加速 | [minimax-longvideo.md](docs/minimax-longvideo.md) |
-| **动作迁移** | v1.13 | 人物参考图 + 动作参考视频 → 10 秒竖版短片 | 自动生成深度白模、动作与节拍迁移、SeedVR2 2× 超分、RIFE 60fps、四个能力开关 | [action-transfer.md](docs/action-transfer.md) |
+| **动作迁移** | v1.13 | 人物参考图 + 动作参考视频 → 10 秒竖版短片 | 自动生成深度白模、动作与节拍迁移、SeedVR2 2× 超分、RIFE 60fps、四个能力开关 | [文档](docs/action-transfer.md) · [▶ 在线预览](https://ironmanvincent.github.io/comfyui-minimax-h3-r2v-longvideo/docs/action-transfer-preview.html) |
 | **人像后期** | v0.12 | 单张人像照片 → 4K 竖版 PNG | 原有元素优先、参考图亮度自适应、氛围感水光妆、单反浅景深、全图 4K 细节 | [portrait-photo-enhance.md](docs/portrait-photo-enhance.md) |
+
+> ▶ **动作迁移 v1.13 在线预览**：[深度白模 ↔ 成片同步播放](https://ironmanvincent.github.io/comfyui-minimax-h3-r2v-longvideo/docs/action-transfer-preview.html)（支持同步播放/暂停、共享时间轴、倍速与循环）
 
 **工作流文件**
 
