@@ -101,6 +101,8 @@ chromatic aberration, oversaturated, unnatural skin, plastic skin
 | 音频衔接 | trim首尾静音 + 100ms等功率交叉淡入淡出 |
 | 画面衔接 | 硬切（分镜头本质就是硬切） |
 
+> **当前版本说明**：本示例成片由 v2.0.0 导演台生成；长视频导演台当前最新稳定版为 v2.1.0（仓库根目录 `minimax_h3_r2v_longvideo_v2.1.0.json`），版本差异见 [docs/minimax-longvideo.md](minimax-longvideo.md)。
+
 > **v2.0.0 导演台说明**：采用自定义节点实现真正的动态分镜头增删，默认1段分镜头，用户可点击"添加分镜头"按钮动态增加。larry Turbo LoRA必须使用v4版本（`minimax_h3_turbo_v4_step600_ema.safetensors`），旧版4step LoRA质量不佳。
 
 ### 通用提示词（六段式结构，中文）
