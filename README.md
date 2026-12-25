@@ -5,7 +5,7 @@
 ![License](https://img.shields.io/badge/License-MIT-green)
 ![Platform](https://img.shields.io/badge/Platform-ComfyUI-blue)
 ![LongVideo](https://img.shields.io/badge/LongVideo-v2.1.0-orange)
-![ActionTransfer](https://img.shields.io/badge/Action%20Transfer-v1.11-purple)
+![ActionTransfer](https://img.shields.io/badge/Action%20Transfer-v1.13-purple)
 ![Portrait](https://img.shields.io/badge/Portrait%20Photo%20Enhance-v0.12-brightgreen)
 ![GPU](https://img.shields.io/badge/GPU-RTX%205060%208GB-red)
 
@@ -17,9 +17,9 @@
   <sub>多段分镜 · 镜头调度 · 音频延续</sub>
 </td>
 <td align="center" width="33%">
-  <a href="docs/action-transfer.md"><img src="assets/examples/action_transfer_demo_poster.jpg" alt="动作迁移" height="280"></a><br>
-  <b>动作迁移 v1.11</b><br>
-  <sub>参考视频驱动 · 2× 超分 · 60fps</sub>
+  <a href="docs/action-transfer.md"><img src="assets/examples/action_transfer_v113_demo_poster.jpg" alt="动作迁移" height="280"></a><br>
+  <b>动作迁移 v1.13</b><br>
+  <sub>自动深度白模 · 动作迁移 · 2× 超分 · 60fps</sub>
 </td>
 <td align="center" width="33%">
   <a href="docs/portrait-photo-enhance.md"><img src="assets/examples/photo_enhance/bright_after.jpg" alt="人像后期" height="280"></a><br>
@@ -36,13 +36,13 @@
 | 工作流 | 版本 | 输入 → 输出 | 核心能力 | 文档 |
 |---|---|---|---|---|
 | **长视频导演台** | v2.1.0 | 参考图 + 分镜提示词 → 带音频长视频 | 多段分镜、镜头与运镜、段间 audio 上下文延续、Larry Turbo 加速 | [minimax-longvideo.md](docs/minimax-longvideo.md) |
-| **动作迁移** | v1.11 | 人物参考图 + 动作参考视频 → 10 秒竖版短片 | 动作与节拍迁移、SeedVR2 2× 超分、RIFE 60fps、四个能力开关 | [action-transfer.md](docs/action-transfer.md) |
+| **动作迁移** | v1.13 | 人物参考图 + 动作参考视频 → 10 秒竖版短片 | 自动生成深度白模、动作与节拍迁移、SeedVR2 2× 超分、RIFE 60fps、四个能力开关 | [action-transfer.md](docs/action-transfer.md) |
 | **人像后期** | v0.12 | 单张人像照片 → 4K 竖版 PNG | 原有元素优先、参考图亮度自适应、氛围感水光妆、单反浅景深、全图 4K 细节 | [portrait-photo-enhance.md](docs/portrait-photo-enhance.md) |
 
 **工作流文件**
 
 - 长视频导演台：[`minimax_h3_r2v_longvideo_v2.1.0.json`](minimax_h3_r2v_longvideo_v2.1.0.json)（v2.0.0 导演台版：[`workflows/minimax_h3_r2v_longvideo_v2.0.0.json`](workflows/minimax_h3_r2v_longvideo_v2.0.0.json)）
-- 动作迁移：[`workflows/minimax_h3_r2v_action_transfer_v1.11.json`](workflows/minimax_h3_r2v_action_transfer_v1.11.json)
+- 动作迁移：[`workflows/minimax_h3_r2v_action_transfer_v1.13.json`](workflows/minimax_h3_r2v_action_transfer_v1.13.json)（上一稳定版：[`workflows/minimax_h3_r2v_action_transfer_v1.11.json`](workflows/minimax_h3_r2v_action_transfer_v1.11.json)）
 - 人像后期：[`workflows/portrait_photo_enhance_v0.12.json`](workflows/portrait_photo_enhance_v0.12.json)
 
 ---
@@ -77,7 +77,7 @@ git clone https://github.com/IronManVincent/comfyui-minimax-h3-r2v-longvideo.git
 | 文档 | 内容 |
 |---|---|
 | [长视频导演台详细文档](docs/minimax-longvideo.md) | 功能特点、速度与硬件、安装依赖、模型清单、导演台界面、架构、参数、FAQ |
-| [动作迁移详细文档](docs/action-transfer.md) | 四段流水线、四个开关、快速开始、实测耗时、FAQ |
+| [动作迁移详细文档](docs/action-transfer.md) | 素材区、自动深度白模、四段流水线、四个开关、快速开始、实测耗时、FAQ |
 | [人像后期详细文档](docs/portrait-photo-enhance.md) | 处理链路、明暗效果对比、1:1 细节、实测指标、安装使用、调参速查、性能 |
 | [提示词与示例](docs/examples.md) | 完整提示词、模型配置、测试参数 |
 | [更新日志](CHANGELOG.md) | 历史版本与详细变更记录 |
@@ -89,7 +89,7 @@ git clone https://github.com/IronManVincent/comfyui-minimax-h3-r2v-longvideo.git
 | 工作流 | 当前版本 | 本次重点 |
 |---|---|---|
 | 长视频导演台 | **v2.1.0** | `context_audio` 音频上下文延续、耗时优化 27%、镜头语言升级 |
-| 动作迁移 | **v1.11** | 参考视频 + 参考图驱动、2× 超分、60fps 补帧、四开关自由组合 |
+| 动作迁移 | **v1.13** | 原始视频自动生成深度白模、独立素材区、动作迁移、2× 超分、60fps 补帧 |
 | 人像后期 | **v0.12** | 参考图亮度自适应、亮图高光保护、氛围感水光妆、全图 4K 真实细节 |
 
 ---
