@@ -6,23 +6,17 @@
 
 ## 安装
 
-1. 将本目录复制到 `ComfyUI/custom_nodes/ComfyUI-PhotoEnhancePost`（若直接克隆主仓库，请复制 `custom_nodes/ComfyUI-PhotoEnhancePost` 目录）。
-2. 安装依赖（多数 ComfyUI 整合包已内置）：
-
-```bash
-cd ComfyUI/custom_nodes/ComfyUI-PhotoEnhancePost
-pip install -r requirements.txt
-```
-
+1. 安装主仓库 `comfyui-minimax-h3-r2v-longvideo` 到 `ComfyUI/custom_nodes/` 即可，插件会自动加载内置的 `custom_nodes/ComfyUI-PhotoEnhancePost` 节点，**无需再单独复制本目录**。
+2. 依赖（多数 ComfyUI 整合包已内置）：`torch`、`numpy`、`Pillow`、`mediapipe`、`opencv-python`、`scikit-image`。
 3. 重启 ComfyUI。
 
-依赖：`torch`、`numpy`、`Pillow`、`mediapipe`、`opencv-python`、`scikit-image`。工作流中的 Qwen-Image 2.1 / Qwen3VL / RealESRGAN 节点来自 ComfyUI 本体或对应模型加载器，不在本包内。
+工作流中的 Qwen-Image 2.1 / Qwen3VL / RealESRGAN 节点来自 ComfyUI 本体或对应模型加载器，不在本包内。
 
 ## v0.12 主链路节点
 
 | 节点 | 作用 | v0.12 默认参数 |
 |---|---|---|
-| `PE_ReframeCenterCropV2` | 最大保留裁切 9:16：只去白边、纯裁切、不补边不额外放大；检测人脸中心并尽量居中 | `1080×1920`、`trim_blank_borders=true`、`blank_luma=238`、`blank_line_ratio=0.95`、`center_deadzone=0.03` |
+| `PE_ReframeCenterCropV2` | 最大保留裁切 9:16：只去白边、纯裁切、不补边不额外放大；检测人脸中心；可选左侧手动裁切 | `1080×1920`、`trim_blank_borders=true`、`blank_luma=238`、`blank_line_ratio=0.95`、`left_trim_percent=0`、`center_deadzone=0.03` |
 | `PE_ControlledBeautyBlend` | 受控融合：Qwen 重绘与原图结构、高频纹理、眼周原貌按比例融合 | `repaint_strength=0.62`、`texture_restore=0.55`、`eye_keep_strength=0.50` |
 | `PE_CeramicGlowGrade` | 高调瓷感调色；`auto_exposure=true` 时按原图亮度自动决定提亮幅度并加高光软肩 | `exposure_ev=0.24`、`mid_gamma=1.08`、`glow=0.035`、`skin_brighten=4.0`、`reduce_yellow=3.3`、`rosy=1.2`、`cheek_rosy=2.0`、`texture_restore=1.0`、`auto_exposure=true` |
 | `PE_DewyMakeup` | 氛围感水光妆层：局部水光高光 + 眼下牛奶粉腮红 + 珊瑚蜜桃水光唇（唯一固定风格） | `dewy_strength=0.65`、`blush_strength=0.55`、`lip_gloss_strength=0.60` |

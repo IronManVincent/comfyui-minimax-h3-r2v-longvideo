@@ -3,7 +3,9 @@
 """
 
 import os
+import sys
 import importlib
+import importlib.util
 
 WEB_DIRECTORY = "./web"
 
@@ -26,6 +28,26 @@ try:
     NODE_DISPLAY_NAME_MAPPINGS.update(_d_display)
 except Exception as e:
     print(f"[MiniMaxH3-LongVideo] 加载导演节点失败: {e}")
+
+# 加载内置人像后期节点包（custom_nodes/ComfyUI-PhotoEnhancePost）
+_PHOTO_ENHANCE_DIR = os.path.join(os.path.dirname(__file__), "custom_nodes", "ComfyUI-PhotoEnhancePost")
+_PHOTO_ENHANCE_INIT = os.path.join(_PHOTO_ENHANCE_DIR, "__init__.py")
+if os.path.isfile(_PHOTO_ENHANCE_INIT):
+    try:
+        _photo_pkg_name = "comfyui_minimax_h3_photo_enhance"
+        _photo_spec = importlib.util.spec_from_file_location(
+            _photo_pkg_name,
+            _PHOTO_ENHANCE_INIT,
+            submodule_search_locations=[_PHOTO_ENHANCE_DIR],
+        )
+        _photo_module = importlib.util.module_from_spec(_photo_spec)
+        sys.modules[_photo_pkg_name] = _photo_module
+        _photo_spec.loader.exec_module(_photo_module)
+        NODE_CLASS_MAPPINGS.update(_photo_module.NODE_CLASS_MAPPINGS)
+        NODE_DISPLAY_NAME_MAPPINGS.update(_photo_module.NODE_DISPLAY_NAME_MAPPINGS)
+        print(f"[MiniMaxH3-LongVideo] 已加载内置人像后期节点: {len(_photo_module.NODE_CLASS_MAPPINGS)} 个")
+    except Exception as e:
+        print(f"[MiniMaxH3-LongVideo] 加载内置人像后期节点失败: {e}")
 
 __all__ = ["NODE_CLASS_MAPPINGS", "NODE_DISPLAY_NAME_MAPPINGS", "WEB_DIRECTORY"]
 

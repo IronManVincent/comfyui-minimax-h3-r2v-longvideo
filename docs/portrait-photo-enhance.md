@@ -127,13 +127,8 @@ flowchart LR
 
 ### 4.1 自定义节点
 
-1. 将本仓库 `custom_nodes/ComfyUI-PhotoEnhancePost` 复制到 `ComfyUI/custom_nodes/ComfyUI-PhotoEnhancePost`；
-2. 安装依赖：
-
-```bash
-pip install -r custom_nodes/ComfyUI-PhotoEnhancePost/requirements.txt
-```
-
+1. 安装主仓库 `comfyui-minimax-h3-r2v-longvideo` 到 `ComfyUI/custom_nodes/` 即可，插件会自动加载内置的 `custom_nodes/ComfyUI-PhotoEnhancePost` 节点，**无需单独复制**；
+2. 依赖通常已随 ComfyUI 环境安装：`torch`、`numpy`、`Pillow`、`mediapipe`、`opencv-python`、`scikit-image`；
 3. 重启 ComfyUI，将 [`workflows/portrait_photo_enhance_v0.12.json`](../workflows/portrait_photo_enhance_v0.12.json) 拖入画布。
 
 ### 4.2 模型
