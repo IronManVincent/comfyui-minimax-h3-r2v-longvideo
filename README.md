@@ -57,21 +57,13 @@
 2. 选择工作流，拖入 ComfyUI 画布；
 3. 按文档填入参考素材与提示词，点击 Queue 运行。
 
-**人像后期最简启动**
-
-```bash
-cp -r custom_nodes/ComfyUI-PhotoEnhancePost ComfyUI/custom_nodes/
-pip install -r ComfyUI/custom_nodes/ComfyUI-PhotoEnhancePost/requirements.txt
-# 重启 ComfyUI，拖入 workflows/portrait_photo_enhance_v0.12.json
-# 在 LoadImage 选择照片，保持 auto_exposure=true，运行
-```
-
-**长视频导演台最简安装**
+**最简安装（一个人像后期 / 长视频 / 动作迁移共用）**
 
 ```bash
 cd ComfyUI/custom_nodes
 git clone https://github.com/IronManVincent/comfyui-minimax-h3-r2v-longvideo.git ComfyUI-MiniMaxH3-LongVideo
-# 重启 ComfyUI，节点自动加载
+# 重启 ComfyUI：长视频导演节点、动作迁移节点、内置人像后期 PE_* 节点自动加载
+# 无需单独复制或安装 ComfyUI-PhotoEnhancePost
 ```
 
 ---
