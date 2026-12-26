@@ -4,6 +4,35 @@
 
 ---
 
+## [壁纸 v1.1] - 2026-12-26
+
+### 版本定位
+
+在 v1.0 的 2K 起稿 → 4K 超分链路上，新增**局部测光 + 人物保护**：不再用全图平均亮度一刀切压暗，只压背景高光，保持人物脸部与身体原始亮度。对应工作流：`workflows/qwen_wallpaper_4k_v1.1.json`。
+
+### 核心变化
+
+- **人像保护蒙版**：新增 `easy humanSegmentation`（MediaPipe `selfie_multiclass_256x256.tflite`，`mask_components="1,2,3,4,5"`）→ `GrowMaskWithBlur`（expand 4 / blur 4 / fill_holes true），取反相蒙版作为背景区域。
+- **仅背景压暗**：`ColorsCorrectNode`（案例 01 默认 `brightness 0.85 / gamma 0.70`）只作为背景压暗候选；`ImageCompositeMasked` 以原 2K 为 destination、压暗结果为 source、背景蒙版为 mask，人物区域保留原始亮度。
+- **拓扑与布局**：22 节点 / 19 连线 / 6 分区；新增节点 17–22 归入「③ 局部测光调色」分区，分区与节点无重叠；`MaskPreview` 可直接查看背景蒙版（白=受调色区，黑=人物保护区）。
+- **新增模型与依赖**：`ComfyUI-Easy-Use`（`easy humanSegmentation`）、`ComfyUI-KJNodes`（`GrowMaskWithBlur` / `MaskPreview`）、`models/mediapipe/selfie_multiclass_256x256.tflite`。
+- **质检脚本**：新增 `scripts/wallpaper_local_metering_qc.py`，按背景 / 人物 / 脸部皮肤 / 身体皮肤分区输出 BT.709 luma 统计和 `local_tone_pass` 判定。
+- **预览素材**：`assets/examples/wallpaper_4k/01_coast.jpg` 与 `hero.jpg` 更新为 v1.1 局部压暗效果。
+
+### 实测
+
+- 案例 01 全链：RTX 5060 8GB 约 233.6 秒，输出 3840×2160 PNG；背景 194.0 → 139.1，脸部皮肤 141.3 → 141.3，身体皮肤 151.2 → 148.4，人物不再被连带压暗。
+- 案例 02/03 局部调色分支回归通过（节点 8 亮度/伽马=1.0），最大像素差 4–5，QC 判定 `no_person / none`。
+- 局部测光 QC：`verdict=background_bright_person_normal`、`action=background_only_darken_protect_person`、`local_tone_pass=true`。
+
+### 兼容性与注意事项
+
+- 需安装 `ComfyUI-Easy-Use`、`ComfyUI-KJNodes`，并下载 `selfie_multiclass_256x256.tflite` 放到 `ComfyUI/models/mediapipe/`。
+- 无人像壁纸请把节点 8 亮度/伽马设为 1.0 或 Bypass，避免把整张图当背景压暗。
+- 256×256 分割对极细碎发/极小人物可能有 1–3px 边界误差；可用节点 19 的 `expand` / `blur_radius` 微调。
+
+---
+
 ## [壁纸 v1.0] - 2026-12-26
 
 ### 版本定位
