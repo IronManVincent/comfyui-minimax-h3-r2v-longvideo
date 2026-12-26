@@ -10,7 +10,7 @@ import importlib.util
 WEB_DIRECTORY = "./web"
 
 # 动态导入nodes子模块
-_NODE_MODULES = ["director", "utils"]
+_NODE_MODULES = ["director", "utils", "wallpaper_tone"]
 for mod_name in _NODE_MODULES:
     try:
         importlib.import_module(f".nodes.{mod_name}", __name__)
@@ -28,6 +28,15 @@ try:
     NODE_DISPLAY_NAME_MAPPINGS.update(_d_display)
 except Exception as e:
     print(f"[MiniMaxH3-LongVideo] 加载导演节点失败: {e}")
+
+try:
+    from .nodes.wallpaper_tone import NODE_CLASS_MAPPINGS as _w_mappings
+    from .nodes.wallpaper_tone import NODE_DISPLAY_NAME_MAPPINGS as _w_display
+    NODE_CLASS_MAPPINGS.update(_w_mappings)
+    NODE_DISPLAY_NAME_MAPPINGS.update(_w_display)
+    print(f"[MiniMaxH3-LongVideo] 已加载壁纸通透校正节点: {list(_w_mappings.keys())}")
+except Exception as e:
+    print(f"[MiniMaxH3-LongVideo] 加载壁纸通透校正节点失败: {e}")
 
 # 加载内置人像后期节点包（custom_nodes/ComfyUI-PhotoEnhancePost）
 _PHOTO_ENHANCE_DIR = os.path.join(os.path.dirname(__file__), "custom_nodes", "ComfyUI-PhotoEnhancePost")

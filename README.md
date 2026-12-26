@@ -9,7 +9,7 @@
 ![LongVideo](https://img.shields.io/badge/LongVideo-v2.1.0-orange)
 ![ActionTransfer](https://img.shields.io/badge/Action%20Transfer-v1.13-purple)
 ![Portrait](https://img.shields.io/badge/Portrait%20Photo%20Enhance-v0.12-brightgreen)
-![Wallpaper](https://img.shields.io/badge/Wallpaper%204K-v1.2-amber)
+![Wallpaper](https://img.shields.io/badge/Wallpaper%204K-v1.3-amber)
 ![GPU](https://img.shields.io/badge/GPU-RTX%205060%208GB-red)
 
 <table>
@@ -30,9 +30,9 @@
   <sub>氛围感水光妆 · 自适应亮度 · 4K</sub>
 </td>
 <td align="center" width="25%">
-  <a href="docs/qwen-wallpaper-4k.md"><img src="assets/examples/wallpaper_4k/01_coast.jpg" alt="横版 4K 壁纸" height="220"></a><br>
-  <b>横版 4K 壁纸 v1.2</b><br>
-  <sub>Qwen-Image 2.1 · 模型直出 · 4K 超分</sub>
+  <a href="docs/qwen-wallpaper-4k.md"><img src="assets/examples/wallpaper_4k/01_terrace_night.jpg" alt="横版 4K 壁纸" height="220"></a><br>
+  <b>横版 4K 壁纸 v1.3</b><br>
+  <sub>通透校正 · 真人质感 · 4K 超分</sub>
 </td>
 </tr>
 </table>
@@ -46,7 +46,7 @@
 | **长视频导演台** | v2.1.0 | 参考图 + 分镜提示词 → 带音频长视频 | 多段分镜、镜头与运镜、段间 audio 上下文延续、Larry Turbo 加速 | [minimax-longvideo.md](docs/minimax-longvideo.md) |
 | **动作迁移** | v1.13 | 人物参考图 + 动作参考视频 → 10 秒竖版短片 | 自动生成深度白模、动作与节拍迁移、SeedVR2 2× 超分、RIFE 60fps、四个能力开关 | [文档](docs/action-transfer.md) · [▶ 在线预览](https://ironmanvincent.github.io/comfyui-minimax-h3-r2v-longvideo/docs/action-transfer-preview.html) |
 | **人像后期** | v0.12 | 单张人像照片 → 4K 竖版 PNG | 原有元素优先、参考图亮度自适应、氛围感水光妆、单反浅景深、全图 4K 细节 | [portrait-photo-enhance.md](docs/portrait-photo-enhance.md) |
-| **横版 4K 壁纸** | v1.2 | 中文提示词 → 3840×2160 PNG | Qwen-Image 2.1 2K 直出、不做自动抠图或自动调色、RealESRGAN 4× + Lanczos 4K、内置 3 条完整提示词 | [qwen-wallpaper-4k.md](docs/qwen-wallpaper-4k.md) |
+| **横版 4K 壁纸** | v1.3 | 中文提示词 → 3840×2160 PNG | Qwen-Image 2.1 2K 直出、分位数通透校正（补黑白场 + 去黄/去绿）、不抠图、RealESRGAN 4× + Lanczos 4K、内置 3 条完整提示词 | [qwen-wallpaper-4k.md](docs/qwen-wallpaper-4k.md) |
 
 > ▶ **动作迁移 v1.13 在线预览**：[深度白模 ↔ 成片同步播放](https://ironmanvincent.github.io/comfyui-minimax-h3-r2v-longvideo/docs/action-transfer-preview.html)（支持同步播放/暂停、共享时间轴、倍速与循环）
 
@@ -55,7 +55,7 @@
 - 长视频导演台：[`minimax_h3_r2v_longvideo_v2.1.0.json`](minimax_h3_r2v_longvideo_v2.1.0.json)（v2.0.0 导演台版：[`workflows/minimax_h3_r2v_longvideo_v2.0.0.json`](workflows/minimax_h3_r2v_longvideo_v2.0.0.json)）
 - 动作迁移：[`workflows/minimax_h3_r2v_action_transfer_v1.13.json`](workflows/minimax_h3_r2v_action_transfer_v1.13.json)（上一稳定版：[`workflows/minimax_h3_r2v_action_transfer_v1.11.json`](workflows/minimax_h3_r2v_action_transfer_v1.11.json)）
 - 人像后期：[`workflows/portrait_photo_enhance_v0.12.json`](workflows/portrait_photo_enhance_v0.12.json)
-- 横版 4K 壁纸：[`workflows/qwen_wallpaper_4k_v1.2.json`](workflows/qwen_wallpaper_4k_v1.2.json)（上一稳定版：[`workflows/qwen_wallpaper_4k_v1.0.json`](workflows/qwen_wallpaper_4k_v1.0.json)；局部测光版 v1.1 已归档：[`workflows/archive/qwen_wallpaper_4k_v1.1.json`](workflows/archive/qwen_wallpaper_4k_v1.1.json)）
+- 横版 4K 壁纸：[`workflows/qwen_wallpaper_4k_v1.3.json`](workflows/qwen_wallpaper_4k_v1.3.json)（上一稳定版：[`workflows/qwen_wallpaper_4k_v1.2.json`](workflows/qwen_wallpaper_4k_v1.2.json)；已归档：[`v1.1`](workflows/archive/qwen_wallpaper_4k_v1.1.json)、[`v1.0`](workflows/archive/qwen_wallpaper_4k_v1.0.json)）
 
 ---
 
@@ -65,12 +65,12 @@
 2. 选择工作流，拖入 ComfyUI 画布；
 3. 按文档填入参考素材与提示词，点击 Queue 运行。
 
-**最简安装（人像后期等需要内置自定义节点的工作流）**
+**最简安装（人像后期、壁纸通透校正等需要内置自定义节点的工作流）**
 
 ```bash
 cd ComfyUI/custom_nodes
 git clone https://github.com/IronManVincent/comfyui-minimax-h3-r2v-longvideo.git ComfyUI-MiniMaxH3-LongVideo
-# 重启 ComfyUI：长视频导演节点、动作迁移节点、内置人像后期 PE_* 节点自动加载
+# 重启 ComfyUI：长视频导演节点、动作迁移节点、内置人像后期 PE_* 与壁纸通透校正节点自动加载
 # 无需单独复制或安装 ComfyUI-PhotoEnhancePost
 ```
 
@@ -83,7 +83,7 @@ git clone https://github.com/IronManVincent/comfyui-minimax-h3-r2v-longvideo.git
 | [长视频导演台详细文档](docs/minimax-longvideo.md) | 功能特点、速度与硬件、安装依赖、模型清单、导演台界面、架构、参数、FAQ |
 | [动作迁移详细文档](docs/action-transfer.md) | 素材区、自动深度白模、四段流水线、四个开关、快速开始、实测耗时、FAQ |
 | [人像后期详细文档](docs/portrait-photo-enhance.md) | 处理链路、明暗效果对比、1:1 细节、实测指标、安装使用、调参速查、性能 |
-| [横版 4K 壁纸详细文档](docs/qwen-wallpaper-4k.md) | 模型直出链路、3 条完整提示词、安装使用、调参速查、实测与限制、v1.1 归档说明 |
+| [横版 4K 壁纸详细文档](docs/qwen-wallpaper-4k.md) | 通透校正链路、3 条完整提示词、安装使用、调参速查、实测与限制、v1.0/v1.1 归档说明 |
 | [提示词与示例](docs/examples.md) | 完整提示词、模型配置、测试参数 |
 | [更新日志](CHANGELOG.md) | 历史版本与详细变更记录 |
 
@@ -96,7 +96,7 @@ git clone https://github.com/IronManVincent/comfyui-minimax-h3-r2v-longvideo.git
 | 长视频导演台 | **v2.1.0** | `context_audio` 音频上下文延续、耗时优化 27%、镜头语言升级 |
 | 动作迁移 | **v1.13** | 原始视频自动生成深度白模、独立素材区、动作迁移、2× 超分、60fps 补帧 |
 | 人像后期 | **v0.12** | 参考图亮度自适应、亮图高光保护、氛围感水光妆、全图 4K 真实细节 |
-| 横版 4K 壁纸 | **v1.2** | 移除自动局部测光与人物分割，回到模型直出 2K → 4K；避免发丝/肩部光晕，零额外自定义节点依赖 |
+| 横版 4K 壁纸 | **v1.3** | 新增 `WQ_TransparencyGrade` 通透校正：分位数补黑白场 + 中性高光去黄/暗部去绿，不抠图、无人物蒙版；提示词同步写入通透法与真人感约束 |
 
 ---
 
