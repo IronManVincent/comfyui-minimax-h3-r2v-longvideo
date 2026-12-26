@@ -1,0 +1,1024 @@
+{
+  "id": "b3f7c2a1-4d5e-4f6a-9b8c-0d1e2f3a4b5c",
+  "revision": 0,
+  "last_node_id": 17,
+  "last_link_id": 12,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "UNETLoader",
+      "pos": [
+        80,
+        320
+      ],
+      "size": [
+        480,
+        100
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "unet_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "unet_name"
+          },
+          "link": null
+        },
+        {
+          "name": "weight_dtype",
+          "type": "COMBO",
+          "widget": {
+            "name": "weight_dtype"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            3
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "UNETLoader",
+        "cnr_id": "comfy-core",
+        "ver": "0.50.0"
+      },
+      "title": "扩散模型 UNet · Qwen-Image 2.1 int8",
+      "widgets_values": [
+        "qwen_image_2.1_int8_convrot.safetensors",
+        "default"
+      ],
+      "widgets_values_named": {
+        "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+        "weight_dtype": "default"
+      }
+    },
+    {
+      "id": 2,
+      "type": "CLIPLoader",
+      "pos": [
+        80,
+        480
+      ],
+      "size": [
+        500,
+        140
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "clip_name"
+          },
+          "link": null
+        },
+        {
+          "name": "type",
+          "type": "COMBO",
+          "widget": {
+            "name": "type"
+          },
+          "link": null
+        },
+        {
+          "name": "device",
+          "type": "COMBO",
+          "widget": {
+            "name": "device"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            1
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPLoader",
+        "cnr_id": "comfy-core",
+        "ver": "0.50.0"
+      },
+      "title": "文本编码器 CLIP · Qwen3VL 8B int8",
+      "widgets_values": [
+        "qwen3vl_8b_int8_convrot.safetensors",
+        "qwen_image",
+        "default"
+      ],
+      "widgets_values_named": {
+        "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+        "type": "qwen_image",
+        "device": "default"
+      }
+    },
+    {
+      "id": 3,
+      "type": "VAELoader",
+      "pos": [
+        80,
+        680
+      ],
+      "size": [
+        480,
+        100
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "vae_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "vae_name"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            2
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAELoader",
+        "cnr_id": "comfy-core",
+        "ver": "0.50.0"
+      },
+      "title": "VAE · Qwen-Image 2.1 bf16",
+      "widgets_values": [
+        "qwen_image_2.1_vae_bf16.safetensors"
+      ],
+      "widgets_values_named": {
+        "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+      }
+    },
+    {
+      "id": 4,
+      "type": "TextEncodeQwenImage21",
+      "pos": [
+        820,
+        320
+      ],
+      "size": [
+        620,
+        880
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 1
+        },
+        {
+          "name": "prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "prompt"
+          },
+          "link": null
+        },
+        {
+          "name": "negative_prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "negative_prompt"
+          },
+          "link": null
+        },
+        {
+          "name": "resolution",
+          "type": "INT",
+          "widget": {
+            "name": "resolution"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "links": [
+            4
+          ]
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "links": [
+            5
+          ]
+        },
+        {
+          "name": "latent",
+          "type": "LATENT",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "TextEncodeQwenImage21",
+        "cnr_id": "comfy-core",
+        "ver": "0.50.0"
+      },
+      "title": "提示词（默认：清晨海岸·元气笑容 v5_01）",
+      "widgets_values": [
+        "一张 16:9 横版 4K 电影感写实人像壁纸，近景半身构图，人物位于画面右侧约三分之二。18 岁成年东亚女性侧身倚在清晨海滨观景台的白色栏杆旁，上身在画面中占据约 60% 高度，画框下缘裁切在腰胯至大腿上段，不露脚部；身体微侧，肩膀转向镜头，头轻轻偏转，一只手抬起轻撩被海风吹起的鬓发，另一只手自然垂在身侧画框外。镜头 85mm f/2.0、距离约 1.6 米、平视略低约 3°。她有一张甜美鹅蛋脸：圆润明亮的小鹿眼，自然野生眉，小巧鼻头，饱满苹果肌，脸颊有浅浅酒窝，珊瑚橘粉唇色；黑茶色长发扎成高马尾，额前与脸侧几缕碎发被海风吹起，发丝在逆光里发亮；冷白瓷感肌肤，水润光泽细腻紧致有胶原蛋白感，半哑光柔雾底，保留细小毛孔、细软绒毛与轻微自然肤色不均，低磨皮未精修，肩颈与手臂肤色统一。她身材火辣、曲线饱满：腰肢纤细，胸部丰满挺拔，臀部圆润上翘，腿部线条修长紧实。她身穿奶白色短款深 V 针织上衣，罗纹清晰贴合饱满胸线，衣长到腰上方，露出一截纤细腰线；下穿高腰浅蓝牛仔热裤，金属纽扣与裤腰线清晰；外搭一件淡蓝色亚麻长袖衬衫，自然敞开披在双肩，衣袖和海风一起轻轻扬起。她嘴角大幅上扬，露出整齐洁白的牙齿，眼睛笑得弯成月牙，眼神明亮有神地直视镜头，神态阳光、有朝气、甜美可爱，像正在和喜欢的人打招呼。场景是清晨的海滨观景台：白色栏杆、木栈道、盛开的三角梅和远处碧蓝海面与海岸线清晰可见，天空有柔和的淡金色薄云，海面泛着细碎晨光；主光是日出后低角度的暖金色逆光，勾出飞扬的发丝与肩线，前方一块柔白反光板轻托面部阴影；整体明亮通透但曝光克制、不刺眼，肤色自然红润，高光柔和不过曝，暗部保留针织、牛仔与亚麻纹理。真实摄影，自然传感器噪点与细腻胶片颗粒，画面中仅出现这位女性与海滨环境。",
+        "worst quality, low quality, blurry, deformed, bad anatomy, bad hands, extra fingers, missing fingers, extra arms, extra limbs, extra people, watermark, text, logo, signature, border, frame, anime, cartoon, illustration, 3d render, plastic skin, doll face, over-retouched, oversaturated, overly bright, harsh glare, blown highlights, pure black background, crushed shadows, dull eyes, blank expression, limp hair, crossed legs, bare feet, nudity, explicit, velvet, bedroom",
+        1024
+      ],
+      "widgets_values_named": {
+        "prompt": "一张 16:9 横版 4K 电影感写实人像壁纸，近景半身构图，人物位于画面右侧约三分之二。18 岁成年东亚女性侧身倚在清晨海滨观景台的白色栏杆旁，上身在画面中占据约 60% 高度，画框下缘裁切在腰胯至大腿上段，不露脚部；身体微侧，肩膀转向镜头，头轻轻偏转，一只手抬起轻撩被海风吹起的鬓发，另一只手自然垂在身侧画框外。镜头 85mm f/2.0、距离约 1.6 米、平视略低约 3°。她有一张甜美鹅蛋脸：圆润明亮的小鹿眼，自然野生眉，小巧鼻头，饱满苹果肌，脸颊有浅浅酒窝，珊瑚橘粉唇色；黑茶色长发扎成高马尾，额前与脸侧几缕碎发被海风吹起，发丝在逆光里发亮；冷白瓷感肌肤，水润光泽细腻紧致有胶原蛋白感，半哑光柔雾底，保留细小毛孔、细软绒毛与轻微自然肤色不均，低磨皮未精修，肩颈与手臂肤色统一。她身材火辣、曲线饱满：腰肢纤细，胸部丰满挺拔，臀部圆润上翘，腿部线条修长紧实。她身穿奶白色短款深 V 针织上衣，罗纹清晰贴合饱满胸线，衣长到腰上方，露出一截纤细腰线；下穿高腰浅蓝牛仔热裤，金属纽扣与裤腰线清晰；外搭一件淡蓝色亚麻长袖衬衫，自然敞开披在双肩，衣袖和海风一起轻轻扬起。她嘴角大幅上扬，露出整齐洁白的牙齿，眼睛笑得弯成月牙，眼神明亮有神地直视镜头，神态阳光、有朝气、甜美可爱，像正在和喜欢的人打招呼。场景是清晨的海滨观景台：白色栏杆、木栈道、盛开的三角梅和远处碧蓝海面与海岸线清晰可见，天空有柔和的淡金色薄云，海面泛着细碎晨光；主光是日出后低角度的暖金色逆光，勾出飞扬的发丝与肩线，前方一块柔白反光板轻托面部阴影；整体明亮通透但曝光克制、不刺眼，肤色自然红润，高光柔和不过曝，暗部保留针织、牛仔与亚麻纹理。真实摄影，自然传感器噪点与细腻胶片颗粒，画面中仅出现这位女性与海滨环境。",
+        "negative_prompt": "worst quality, low quality, blurry, deformed, bad anatomy, bad hands, extra fingers, missing fingers, extra arms, extra limbs, extra people, watermark, text, logo, signature, border, frame, anime, cartoon, illustration, 3d render, plastic skin, doll face, over-retouched, oversaturated, overly bright, harsh glare, blown highlights, pure black background, crushed shadows, dull eyes, blank expression, limp hair, crossed legs, bare feet, nudity, explicit, velvet, bedroom",
+        "resolution": 1024
+      }
+    },
+    {
+      "id": 5,
+      "type": "EmptyLatentImage",
+      "pos": [
+        820,
+        1260
+      ],
+      "size": [
+        340,
+        100
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "width",
+          "type": "INT",
+          "widget": {
+            "name": "width"
+          },
+          "link": null
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "widget": {
+            "name": "height"
+          },
+          "link": null
+        },
+        {
+          "name": "batch_size",
+          "type": "INT",
+          "widget": {
+            "name": "batch_size"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            6
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "EmptyLatentImage",
+        "cnr_id": "comfy-core",
+        "ver": "0.50.0"
+      },
+      "title": "2K 起稿画布 · 2560×1440（16:9）",
+      "widgets_values": [
+        2560,
+        1440,
+        1
+      ],
+      "widgets_values_named": {
+        "width": 2560,
+        "height": 1440,
+        "batch_size": 1
+      }
+    },
+    {
+      "id": 6,
+      "type": "KSampler",
+      "pos": [
+        1560,
+        320
+      ],
+      "size": [
+        360,
+        560
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 3
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 4
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 5
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 6
+        },
+        {
+          "name": "seed",
+          "type": "INT",
+          "widget": {
+            "name": "seed"
+          },
+          "link": null
+        },
+        {
+          "name": "steps",
+          "type": "INT",
+          "widget": {
+            "name": "steps"
+          },
+          "link": null
+        },
+        {
+          "name": "cfg",
+          "type": "FLOAT",
+          "widget": {
+            "name": "cfg"
+          },
+          "link": null
+        },
+        {
+          "name": "sampler_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "sampler_name"
+          },
+          "link": null
+        },
+        {
+          "name": "scheduler",
+          "type": "COMBO",
+          "widget": {
+            "name": "scheduler"
+          },
+          "link": null
+        },
+        {
+          "name": "denoise",
+          "type": "FLOAT",
+          "widget": {
+            "name": "denoise"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            7
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "KSampler",
+        "cnr_id": "comfy-core",
+        "ver": "0.50.0"
+      },
+      "title": "采样器 · 40 步 / CFG 1 / euler / simple",
+      "widgets_values": [
+        2026122651,
+        "fixed",
+        40,
+        1,
+        "euler",
+        "simple",
+        1
+      ],
+      "widgets_values_named": {
+        "seed": 2026122651,
+        "control_after_generate": "fixed",
+        "steps": 40,
+        "cfg": 1,
+        "sampler_name": "euler",
+        "scheduler": "simple",
+        "denoise": 1
+      }
+    },
+    {
+      "id": 7,
+      "type": "VAEDecode",
+      "pos": [
+        1560,
+        960
+      ],
+      "size": [
+        220,
+        100
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 7
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 2
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            8
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEDecode",
+        "cnr_id": "comfy-core",
+        "ver": "0.50.0"
+      },
+      "title": "VAE 解码 → 2K 位图"
+    },
+    {
+      "id": 17,
+      "type": "SplitImageWithAlpha",
+      "pos": [
+        1900,
+        960
+      ],
+      "size": [
+        200,
+        80
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 8
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            9
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SplitImageWithAlpha",
+        "cnr_id": "comfy-core",
+        "ver": "0.50.0"
+      },
+      "title": "分离 Alpha → RGB（直出）"
+    },
+    {
+      "id": 9,
+      "type": "UpscaleModelLoader",
+      "pos": [
+        2420,
+        340
+      ],
+      "size": [
+        280,
+        100
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "model_name"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "UPSCALE_MODEL",
+          "type": "UPSCALE_MODEL",
+          "links": [
+            10
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "UpscaleModelLoader",
+        "cnr_id": "comfy-core",
+        "ver": "0.50.0"
+      },
+      "title": "超分模型 · RealESRGAN_x4plus",
+      "widgets_values": [
+        "RealESRGAN_x4plus.safetensors"
+      ],
+      "widgets_values_named": {
+        "model_name": "RealESRGAN_x4plus.safetensors"
+      }
+    },
+    {
+      "id": 10,
+      "type": "ImageUpscaleWithModel",
+      "pos": [
+        2820,
+        340
+      ],
+      "size": [
+        260,
+        140
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "upscale_model",
+          "type": "UPSCALE_MODEL",
+          "link": 10
+        },
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 9
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            11
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageUpscaleWithModel",
+        "cnr_id": "comfy-core",
+        "ver": "0.50.0"
+      },
+      "title": "RealESRGAN 4× 细节超分"
+    },
+    {
+      "id": 11,
+      "type": "ImageScale",
+      "pos": [
+        3200,
+        340
+      ],
+      "size": [
+        240,
+        160
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 11
+        },
+        {
+          "name": "upscale_method",
+          "type": "COMBO",
+          "widget": {
+            "name": "upscale_method"
+          },
+          "link": null
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "widget": {
+            "name": "width"
+          },
+          "link": null
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "widget": {
+            "name": "height"
+          },
+          "link": null
+        },
+        {
+          "name": "crop",
+          "type": "COMBO",
+          "widget": {
+            "name": "crop"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            12
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageScale",
+        "cnr_id": "comfy-core",
+        "ver": "0.50.0"
+      },
+      "title": "Lanczos 缩至 4K · 3840×2160（16:9）",
+      "widgets_values": [
+        "lanczos",
+        3840,
+        2160,
+        "disabled"
+      ],
+      "widgets_values_named": {
+        "upscale_method": "lanczos",
+        "width": 3840,
+        "height": 2160,
+        "crop": "disabled"
+      }
+    },
+    {
+      "id": 12,
+      "type": "SaveImage",
+      "pos": [
+        3560,
+        340
+      ],
+      "size": [
+        240,
+        280
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 12
+        },
+        {
+          "name": "filename_prefix",
+          "type": "STRING",
+          "widget": {
+            "name": "filename_prefix"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SaveImage",
+        "cnr_id": "comfy-core",
+        "ver": "0.50.0"
+      },
+      "title": "保存 4K PNG",
+      "widgets_values": [
+        "Qwen2.1壁纸_16x9_4K_v1.2"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "Qwen2.1壁纸_16x9_4K_v1.2"
+      }
+    },
+    {
+      "id": 13,
+      "type": "MarkdownNote",
+      "pos": [
+        20,
+        20
+      ],
+      "size": [
+        3780,
+        160
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "MarkdownNote",
+        "cnr_id": "comfy-core",
+        "ver": "0.50.0"
+      },
+      "widgets_values": [
+        "## 🖼️ Qwen-Image 2.1 · 16:9 横版 4K 壁纸全流程 v1.2（模型直出 · 无自动调色）\n\n**流程**：Qwen-Image 2.1 文生图 2K（2560×1440 / 40 步 / CFG 1 / euler / simple）→ 分离 Alpha → RealESRGAN 4× → Lanczos 3840×2160 → 保存 PNG。\n\n**v1.2 调整**：移除 v1.1 的自动局部测光调色与人物分割。低分辨率 256×256 蒙版 + 边缘羽化会在发丝、肩部产生一圈光圈，效果不如模型直出；v1.2 不再做任何自动抠图或自动调色，保留模型原始明暗与色彩。\n\n**用法**：三张案例均直接 Queue；要换案例，从下方「案例提示词库」整段复制提示词到节点 4，并把节点 6 的 seed 改成对应值。需要压暗/提亮请在提示词里写明曝光与光线，或自行在后续流程手动调色。\n\n**依赖**：仅 ComfyUI 原生节点 + Qwen-Image 2.1 三个模型 + RealESRGAN_x4plus，无需额外人物分割模型或调色节点。"
+      ]
+    },
+    {
+      "id": 14,
+      "type": "MarkdownNote",
+      "pos": [
+        60,
+        1660
+      ],
+      "size": [
+        1220,
+        700
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "MarkdownNote",
+        "cnr_id": "comfy-core",
+        "ver": "0.50.0"
+      },
+      "widgets_values": [
+        "### 案例 01 · 清晨海岸·元气笑容\n\n**seed**：`2026122651`　**调色**：无，模型直出\n\n**正向提示词（整段复制）**\n\n```text\n一张 16:9 横版 4K 电影感写实人像壁纸，近景半身构图，人物位于画面右侧约三分之二。18 岁成年东亚女性侧身倚在清晨海滨观景台的白色栏杆旁，上身在画面中占据约 60% 高度，画框下缘裁切在腰胯至大腿上段，不露脚部；身体微侧，肩膀转向镜头，头轻轻偏转，一只手抬起轻撩被海风吹起的鬓发，另一只手自然垂在身侧画框外。镜头 85mm f/2.0、距离约 1.6 米、平视略低约 3°。她有一张甜美鹅蛋脸：圆润明亮的小鹿眼，自然野生眉，小巧鼻头，饱满苹果肌，脸颊有浅浅酒窝，珊瑚橘粉唇色；黑茶色长发扎成高马尾，额前与脸侧几缕碎发被海风吹起，发丝在逆光里发亮；冷白瓷感肌肤，水润光泽细腻紧致有胶原蛋白感，半哑光柔雾底，保留细小毛孔、细软绒毛与轻微自然肤色不均，低磨皮未精修，肩颈与手臂肤色统一。她身材火辣、曲线饱满：腰肢纤细，胸部丰满挺拔，臀部圆润上翘，腿部线条修长紧实。她身穿奶白色短款深 V 针织上衣，罗纹清晰贴合饱满胸线，衣长到腰上方，露出一截纤细腰线；下穿高腰浅蓝牛仔热裤，金属纽扣与裤腰线清晰；外搭一件淡蓝色亚麻长袖衬衫，自然敞开披在双肩，衣袖和海风一起轻轻扬起。她嘴角大幅上扬，露出整齐洁白的牙齿，眼睛笑得弯成月牙，眼神明亮有神地直视镜头，神态阳光、有朝气、甜美可爱，像正在和喜欢的人打招呼。场景是清晨的海滨观景台：白色栏杆、木栈道、盛开的三角梅和远处碧蓝海面与海岸线清晰可见，天空有柔和的淡金色薄云，海面泛着细碎晨光；主光是日出后低角度的暖金色逆光，勾出飞扬的发丝与肩线，前方一块柔白反光板轻托面部阴影；整体明亮通透但曝光克制、不刺眼，肤色自然红润，高光柔和不过曝，暗部保留针织、牛仔与亚麻纹理。真实摄影，自然传感器噪点与细腻胶片颗粒，画面中仅出现这位女性与海滨环境。\n```\n"
+      ]
+    },
+    {
+      "id": 15,
+      "type": "MarkdownNote",
+      "pos": [
+        1320,
+        1660
+      ],
+      "size": [
+        1220,
+        700
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "MarkdownNote",
+        "cnr_id": "comfy-core",
+        "ver": "0.50.0"
+      },
+      "widgets_values": [
+        "### 案例 02 · 未来科幻·蓝调海上都市\n\n**seed**：`2026122652`　**调色**：无，模型直出\n\n**正向提示词（整段复制）**\n\n```text\n一张 16:9 横版 4K 电影感科幻概念设计壁纸，未来 2180 年的海上超级都市全景，蓝调时刻的高空俯拍广角构图，镜头 24mm、f/8。画面中央与右侧是层叠起伏的弧形玻璃摩天楼、生态穹顶、空中花园栈桥与环形观景塔，高架磁悬浮列车穿过楼群，几架流线型飞行器拖着柔和光尾划过天空；城市窗灯、航道灯与抽象全息光牌点缀其间，光牌上没有任何可读文字；海面占画面下三分之一，倒映着城市霓虹与航道灯，海浪纹理细腻；远处海平线留着一抹橙粉色晚霞和薄雾，天空从深青蓝渐变到暖金。深青蓝与琥珀金电影感配色，层次分明，整体中低调、暗部约五成但建筑、海面和雾气细节清晰可辨，高光克制不过曝，不是纯黑背景。精细科幻建筑概念艺术，真实光学镜头质感，薄雾空气感，无人物，无车辆主体，无文字、无 Logo、无水印。\n```\n"
+      ]
+    },
+    {
+      "id": 16,
+      "type": "MarkdownNote",
+      "pos": [
+        2580,
+        1660
+      ],
+      "size": [
+        1220,
+        700
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "MarkdownNote",
+        "cnr_id": "comfy-core",
+        "ver": "0.50.0"
+      },
+      "widgets_values": [
+        "### 案例 03 · 夕阳草地·金毛幼犬\n\n**seed**：`2026122653`　**调色**：无，模型直出\n\n**正向提示词（整段复制）**\n\n```text\n一张 16:9 横版 4K 电影感宠物写真壁纸，黄昏逆光草地上的抓拍，低机位平视，镜头 85mm f/2.0。画面中只有一只毛茸茸的金毛幼犬，位于画面偏右侧，占画面约一半高度，正朝镜头欢快奔跑，四爪腾空，耳朵向后飞起，尾巴扬起，嘴角上扬张开、露出粉色小舌头，眼睛圆亮有神，神态开心、有活力、治愈可爱。幼犬的毛发根根分明、蓬松柔软，逆光在绒毛边缘勾出金色轮廓光。背景是浅景深虚化的金色夕阳光斑、野花、远处深绿色树林和一片暖橙色天空，草地细节真实自然。整体暖金与深绿色调，曝光克制、不刺眼，暗部保留草地与毛发纹理，高光柔和不过曝。真实宠物摄影，自然传感器噪点与细腻胶片颗粒，画面中只有这只幼犬，无人物，无文字、无 Logo、无水印。\n```\n"
+      ]
+    }
+  ],
+  "links": [
+    [
+      1,
+      2,
+      0,
+      4,
+      0,
+      "CLIP"
+    ],
+    [
+      2,
+      3,
+      0,
+      7,
+      1,
+      "VAE"
+    ],
+    [
+      3,
+      1,
+      0,
+      6,
+      0,
+      "MODEL"
+    ],
+    [
+      4,
+      4,
+      0,
+      6,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      5,
+      4,
+      1,
+      6,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      6,
+      5,
+      0,
+      6,
+      3,
+      "LATENT"
+    ],
+    [
+      7,
+      6,
+      0,
+      7,
+      0,
+      "LATENT"
+    ],
+    [
+      8,
+      7,
+      0,
+      17,
+      0,
+      "IMAGE"
+    ],
+    [
+      9,
+      17,
+      0,
+      10,
+      1,
+      "IMAGE"
+    ],
+    [
+      10,
+      9,
+      0,
+      10,
+      0,
+      "UPSCALE_MODEL"
+    ],
+    [
+      11,
+      10,
+      0,
+      11,
+      0,
+      "IMAGE"
+    ],
+    [
+      12,
+      11,
+      0,
+      12,
+      0,
+      "IMAGE"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "Qwen-Image 2.1 4K 横版壁纸全流程 · v1.2（模型直出 · 无自动调色）",
+      "bounding": [
+        0,
+        0,
+        3860,
+        200
+      ],
+      "color": "#2563eb",
+      "font_size": 28
+    },
+    {
+      "id": 2,
+      "title": "① 模型加载 · Qwen-Image 2.1（2K 起点）",
+      "bounding": [
+        20,
+        220,
+        620,
+        640
+      ],
+      "color": "#3f789e",
+      "font_size": 24
+    },
+    {
+      "id": 3,
+      "title": "② 文生图 2K · 2560×1440 / 40 步 / CFG 1",
+      "bounding": [
+        760,
+        220,
+        1440,
+        1200
+      ],
+      "color": "#7c3aed",
+      "font_size": 24
+    },
+    {
+      "id": 4,
+      "title": "③ 4K 超分与保存 · RealESRGAN 4× → Lanczos 3840×2160（直出，不抠图不调色）",
+      "bounding": [
+        2360,
+        220,
+        1500,
+        480
+      ],
+      "color": "#059669",
+      "font_size": 22
+    },
+    {
+      "id": 5,
+      "title": "案例提示词库 · 3 张 4K 壁纸完整正向提示词（整段复制到节点 4）",
+      "bounding": [
+        0,
+        1560,
+        3860,
+        860
+      ],
+      "color": "#be185d",
+      "font_size": 24
+    }
+  ],
+  "definitions": {
+    "subgraphs": []
+  },
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.28,
+      "offset": [
+        40,
+        40
+      ]
+    },
+    "frontendVersion": "1.53.6",
+    "VHS_latentpreview": false,
+    "VHS_latentpreviewrate": 0,
+    "VHS_MetadataImage": true,
+    "VHS_KeepIntermediate": true
+  },
+  "version": 0.4
+}

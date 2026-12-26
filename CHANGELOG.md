@@ -4,7 +4,38 @@
 
 ---
 
-## [壁纸 v1.1] - 2026-12-26
+## [壁纸 v1.2] - 2026-12-26
+
+### 版本定位
+
+**模型直出版**：移除 v1.1 的自动局部测光调色与人物分割，Qwen-Image 2.1 直出 2K → RealESRGAN 4× → Lanczos 3840×2160。对应工作流：`workflows/qwen_wallpaper_4k_v1.2.json`。
+
+### 核心变化
+
+- **移除自动抠图与调色**：删除 `ColorsCorrectNode`、`easy humanSegmentation`、`GrowMaskWithBlur`、`ImageCompositeMasked`、`MaskPreview` 及对应说明节点，保留模型原始明暗与色彩。
+- **直出链路**：`VAEDecode` → `SplitImageWithAlpha` → `ImageUpscaleWithModel`（RealESRGAN 4×）→ `ImageScale`（Lanczos 3840×2160）→ `SaveImage`。
+- **零额外自定义节点**：仅需 ComfyUI 原生节点 + Qwen-Image 2.1 三个模型 + `RealESRGAN_x4plus`；不再依赖 `ComfyUI-Easy-Use`、`ComfyUI-KJNodes`、`ComfyUI_Custom_Nodes_AlekPet` 与 MediaPipe 分割模型。
+- **结构与布局**：16 节点 / 12 连线 / 5 分区；节点与分组全部对齐 20px 网格，分组间距 ≥120px，主链分组内边距 ≥60/90px，说明卡等宽等高顶对齐。
+- **归档与清理**：v1.1 归档至 `workflows/archive/qwen_wallpaper_4k_v1.1.json`；删除 `scripts/wallpaper_local_metering_qc.py`；根目录保留 v1.2 与上一稳定版 v1.0。
+- **预览素材**：`assets/examples/wallpaper_4k/01_coast.jpg` 与 `hero.jpg` 更新为 v1.2 直出效果。
+
+### 实测
+
+- 案例 01 全链：RTX 5060 8GB 约 235.8 秒，输出 `Wallpaper_v1.2_test_case01_00001_.png`，3840×2160 PNG（9.24 MB）。
+- 亮度核对：2K 原图平均 BT.709 luma 178.72 → v1.2 成图 179.15（仅超分/Lanczos 带来的微小差异）；v1.1 局部压暗版为 137.98。直出保留原图明暗，无人物蒙版边界。
+- 案例 02/03 保持原提示词与 seed，不启用任何调色分支。
+
+### 兼容性与注意事项
+
+- v1.1 的 256×256 人物分割 + 扩边/羽化蒙版会在发丝、肩部产生一圈光圈，观感不如模型直出；v1.2 不再做自动抠图/调色，需要明暗调整时请在提示词中写明曝光光线，或自行后期处理。
+- CFG=1 时负向提示基本不生效，画质与数量约束请写进正向提示词。
+- 8GB 显存建议单任务运行，避免与视频工作流并行导致 OOM。
+
+---
+
+## [壁纸 v1.1] - 2026-12-26（已归档）
+
+> ⚠️ 本版本自动局部测光/人物分割会在发丝、肩部周围产生光圈，已由 v1.2 模型直出版取代并归档，不建议新用户使用。
 
 ### 版本定位
 
