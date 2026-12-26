@@ -4,6 +4,32 @@
 
 ---
 
+## [壁纸 v1.0] - 2026-12-26
+
+### 版本定位
+
+新增横版 4K 壁纸全流程工作流：`workflows/qwen_wallpaper_4k_v1.0.json`，与长视频、动作迁移、人像后期并列，互不依赖。
+
+### 核心内容
+
+- **2K → 4K 全链**：Qwen-Image 2.1 文生图 2560×1440（40 步 / CFG 1 / euler / simple）→ 可选调色 → RealESRGAN_x4plus 4× → Lanczos 3840×2160 → 保存 PNG。
+- **可选调色口径**：案例 01 成图配方为“先伽马 1.45，再亮度 ×0.80”；按 `ColorsCorrectNode` 内部先亮度后 `pow(x,1/gamma)` 的实现，节点默认填 `brightness 0.85 / gamma 0.70`。实测输出平均亮度 123.6，与 v5 成图 125.8 相差约 2/255。
+- **内置提示词库**：画布下方 MarkdownNote 收纳 3 条完整正向提示词：清晨海岸·元气笑容、未来科幻·蓝调海上都市、夕阳草地·金毛幼犬；默认参数对应案例 01（seed `2026122651`）。
+- **结构与布局**：17 节点 / 13 连线 / 6 分组；模型加载、2K 文生图、可选调色、4K 超分保存、案例提示词库分区清晰。
+- **文档与素材**：新增 `docs/qwen-wallpaper-4k.md` 与 `assets/examples/wallpaper_4k/`（3 张预览 + 总览图），README 工作流列表同步扩为四条。
+
+### 实测
+
+- RTX 5060 8GB 全链默认参数两次跑通，输出 3840×2160 RGB PNG（约 8.7–9.3 MB）；修正调色参数后实测输出 `wallpaper_wf_v1.0_tonefix_00001_.png` 平均亮度 123.6。
+- 案例 03 提示词写“四爪腾空”，实测成片一只前爪抬起、一只靠近地面；已在文档中标注为采样波动，可通过换 seed 调整。
+
+### 注意事项
+
+- `ColorsCorrectNode` 来自 `ComfyUI_Custom_Nodes_AlekPet`；对 RGBA 输入会报 `wrong number of lut entries`，工作流已先用 `SplitImageWithAlpha` 分离 RGB。
+- CFG=1 时负向提示基本不起作用，画质与数量约束需写进正向提示词。
+
+---
+
 ## [动作迁移 v1.13] - 2026-12-26
 
 ### 版本定位
