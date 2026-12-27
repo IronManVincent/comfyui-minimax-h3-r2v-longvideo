@@ -1,35 +1,41 @@
 ﻿﻿# 🎬 ComfyUI MiniMax-H3 影像工作流
 
-四条互不依赖的 ComfyUI 工作流，覆盖**长视频生成**、**动作迁移**、**人像后期**与**横版 4K 壁纸生成**。每个工作流独立演进版本，按需取用。
+五条互不依赖的 ComfyUI 工作流，覆盖**长视频生成**、**动作迁移**、**人物资产四视图**、**人像后期**与**横版 4K 壁纸生成**。每个工作流独立演进版本，按需取用。
 
-> **仓库命名说明**：仓库名 `comfyui-minimax-h3-r2v-longvideo` 沿用了最初的 MiniMax-H3 长视频导演台名称；当前仓库已扩展为四条互不依赖的影像工作流统一代码仓（长视频导演台 / 动作迁移 / 人像后期 / 4K 壁纸），各工作流独立版本、独立文档、按需取用。
+> **仓库命名说明**：仓库名 `comfyui-minimax-h3-r2v-longvideo` 沿用了最初的 MiniMax-H3 长视频导演台名称；当前仓库已扩展为五条互不依赖的影像工作流统一代码仓（长视频导演台 / 动作迁移 / 人物资产四视图 / 人像后期 / 4K 壁纸），各工作流独立版本、独立文档、按需取用。
 
 ![License](https://img.shields.io/badge/License-MIT-green)
 ![Platform](https://img.shields.io/badge/Platform-ComfyUI-blue)
 ![LongVideo](https://img.shields.io/badge/LongVideo-v2.15.0-orange)
 ![ActionTransfer](https://img.shields.io/badge/Action%20Transfer-v1.16-purple)
+![CharacterAsset](https://img.shields.io/badge/Character%20Asset-v0.3-pink)
 ![Portrait](https://img.shields.io/badge/Portrait%20Photo%20Enhance-v0.12-brightgreen)
 ![Wallpaper](https://img.shields.io/badge/Wallpaper%204K-v1.3-amber)
 ![GPU](https://img.shields.io/badge/GPU-RTX%205060%208GB-red)
 
 <table>
 <tr>
-<td align="center" width="25%">
+<td align="center" width="20%">
   <a href="docs/minimax-longvideo.md"><img src="assets/examples/longvideo_v215_deflicker_compare.jpg" alt="长视频导演台 v2.15.0 背景低频闪烁修复对比" height="220"></a><br>
   <b>长视频导演台 v2.15.0</b><br>
   <sub>背景闪烁修复 · 按钮修复 · 远景小脸修复</sub>
 </td>
-<td align="center" width="25%">
+<td align="center" width="20%">
   <a href="docs/action-transfer.md"><img src="assets/examples/action_transfer_v116_face_fix_compare.jpg" alt="动作迁移 v1.16 远景糊脸修复前后对比" height="220"></a><br>
   <b>动作迁移 v1.16</b><br>
   <sub>远景糊脸修复 · 自动分档 · 2× 超分 · 60fps</sub>
 </td>
-<td align="center" width="25%">
+<td align="center" width="20%">
+  <a href="docs/character-asset-sheet.md"><img src="assets/examples/character_asset/character_asset_v03_hero.jpg" alt="人物资产四视图 v0.3 文生 / 参考图二合一" height="220"></a><br>
+  <b>人物资产四视图 v0.3</b><br>
+  <sub>文生 / 参考图二合一 · 2K→4K</sub>
+</td>
+<td align="center" width="20%">
   <a href="docs/portrait-photo-enhance.md"><img src="assets/examples/photo_enhance/bright_after.jpg" alt="人像后期" height="220"></a><br>
   <b>人像后期 v0.12</b><br>
   <sub>氛围感水光妆 · 自适应亮度 · 4K</sub>
 </td>
-<td align="center" width="25%">
+<td align="center" width="20%">
   <a href="docs/qwen-wallpaper-4k.md"><img src="assets/examples/wallpaper_4k/01_terrace_night.jpg" alt="横版 4K 壁纸" height="220"></a><br>
   <b>横版 4K 壁纸 v1.3</b><br>
   <sub>通透校正 · 真人质感 · 4K 超分</sub>
@@ -39,12 +45,13 @@
 
 ---
 
-## 🧭 四条工作流
+## 🧭 五条工作流
 
 | 工作流 | 版本 | 输入 → 输出 | 核心能力 | 文档 |
 |---|---|---|---|---|
 | **长视频导演台** | v2.15.0 | 参考图 + 分镜提示词 → 带音频长视频 | 多段分镜、镜头与运镜、段间 audio 上下文延续、Larry Turbo 加速、远景小脸自动修复（`SW_FACE_FIX` 默认关，开启后原生 1MP 768×1344 → SeedVR2 ×1.4167）、自然曝光修正；v2.15 新增 `deflicker` 背景低频闪烁抑制（默认开，可关） | [minimax-longvideo.md](docs/minimax-longvideo.md) · [▶ 在线预览](https://ironmanvincent.github.io/comfyui-minimax-h3-r2v-longvideo/docs/longvideo-v215-preview.html) |
 | **动作迁移** | v1.16 | 人物参考图 + 动作参考视频 → 10 秒竖版短片 | **远景小脸糊脸修复**：可选 `SW_FACE_FIX` 自动质检分档（默认关，39 帧小样 → 1MP 档）；保留自动深度白模、动作与节拍迁移、SeedVR2 超分、RIFE 60fps | [文档](docs/action-transfer.md) · [▶ 在线预览](https://ironmanvincent.github.io/comfyui-minimax-h3-r2v-longvideo/docs/action-transfer-v116-far-preview.html) |
+| **人物资产四视图** | v0.3 | 中文提示词 / 人物参考图 → 3840×2160 四视图 PNG | **文生 / 参考图二合一**：参考图模式开关默认关；默认文生 16:9 四视图（左近景 + 右正 / 90°侧 / 背三全身），开启后保留参考图人物与原始场景；Qwen-Image 2.1 2K 原生直出 → RealESRGAN 4× → Lanczos 4K | [character-asset-sheet.md](docs/character-asset-sheet.md) · [▶ 在线预览](https://ironmanvincent.github.io/comfyui-minimax-h3-r2v-longvideo/docs/character-asset-v03-preview.html) |
 | **人像后期** | v0.12 | 单张人像照片 → 4K 竖版 PNG | 原有元素优先、参考图亮度自适应、氛围感水光妆、单反浅景深、全图 4K 细节 | [portrait-photo-enhance.md](docs/portrait-photo-enhance.md) |
 | **横版 4K 壁纸** | v1.3 | 中文提示词 → 3840×2160 PNG | Qwen-Image 2.1 2K 直出、分位数通透校正（补黑白场 + 去黄/去绿）、不抠图、RealESRGAN 4× + Lanczos 4K、内置 3 条完整提示词 | [qwen-wallpaper-4k.md](docs/qwen-wallpaper-4k.md) |
 
@@ -58,9 +65,24 @@
 
 - 长视频导演台：[`workflows/minimax_h3_r2v_longvideo_v2.15.0.json`](workflows/minimax_h3_r2v_longvideo_v2.15.0.json)（上一稳定版：[`workflows/minimax_h3_r2v_longvideo_v2.14.0.json`](workflows/minimax_h3_r2v_longvideo_v2.14.0.json)；已归档：[`v2.13.0`](workflows/archive/minimax_h3_r2v_longvideo_v2.13.0.json)、[`v2.11.0`](workflows/archive/minimax_h3_r2v_longvideo_v2.11.0.json)、[`v2.0.0`](workflows/archive/minimax_h3_r2v_longvideo_v2.0.0.json)）
 - 动作迁移：[`workflows/minimax_h3_r2v_action_transfer_v1.16.json`](workflows/minimax_h3_r2v_action_transfer_v1.16.json)（上一稳定版：[`workflows/minimax_h3_r2v_action_transfer_v1.13.json`](workflows/minimax_h3_r2v_action_transfer_v1.13.json)；早期稳定版：[`workflows/minimax_h3_r2v_action_transfer_v1.11.json`](workflows/minimax_h3_r2v_action_transfer_v1.11.json)）
+- 人物资产四视图：[`workflows/qwen_character_asset_sheet_v0.3.json`](workflows/qwen_character_asset_sheet_v0.3.json)（当前稳定版；本地历史版 v0.1 / v0.2 保留在同目录）
 - 人像后期：[`workflows/portrait_photo_enhance_v0.12.json`](workflows/portrait_photo_enhance_v0.12.json)
 - 横版 4K 壁纸：[`workflows/qwen_wallpaper_4k_v1.3.json`](workflows/qwen_wallpaper_4k_v1.3.json)（上一稳定版：[`workflows/qwen_wallpaper_4k_v1.2.json`](workflows/qwen_wallpaper_4k_v1.2.json)；已归档：[`v1.1`](workflows/archive/qwen_wallpaper_4k_v1.1.json)、[`v1.0`](workflows/archive/qwen_wallpaper_4k_v1.0.json)）
 
+
+### 人物资产四视图 v0.3 · 文生 / 参考图二合一
+
+默认关闭参考图开关，按中文提示词生成 16:9 四视图角色设定图；打开开关后以参考图为唯一人物与场景基准，保留原场景生成四视图。两种模式统一走 **Qwen-Image 2.1 2K 原生直出 → RealESRGAN 4× → Lanczos 3840×2160**。v0.3 重新设计并生成参考图（港风红唇 + 祖母绿缎面裙 + 暖调法式会客厅），替换 v0.2 花房日常装。
+
+![人物资产四视图 v0.3：文生 / 参考图二合一](assets/examples/character_asset/character_asset_v03_hero.jpg)
+
+- **双模式开关**：参考图模式开关默认 `false`；关闭时参考图分支与 `LoadImage` 惰性绕过，不增加开销。
+- **实测**：文生 4K 325s；新参考图 124s；参考图 4K 323s；严格四视图（左近景 + 右正 / 90°侧 / 背三全身），无第五视图 / 重复面板。
+- **参考图升级**：同一工作流与 4K 链路仅更换参考图与 seed，人物气场、妆发、服饰与场景同步升级。
+- ▶ **在线预览**：[v0.3 人物资产四视图演示](https://ironmanvincent.github.io/comfyui-minimax-h3-r2v-longvideo/docs/character-asset-v03-preview.html)（双模式成图、参考图升级对比、4K 面部细节与数据表）。
+- 详细说明与参数见 [docs/character-asset-sheet.md](docs/character-asset-sheet.md)。
+
+---
 
 ### 长视频导演台 v2.15.0 · 背景低频闪烁修复
 
@@ -133,6 +155,7 @@ git clone https://github.com/IronManVincent/comfyui-minimax-h3-r2v-longvideo.git
 |---|---|
 | [长视频导演台详细文档](docs/minimax-longvideo.md) | 功能特点、速度与硬件、安装依赖、模型清单、导演台界面、架构、参数、FAQ |
 | [动作迁移详细文档](docs/action-transfer.md) | 素材区、自动深度白模、自动分档超分、五个开关、快速开始、实测耗时、FAQ |
+| [人物资产四视图详细文档](docs/character-asset-sheet.md) | 文生 / 参考图二合一、四视图版式、2K→4K 链路、实测数据、分辨率选型、质检与限制 |
 | [人像后期详细文档](docs/portrait-photo-enhance.md) | 处理链路、明暗效果对比、1:1 细节、实测指标、安装使用、调参速查、性能 |
 | [横版 4K 壁纸详细文档](docs/qwen-wallpaper-4k.md) | 通透校正链路、3 条完整提示词、安装使用、调参速查、实测与限制、v1.0/v1.1 归档说明 |
 | [提示词与示例](docs/examples.md) | 完整提示词、模型配置、测试参数 |
@@ -146,6 +169,7 @@ git clone https://github.com/IronManVincent/comfyui-minimax-h3-r2v-longvideo.git
 |---|---|---|
 | 长视频导演台 | **v2.15.0** | 新增 `deflicker` 背景低频闪烁抑制（默认开、可关）；保留 v2.14 按钮修复与 Nodes 2.0 兼容、v2.13 远景小脸自动修复与自然曝光 |
 | 动作迁移 | **v1.16** | **远景小脸糊脸修复**：新增 `SW_FACE_FIX` 总开关（默认关）；39 帧小样按脸宽自动升 1MP 档，C2 成片实测脸宽 140–146px、无糊脸；D / C2 / E 回归通过 |
+| 人物资产四视图 | **v0.3** | **文生 / 参考图二合一**：默认文生，开关打开后保留原场景；2K 原生直出 → 4K 超分；新参考图升级为港风红唇 + 绿缎面会客厅 |
 | 人像后期 | **v0.12** | 参考图亮度自适应、亮图高光保护、氛围感水光妆、全图 4K 真实细节 |
 | 横版 4K 壁纸 | **v1.3** | 新增 `WQ_TransparencyGrade` 通透校正：分位数补黑白场 + 中性高光去黄/暗部去绿，不抠图、无人物蒙版；提示词同步写入通透法与真人感约束 |
 
@@ -155,6 +179,7 @@ git clone https://github.com/IronManVincent/comfyui-minimax-h3-r2v-longvideo.git
 
 - [ ] 长视频：分镜过渡效果与更多镜头模板
 - [ ] 动作迁移：更多身体构图与动作模板
+- [ ] 人物资产四视图：更多版式与批量 seed
 - [ ] 人像后期：批量处理与性能优化
 - [ ] 横版 4K 壁纸：批量 seed 与多画幅模板
 

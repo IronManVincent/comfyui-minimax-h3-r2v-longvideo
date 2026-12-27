@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>人物资产四视图 v0.3 · 文生 / 参考图二合一预览</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0f1218;
+      --panel: #171c26;
+      --panel-2: #1e2532;
+      --line: rgba(255, 255, 255, 0.09);
+      --text: #eef2f8;
+      --muted: #9aa7ba;
+      --accent: #7dd3fc;
+      --accent-2: #f0abfc;
+      --good: #86efac;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(125, 211, 252, 0.12), transparent 32rem),
+        radial-gradient(circle at 88% 12%, rgba(240, 171, 252, 0.1), transparent 30rem),
+        var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.65;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { width: min(1160px, calc(100% - 32px)); margin: 0 auto; padding: 36px 0 60px; }
+    header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
+    h1 { margin: 0; font-size: clamp(26px, 4vw, 42px); letter-spacing: -0.02em; }
+    .subtitle { margin: 8px 0 0; color: var(--muted); font-size: 15px; max-width: 780px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 999px;
+      border: 1px solid rgba(134, 239, 172, 0.35); background: rgba(134, 239, 172, 0.1); color: var(--good);
+      font-size: 13px; white-space: nowrap;
+    }
+    .hero { border-radius: 18px; overflow: hidden; border: 1px solid var(--line); background: #0b0e14; box-shadow: 0 18px 52px rgba(0,0,0,0.32); }
+    .hero img { display: block; width: 100%; height: auto; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; align-items: start; margin-top: 22px; }
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.015)), var(--panel);
+      border: 1px solid var(--line); border-radius: 18px; padding: 18px; box-shadow: 0 16px 48px rgba(0,0,0,0.28);
+    }
+    .card h2 { margin: 0 0 10px; font-size: 18px; }
+    .card p { margin: 0 0 12px; color: var(--muted); font-size: 14px; }
+    img.shot { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }
+    .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .pill { padding: 5px 10px; border-radius: 999px; background: var(--panel-2); border: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+    .section { margin-top: 22px; }
+    .section h2 { margin: 0 0 12px; font-size: 22px; }
+    .caption { color: var(--muted); font-size: 13px; margin: 10px 0 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 12px; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; background: rgba(255,255,255,0.025); }
+    td:first-child { color: var(--text); font-weight: 600; }
+    .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; padding: 10px 16px; border-radius: 10px;
+      border: 1px solid var(--line); background: var(--panel-2); color: var(--text); font-size: 14px;
+    }
+    .btn.primary { border-color: rgba(125, 211, 252, 0.45); background: rgba(125, 211, 252, 0.14); color: var(--accent); }
+    .btn.good { border-color: rgba(134, 239, 172, 0.4); background: rgba(134, 239, 172, 0.12); color: var(--good); }
+    footer { margin-top: 28px; color: var(--muted); font-size: 13px; }
+    @media (max-width: 820px) {
+      .grid { grid-template-columns: 1fr; }
+      .wrap { padding-top: 24px; }
+      th, td { padding: 9px 8px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>人物资产四视图 v0.3</h1>
+        <p class="subtitle">文生 / 参考图二合一 · Qwen-Image 2.1 · 2K 原生直出 → 4K 超分。默认文生；打开开关后以参考图为唯一人物与场景基准，保留原场景生成四视图。</p>
+      </div>
+      <span class="badge">● 双模式实测通过</span>
+    </header>
+
+    <div class="hero">
+      <img src="../assets/examples/character_asset/character_asset_v03_hero.jpg" alt="人物资产四视图 v0.3：文生 4K 与参考图 4K 并排展示">
+    </div>
+
+    <div class="links">
+      <a class="btn primary" href="character-asset-v03-preview.html">本页预览</a>
+      <a class="btn" href="character-asset-sheet.md">详细文档</a>
+      <a class="btn good" href="https://github.com/IronManVincent/comfyui-minimax-h3-r2v-longvideo/blob/main/workflows/qwen_character_asset_sheet_v0.3.json">获取工作流 JSON</a>
+      <a class="btn" href="https://github.com/IronManVincent/comfyui-minimax-h3-r2v-longvideo/releases/tag/character-asset-v0.3">GitHub Release</a>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>文生 4K · 酒红丝绒高定</h2>
+        <p>仅输入中文提示词：22 岁成年东亚女性，狐狸系鹅蛋脸、猫眼红唇妆、黑色大波浪，酒红丝绒深 V 大露背短裙 + 宝石耳坠 / 钻链 + 黑色尖头高跟，浅灰无缝棚拍。</p>
+        <a href="../assets/examples/character_asset/character_asset_v03_t2i_4k.jpg"><img class="shot" src="../assets/examples/character_asset/character_asset_v03_t2i_preview.jpg" alt="文生 4K 人物资产四视图"></a>
+        <div class="meta">
+          <span class="pill">3840×2160</span>
+          <span class="pill">实测 325s</span>
+          <span class="pill">seed 2026122803</span>
+          <span class="pill">严格四视图</span>
+        </div>
+        <p class="caption">点击图片查看 4K JPG。成品保留脸部、发丝、面料与鞋履细节。</p>
+      </div>
+
+      <div class="card">
+        <h2>参考图 4K · 绿缎面会客厅</h2>
+        <p>打开参考图开关：保留人物身份、港风红唇妆、深棕大波浪、祖母绿缎面深 V 短裙、金饰与黑色高跟，同时还原暖调法式会客厅场景。</p>
+        <a href="../assets/examples/character_asset/character_asset_v03_ref_4k.jpg"><img class="shot" src="../assets/examples/character_asset/character_asset_v03_ref_preview.jpg" alt="参考图 4K 人物资产四视图"></a>
+        <div class="meta">
+          <span class="pill">3840×2160</span>
+          <span class="pill">实测 323s</span>
+          <span class="pill">seed 2026122806</span>
+          <span class="pill">原场景保留</span>
+        </div>
+        <p class="caption">四个面板为模型重绘背景，面板间可见轻微竖向拼接感，属参考图版式固有。</p>
+      </div>
+    </div>
+
+    <div class="section card">
+      <h2>参考图升级前后：旧花房日常装 → 新会客厅高定</h2>
+      <p>同一工作流与 4K 超分链路，仅更换参考图与参考 seed：v0.2 旧参考图为花房日常装；v0.3 新参考图为祖母绿缎面深 V 短裙 + 暖调法式会客厅，人物气场、妆发、服饰与场景同步升级。</p>
+      <img class="shot" src="../assets/examples/character_asset/character_asset_v03_ref_compare.jpg" alt="参考图模式 v0.2 与 v0.3 对比">
+      <p class="caption">左：v0.2 旧参考图模式（花房日常装）；右：v0.3 新参考图模式（绿缎面会客厅）。</p>
+    </div>
+
+    <div class="section card">
+      <h2>4K 面部细节质检</h2>
+      <img class="shot" src="../assets/examples/character_asset/character_asset_v03_face_detail.jpg" alt="文生 4K 与参考图 4K 的面部近景细节对比">
+      <p class="caption">脸上五官、发丝、妆容与饰品在 4K 成品中保持清晰；参考图模式的面部身份与参考图一致。</p>
+    </div>
+
+    <div class="section card">
+      <h2>实测数据</h2>
+      <table>
+        <thead><tr><th>测试</th><th>耗时</th><th>输出</th><th>质检结论</th></tr></thead>
+        <tbody>
+          <tr><td>文生模式（开关 false）</td><td>325s</td><td>3840×2160</td><td>四视图齐全，无第五视图 / 重复面板；造型、肤色、手足鞋履与背景曝光正常</td></tr>
+          <tr><td>新参考图生成（v0.3 输入）</td><td>124s</td><td>1088×1920</td><td>头脚完整、双脚高跟完整，无文字水印</td></tr>
+          <tr><td>参考图模式（开关 true，旧花房 v0.2）</td><td>321s</td><td>3840×2160</td><td>四视图齐全，保留旧花房日常装（已替换）</td></tr>
+          <tr><td>参考图模式（开关 true，新会客厅 v0.3）</td><td>323s</td><td>3840×2160</td><td>四视图齐全；人物身份、妆发、绿缎面裙、金饰、黑高跟与会客厅场景保留；局部质检通过</td></tr>
+        </tbody>
+      </table>
+      <div class="links">
+        <a class="btn" href="../assets/examples/character_asset/character_asset_v03_ref_scene.jpg">查看新参考图</a>
+        <a class="btn" href="../assets/examples/character_asset/character_asset_v03_t2i_4k.jpg">下载文生 4K JPG</a>
+        <a class="btn" href="../assets/examples/character_asset/character_asset_v03_ref_4k.jpg">下载参考图 4K JPG</a>
+      </div>
+    </div>
+
+    <div class="section card">
+      <h2>分辨率与参数速查</h2>
+      <table>
+        <thead><tr><th>项</th><th>值</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td>默认采样</td><td>16:9 · 3.515625MP · multiple 8 → 2560×1440</td><td>2K 原生直出，兼顾细节与耗时</td></tr>
+          <tr><td>4K 链路</td><td>RealESRGAN_x4plus → Lanczos 3840×2160</td><td>crop disabled</td></tr>
+          <tr><td>采样参数</td><td>40 steps · CFG 1 · euler · simple · denoise 1</td><td>CFG=1 时负向不参与引导</td></tr>
+          <tr><td>工作流结构</td><td>19 节点 / 22 连线 / 5 分组</td><td>结构校验 0 错误，布局无重叠</td></tr>
+          <tr><td>推荐画质档</td><td>2K 原生 → 超分 4K</td><td>低质量 1536×864 直出再超分易偏软；4K 直出约 13 分钟，超官方原生 2K 上限</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <footer>
+      人物资产四视图 v0.3 · 2026-12-28 · 实测环境 RTX 5060 8GB · 模型 Qwen-Image 2.1 / RealESRGAN x4plus。
+    </footer>
+  </div>
+</body>
+</html>

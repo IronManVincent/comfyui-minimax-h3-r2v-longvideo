@@ -1,0 +1,1303 @@
+{
+  "id": "00000000-0000-4000-8000-000000000003",
+  "revision": 0,
+  "last_node_id": 19,
+  "last_link_id": 22,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "UNETLoader",
+      "title": "模型加载 · Qwen Image 2.1 (int8)",
+      "pos": [
+        100,
+        540
+      ],
+      "size": [
+        400,
+        120
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "unet_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "unet_name"
+          },
+          "link": null
+        },
+        {
+          "name": "weight_dtype",
+          "type": "COMBO",
+          "widget": {
+            "name": "weight_dtype"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            14
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.37.2",
+        "Node name for S&R": "UNETLoader"
+      },
+      "widgets_values": [
+        "qwen_image_2.1_int8_convrot.safetensors",
+        "default"
+      ]
+    },
+    {
+      "id": 2,
+      "type": "CLIPLoader",
+      "title": "文本/视觉编码器 · Qwen3-VL 8B (int8)",
+      "pos": [
+        100,
+        720
+      ],
+      "size": [
+        420,
+        140
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "clip_name"
+          },
+          "link": null
+        },
+        {
+          "name": "type",
+          "type": "COMBO",
+          "widget": {
+            "name": "type"
+          },
+          "link": null
+        },
+        {
+          "name": "device",
+          "type": "COMBO",
+          "widget": {
+            "name": "device"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            1,
+            2
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.37.2",
+        "Node name for S&R": "CLIPLoader"
+      },
+      "widgets_values": [
+        "qwen3vl_8b_int8_convrot.safetensors",
+        "qwen_image",
+        "default"
+      ]
+    },
+    {
+      "id": 3,
+      "type": "VAELoader",
+      "title": "VAE · Qwen Image 2.1",
+      "pos": [
+        100,
+        920
+      ],
+      "size": [
+        400,
+        80
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "vae_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "vae_name"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            3,
+            5
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.37.2",
+        "Node name for S&R": "VAELoader"
+      },
+      "widgets_values": [
+        "qwen_image_2.1_vae_bf16.safetensors"
+      ]
+    },
+    {
+      "id": 4,
+      "type": "PrimitiveBoolean",
+      "title": "参考图模式开关（默认关=文生）",
+      "pos": [
+        780,
+        540
+      ],
+      "size": [
+        320,
+        80
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "BOOLEAN",
+          "type": "BOOLEAN",
+          "links": [
+            10,
+            11
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PrimitiveBoolean"
+      },
+      "widgets_values": [
+        false
+      ]
+    },
+    {
+      "id": 5,
+      "type": "ComfySwitchNode",
+      "title": "正向条件切换",
+      "pos": [
+        1240,
+        540
+      ],
+      "size": [
+        340,
+        120
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "on_false",
+          "type": "CONDITIONING",
+          "link": 6
+        },
+        {
+          "name": "on_true",
+          "type": "CONDITIONING",
+          "link": 7
+        },
+        {
+          "name": "switch",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "switch"
+          },
+          "link": 10
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "CONDITIONING",
+          "links": [
+            15
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ComfySwitchNode"
+      },
+      "widgets_values": [
+        false
+      ]
+    },
+    {
+      "id": 6,
+      "type": "ComfySwitchNode",
+      "title": "负向条件切换",
+      "pos": [
+        1240,
+        720
+      ],
+      "size": [
+        340,
+        120
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "on_false",
+          "type": "CONDITIONING",
+          "link": 8
+        },
+        {
+          "name": "on_true",
+          "type": "CONDITIONING",
+          "link": 9
+        },
+        {
+          "name": "switch",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "switch"
+          },
+          "link": 11
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "CONDITIONING",
+          "links": [
+            16
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ComfySwitchNode"
+      },
+      "widgets_values": [
+        false
+      ]
+    },
+    {
+      "id": 7,
+      "type": "LoadImage",
+      "title": "参考图（参考图模式时使用）",
+      "pos": [
+        1100,
+        1400
+      ],
+      "size": [
+        320,
+        420
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "COMBO",
+          "widget": {
+            "name": "image"
+          },
+          "link": null
+        },
+        {
+          "name": "upload",
+          "type": "IMAGEUPLOAD",
+          "widget": {
+            "name": "upload"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            4
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.37.2",
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "character_asset_ref_scene_02.png",
+        "image"
+      ]
+    },
+    {
+      "id": 8,
+      "type": "TextEncodeQwenImage21",
+      "title": "文生提示词 · 默认模式",
+      "pos": [
+        120,
+        1400
+      ],
+      "size": [
+        700,
+        820
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 1
+        },
+        {
+          "name": "prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "prompt"
+          },
+          "link": null
+        },
+        {
+          "name": "negative_prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "negative_prompt"
+          },
+          "link": null
+        },
+        {
+          "name": "resolution",
+          "type": "INT",
+          "widget": {
+            "name": "resolution"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "links": [
+            6
+          ]
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "links": [
+            8
+          ]
+        },
+        {
+          "name": "latent",
+          "type": "LATENT",
+          "links": []
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.37.2",
+        "Node name for S&R": "TextEncodeQwenImage21"
+      },
+      "widgets_values": [
+        "一张16:9横版的写实摄影人物资产四视图设定图，专业棚拍。画面左侧约占45%区域是一位22岁成年东亚女性的正面头肩近景：精致冷艳的狐狸系鹅蛋脸，微挑丹凤眼，清晰眼神光，高挺窄直鼻梁，饱满M形唇，冷白瓷感肌肤，水润紧致有胶原蛋白感，保留细小毛孔、细软绒毛与轻微自然肤色不均，低磨皮不塑料。妆容为高定红唇猫眼妆：微挑黑色眼线、浅棕烟熏眼影、浓密卷翘睫毛、立体修容、丝绒正红唇。黑色大波浪长卷发，高颅顶蓬松，侧分，发尾自然垂至腰际，发丝层次分明。她佩戴酒红色宝石长坠耳环与细钻锁骨链，头顶到上胸完整入画，双眼平视镜头，神情自信明艳、嘴角微扬。画面右侧约占55%区域从左到右并排展示同一人物的正面全身、严格90度侧面全身、正背面全身。她身材为超模比例，八头身，头小，颈部修长自然约半个头高，肩线平展，锁骨清晰，腰肢纤细，胸部饱满挺拔，臀部圆润上翘，S形曲线流畅，双腿修长笔直。她穿一条酒红色丝绒深V修身包臀短裙：细肩带对称搭在双肩，深V领口开到胸下，收腰贴臀，裙摆至大腿中上，背面大露背至腰窝，酒红丝绒有细腻哑光短绒与随褶皱流动的柔和光泽；佩戴同一套酒红色宝石长坠耳环与细钻项链；脚穿黑色尖头包头细高跟鞋。正面全身自然站立，双臂自然垂落身体两侧，双手五指自然放松，双腿自然分开约与髋同宽、两腿平行站直，两只黑色尖头高跟鞋完整可见；侧面全身身体严格90度侧对镜头，完整展示肩颈、饱满胸线、纤细腰线与圆润臀部的S形曲线及裙装侧面剪裁；背面全身背对镜头，双臂自然垂落，双腿自然分开与髋同宽，完整展示大露背、腰窝、臀部轮廓、裙摆背面与两只高跟鞋。四个视图中的人物是同一张脸、同一发型、同一妆容、同一酒红色丝绒裙、同一配饰、同一身材比例；左侧近景与右侧三张全身的头顶、肩线、腰线高度关系自然一致；右侧三张全身的头顶与脚底分别对齐同一水平线，人物高度一致，互不重叠。背景为干净均匀的浅灰色无缝摄影棚背景，地面与背景自然过渡，柔和棚拍主光与两侧轮廓光，面部与服装曝光均匀，脚底有自然接触阴影，完整保留酒红丝绒与黑色高跟鞋的色彩和材质细节。真实摄影质感，电影级写实人像，低磨皮未精修，保留真实皮肤纹理，非塑料、非蜡像、非3D渲染、非动漫。画面严格由左侧一个近景和右侧三个全身组成，共四个同一人物视图，没有第五个视图，没有额外人物；画面无文字、无标签、无水印、无边框。",
+        "低质量，模糊，变形，解剖错误，多手，多指，缺指，多脚，画面文字，水印，标签，Logo，动漫，插画，3D渲染，塑料皮肤，过度磨皮，蜡像脸，过曝，死黑，人物不一致，多余人物，第五个视图，重复视图，裁切头顶，裁切脚，重复人物，错位拼接",
+        1024
+      ]
+    },
+    {
+      "id": 9,
+      "type": "TextEncodeQwenImage21",
+      "title": "参考图提示词 · 保留原场景",
+      "pos": [
+        1500,
+        1400
+      ],
+      "size": [
+        520,
+        820
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 2
+        },
+        {
+          "name": "images.image_1",
+          "type": "IMAGE",
+          "link": 4
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 3
+        },
+        {
+          "name": "prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "prompt"
+          },
+          "link": null
+        },
+        {
+          "name": "negative_prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "negative_prompt"
+          },
+          "link": null
+        },
+        {
+          "name": "resolution",
+          "type": "INT",
+          "widget": {
+            "name": "resolution"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "links": [
+            7
+          ]
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "links": [
+            9
+          ]
+        },
+        {
+          "name": "latent",
+          "type": "LATENT",
+          "links": []
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.37.2",
+        "Node name for S&R": "TextEncodeQwenImage21"
+      },
+      "widgets_values": [
+        "以参考图为唯一人物与场景基准，生成一张写实摄影风格的人物资产四视图设定图，16:9横版。严格保留参考图中人物的同一张脸、脸型、五官比例、肤色、发型、发色、妆容、身材比例、服装、鞋袜和全部配饰，不换脸、不换发型、不换服装、不增减配饰。画面左侧约占45%区域是同一人物的正面头肩近景，头顶到上胸完整入画，双眼平视镜头，完整展示参考图里的面部、发型、耳饰、项链、领口与面料细节。画面右侧约占55%区域从左到右并排展示同一人物的正面全身、严格90度侧面全身、正背面全身：自然站立，双臂自然垂在身体两侧，双腿自然分开约与髋同宽，不交叉不遮挡，双脚完整入画，完整展示参考图中的服装、鞋袜和配饰；背面视图合理呈现参考图不可见的后背结构，不改变正面已见的服装款式与配色。四个视图保持同一人物、同一服装、同一配饰、同一身材比例。保留并还原参考图的原始场景、环境陈设、背景结构、色调和光线方向，不替换成纯色摄影棚背景，不新增无关场景；四个视图共享统一的原场景氛围，背景细节不过度抢眼。三张全身视图头顶与脚底分别对齐同一水平线，人物高度一致，互不重叠；柔和自然光，脚底有自然接触阴影。真实摄影质感，保留细小毛孔与自然肤色变化，低磨皮、不塑料、不蜡像，非3D渲染、非动漫。画面严格由左侧一个近景和右侧三个全身组成，共四个同一人物视图，没有第五个视图，没有额外人物；画面无文字、无标签、无水印。",
+        "低质量，模糊，变形，解剖错误，多手，多指，缺指，多脚，画面文字，水印，标签，Logo，动漫，插画，3D渲染，塑料皮肤，过度磨皮，蜡像脸，过曝，死黑，人物不一致，多余人物，第五个视图，重复视图，裁切头顶，裁切脚，重复人物，错位拼接",
+        1024
+      ]
+    },
+    {
+      "id": 10,
+      "type": "ResolutionSelector",
+      "title": "输出画幅 · 16:9 / 3.515625MP（2560×1440）",
+      "pos": [
+        120,
+        2800
+      ],
+      "size": [
+        300,
+        200
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "aspect_ratio",
+          "type": "COMBO",
+          "widget": {
+            "name": "aspect_ratio"
+          },
+          "link": null
+        },
+        {
+          "name": "megapixels",
+          "type": "FLOAT",
+          "widget": {
+            "name": "megapixels"
+          },
+          "link": null
+        },
+        {
+          "name": "multiple",
+          "type": "INT",
+          "widget": {
+            "name": "multiple"
+          },
+          "link": null
+        },
+        {
+          "name": "preview",
+          "type": "RESOLUTION_PREVIEW",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "width",
+          "type": "INT",
+          "links": [
+            12
+          ]
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "links": [
+            13
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ResolutionSelector"
+      },
+      "widgets_values": [
+        "16:9 (Widescreen)",
+        3.515625,
+        8
+      ]
+    },
+    {
+      "id": 11,
+      "type": "EmptyLatentImage",
+      "title": "空 Latent · 2560×1440（2K）",
+      "pos": [
+        520,
+        2840
+      ],
+      "size": [
+        320,
+        120
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "width",
+          "type": "INT",
+          "link": 12
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "link": 13
+        },
+        {
+          "name": "batch_size",
+          "type": "INT",
+          "widget": {
+            "name": "batch_size"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            17
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "EmptyLatentImage"
+      },
+      "widgets_values": [
+        2560,
+        1440,
+        1
+      ]
+    },
+    {
+      "id": 12,
+      "type": "KSampler",
+      "title": "采样 · 40步 / cfg 1",
+      "pos": [
+        940,
+        2620
+      ],
+      "size": [
+        360,
+        540
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 14
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 15
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 16
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 17
+        },
+        {
+          "name": "seed",
+          "type": "INT",
+          "widget": {
+            "name": "seed"
+          },
+          "link": null
+        },
+        {
+          "name": "steps",
+          "type": "INT",
+          "widget": {
+            "name": "steps"
+          },
+          "link": null
+        },
+        {
+          "name": "cfg",
+          "type": "FLOAT",
+          "widget": {
+            "name": "cfg"
+          },
+          "link": null
+        },
+        {
+          "name": "sampler_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "sampler_name"
+          },
+          "link": null
+        },
+        {
+          "name": "scheduler",
+          "type": "COMBO",
+          "widget": {
+            "name": "scheduler"
+          },
+          "link": null
+        },
+        {
+          "name": "denoise",
+          "type": "FLOAT",
+          "widget": {
+            "name": "denoise"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            18
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "KSampler"
+      },
+      "widgets_values": [
+        2026122803,
+        "fixed",
+        40,
+        1,
+        "euler",
+        "simple",
+        1
+      ]
+    },
+    {
+      "id": 13,
+      "type": "VAEDecode",
+      "title": "VAE 解码 · 2K",
+      "pos": [
+        1380,
+        2800
+      ],
+      "size": [
+        220,
+        100
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 18
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 5
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            19
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEDecode"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 14,
+      "type": "UpscaleModelLoader",
+      "title": "超分模型 · RealESRGAN x4plus",
+      "pos": [
+        1380,
+        3000
+      ],
+      "size": [
+        300,
+        100
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "model_name"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "UPSCALE_MODEL",
+          "type": "UPSCALE_MODEL",
+          "links": [
+            20
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.37.2",
+        "Node name for S&R": "UpscaleModelLoader"
+      },
+      "widgets_values": [
+        "RealESRGAN_x4plus.safetensors"
+      ]
+    },
+    {
+      "id": 15,
+      "type": "ImageUpscaleWithModel",
+      "title": "4K 超分 · RealESRGAN",
+      "pos": [
+        1740,
+        2760
+      ],
+      "size": [
+        300,
+        160
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "upscale_model",
+          "type": "UPSCALE_MODEL",
+          "link": 20
+        },
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 19
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            21
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageUpscaleWithModel"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 16,
+      "type": "ImageScale",
+      "title": "Lanczos 对齐 3840×2160",
+      "pos": [
+        2100,
+        2780
+      ],
+      "size": [
+        300,
+        180
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 21
+        },
+        {
+          "name": "upscale_method",
+          "type": "COMBO",
+          "widget": {
+            "name": "upscale_method"
+          },
+          "link": null
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "widget": {
+            "name": "width"
+          },
+          "link": null
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "widget": {
+            "name": "height"
+          },
+          "link": null
+        },
+        {
+          "name": "crop",
+          "type": "COMBO",
+          "widget": {
+            "name": "crop"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            22
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageScale"
+      },
+      "widgets_values": [
+        "lanczos",
+        3840,
+        2160,
+        "disabled"
+      ]
+    },
+    {
+      "id": 17,
+      "type": "SaveImage",
+      "title": "输出 · 4K 人物资产图",
+      "pos": [
+        2460,
+        2700
+      ],
+      "size": [
+        360,
+        300
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 22
+        },
+        {
+          "name": "filename_prefix",
+          "type": "STRING",
+          "widget": {
+            "name": "filename_prefix"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SaveImage"
+      },
+      "widgets_values": [
+        "CharacterAsset_Qwen21_v0.3_4K"
+      ]
+    },
+    {
+      "id": 18,
+      "type": "MarkdownNote",
+      "title": "使用说明",
+      "pos": [
+        40,
+        40
+      ],
+      "size": [
+        760,
+        280
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "MarkdownNote"
+      },
+      "widgets_values": [
+        "## Qwen-Image 2.1 人物资产四视图 · 文生 / 参考图二合一 v0.3\n\n### 默认：文生模式\n- `参考图模式` 开关保持关闭（false），只运行文生分支。\n- 文生提示词按知识库人物底座 / 服饰库 / 妆容库编写：22岁成年东亚女性、超模八头身、S曲线、冷白瓷感肌、狐狸猫眼红唇妆、黑色大波浪长卷发、酒红丝绒深V大露背短裙、黑色尖头细高跟。\n- 输出 16:9 人物资产四视图：左侧 45% 正面头肩近景，右侧 55% 正面 / 90° 侧面 / 背面全身；浅灰无缝棚拍背景。\n\n### 参考图模式\n1. 把参考图放入 ComfyUI input 目录，或在 `LoadImage` 节点选择参考图。\n2. 打开 `参考图模式` 开关（true），不需要改连线。\n3. 参考图分支保留人物身份、发型、服装、配饰、原场景、色调与光线；默认参考图已换为 v0.3 新设计的祖母绿缎面裙暖调会客厅全身照，可在 LoadImage 节点替换为你自己的参考图。\n\n### 输出与参数\n- 2K 原生直出：`ResolutionSelector` 16:9 / 3.515625MP → 2560×1440。\n- 4K 超分：RealESRGAN_x4plus → Lanczos 3840×2160。\n- 40 steps，cfg 1，euler / simple，denoise 1；固定 seed 2026122803（文生）/ 2026122806（参考图）。\n- cfg=1 时负向提示词不参与采样，主要依靠正向提示词约束。\n"
+      ]
+    },
+    {
+      "id": 19,
+      "type": "MarkdownNote",
+      "title": "版式与质检",
+      "pos": [
+        860,
+        40
+      ],
+      "size": [
+        760,
+        280
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "MarkdownNote"
+      },
+      "widgets_values": [
+        "## 版式与质检要点\n\n- **版式**：左侧约 45% 大近景（头顶到上胸，正面平视）；右侧约 55% 三张全身（正面、严格 90° 侧面、背面）。\n- **严格四视图**：画面仅四个同一人物视图，不能出现第五个视图、重复面板或额外人物。\n- **人物**：22岁成年东亚女性、超模八头身、胸腰臀 S 曲线、冷白瓷感肌、狐狸猫眼红唇妆、黑色大波浪长卷发。\n- **服饰**：酒红丝绒深V大露背短裙、细肩带对称、黑色尖头包头细高跟；四个视图配色与款式一致。\n- **背景**：文生模式浅灰无缝棚拍；参考图模式保留参考图原场景。\n- **必查**：四视图数量、人物/服装/配饰一致、手足鞋完整、重点看侧脸与背面、无文字标签水印。\n- **分辨率**：最终 SaveImage 实出 3840×2160。\n"
+      ]
+    }
+  ],
+  "links": [
+    [
+      1,
+      2,
+      0,
+      8,
+      0,
+      "CLIP"
+    ],
+    [
+      2,
+      2,
+      0,
+      9,
+      0,
+      "CLIP"
+    ],
+    [
+      3,
+      3,
+      0,
+      9,
+      2,
+      "VAE"
+    ],
+    [
+      4,
+      7,
+      0,
+      9,
+      1,
+      "IMAGE"
+    ],
+    [
+      5,
+      3,
+      0,
+      13,
+      1,
+      "VAE"
+    ],
+    [
+      6,
+      8,
+      0,
+      5,
+      0,
+      "CONDITIONING"
+    ],
+    [
+      7,
+      9,
+      0,
+      5,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      8,
+      8,
+      1,
+      6,
+      0,
+      "CONDITIONING"
+    ],
+    [
+      9,
+      9,
+      1,
+      6,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      10,
+      4,
+      0,
+      5,
+      2,
+      "BOOLEAN"
+    ],
+    [
+      11,
+      4,
+      0,
+      6,
+      2,
+      "BOOLEAN"
+    ],
+    [
+      12,
+      10,
+      0,
+      11,
+      0,
+      "INT"
+    ],
+    [
+      13,
+      10,
+      1,
+      11,
+      1,
+      "INT"
+    ],
+    [
+      14,
+      1,
+      0,
+      12,
+      0,
+      "MODEL"
+    ],
+    [
+      15,
+      5,
+      0,
+      12,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      16,
+      6,
+      0,
+      12,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      17,
+      11,
+      0,
+      12,
+      3,
+      "LATENT"
+    ],
+    [
+      18,
+      12,
+      0,
+      13,
+      0,
+      "LATENT"
+    ],
+    [
+      19,
+      13,
+      0,
+      15,
+      1,
+      "IMAGE"
+    ],
+    [
+      20,
+      14,
+      0,
+      15,
+      0,
+      "UPSCALE_MODEL"
+    ],
+    [
+      21,
+      15,
+      0,
+      16,
+      0,
+      "IMAGE"
+    ],
+    [
+      22,
+      16,
+      0,
+      17,
+      0,
+      "IMAGE"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "01 模型加载",
+      "bounding": [
+        40,
+        420,
+        540,
+        660
+      ],
+      "color": "#3f789e",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 2,
+      "title": "02 模式切换（默认文生）",
+      "bounding": [
+        720,
+        420,
+        940,
+        500
+      ],
+      "color": "#8A8A8A",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 3,
+      "title": "03 文生分支（默认）",
+      "bounding": [
+        40,
+        1260,
+        860,
+        1040
+      ],
+      "color": "#2d6a4f",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 4,
+      "title": "04 参考图分支（可选）",
+      "bounding": [
+        1020,
+        1260,
+        1080,
+        1040
+      ],
+      "color": "#7c5e2a",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 5,
+      "title": "05 采样与 4K 超分",
+      "bounding": [
+        40,
+        2460,
+        3000,
+        860
+      ],
+      "color": "#3f789e",
+      "font_size": 24,
+      "flags": {}
+    }
+  ],
+  "definitions": {},
+  "config": {},
+  "extra": {
+    "workflowRendererVersion": "v3",
+    "ds": {
+      "scale": 0.5,
+      "offset": [
+        40,
+        40
+      ]
+    }
+  },
+  "version": 0.4
+}
