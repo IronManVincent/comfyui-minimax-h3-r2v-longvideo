@@ -4,7 +4,7 @@
 
 ---
 
-## [长视频导演台 v2.15.0] - 2026-12-27
+## [长视频导演台 v2.15.0] - 2026-12-28
 
 ### 版本定位
 
@@ -32,6 +32,13 @@
 - **音轨**：AAC 32kHz stereo，峰值 -2.52 dBFS、RMS -13.8 dBFS；配乐按场景 RMS 相对混音（sceneRMS -13.98dB、musicTarget -25.98dB、peak -2.41dB），50ms 粒度仅结尾淡出段低于 -45dB。
 - **对比素材**：`assets/examples/longvideo_v215_deflicker_compare.jpg`（v2.14 同一底片 OFF/ON 窗区逐帧条带）；实测成片 `assets/examples/longvideo_v215_deflicker_demo.mp4`。
 - **验证边界**：本轮覆盖默认 0.4MP 单镜直出路径与 `deflicker` 默认开启；未重跑多镜长链、`SW_FACE_FIX=true` 的 1MP + SeedVR2 分支；大幅移动/主体遮挡背景的场景尚未单独验证。慢速推拉漂移仍保留，本版只抑制低频亮度闪烁，不锁死缩放。
+
+### 发版素材与预览
+
+- 在线预览页：[v2.15.0 背景闪烁修复演示](https://ironmanvincent.github.io/comfyui-minimax-h3-r2v-longvideo/docs/longvideo-v215-preview.html)（含实测成片、受控 A/B、数据表与下载入口）。
+- 对比图：`assets/examples/longvideo_v215_deflicker_compare.jpg`；实测成片：`assets/examples/longvideo_v215_deflicker_demo.mp4`；关键帧封面：`assets/examples/longvideo_v215_deflicker_poster.jpg`。
+- 本版同时包含 v2.14.0 的 Vue 节点按钮修复与界面整理；v2.14.0 未单独发版，随 v2.15.0 一并发布。
+- 归档：v2.13.0 / v2.11.0 / v2.0.0 移入 `workflows/archive/`；根目录保留 v2.15.0（当前）与 v2.14.0（上一稳定）。
 
 ---
 
@@ -67,7 +74,7 @@
 
 长视频导演台 **远景小脸自动修复 + 曝光修正正式版**：引入动作迁移 v1.16 已验证的 `MiniMaxH3FaceTierGate` 人脸质检与 `SW_FACE_FIX` 总开关（默认关闭），并修复草稿版“远景仍糊、画面偏亮偏白”问题。开启 `SW_FACE_FIX` 或 `SW_HD` 时，导演台输出原生 1MP（32 对齐 **768×1344**）→ SeedVR2 ×1.4167 → **1088×1904**；关闭时保持 0.4MP 480×848 原路径。
 
-对应工作流：`workflows/minimax_h3_r2v_longvideo_v2.13.0.json`（50 节点 / 70 连线 / 6 分组）。
+对应工作流：`workflows/archive/minimax_h3_r2v_longvideo_v2.13.0.json`（已归档；50 节点 / 70 连线 / 6 分组）。
 
 ### 核心变化
 

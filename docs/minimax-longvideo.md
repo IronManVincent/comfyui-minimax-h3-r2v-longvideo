@@ -8,12 +8,13 @@
 >
 > **门控口径**：`MiniMaxH3FaceTierGate` 使用 480×848 代理图保持阈值不变（<80px 强制 1MP）；开启修复时导演台已按 1MP 采样，SeedVR2 倍率自动切到 ×1.4167。
 >
-> ▶ **上一稳定版（v2.14.0 / v2.13.0）在线预览**：[v2.13.0 远景修复与曝光对比演示](https://ironmanvincent.github.io/comfyui-minimax-h3-r2v-longvideo/docs/longvideo-v213-preview.html)（OFF / ON 实测成片 + 第19帧对比图）。对比图：[`assets/examples/longvideo_v213_face_fix_compare.jpg`](../assets/examples/longvideo_v213_face_fix_compare.jpg)。
+> ▶ **当前版在线预览**：[v2.15.0 背景闪烁修复演示](https://ironmanvincent.github.io/comfyui-minimax-h3-r2v-longvideo/docs/longvideo-v215-preview.html)（实测成片 + OFF/ON 受控对比 + 数据表）。
+> ▶ **早期稳定版在线预览**：[v2.13.0 远景修复与曝光对比演示](https://ironmanvincent.github.io/comfyui-minimax-h3-r2v-longvideo/docs/longvideo-v213-preview.html)（OFF / ON 实测成片 + 第19帧对比图）。对比图：[`assets/examples/longvideo_v213_face_fix_compare.jpg`](../assets/examples/longvideo_v213_face_fix_compare.jpg)。
 
 基于 ComfyUI 的 MiniMax-H3 参考生视频（Reference-to-Video）长视频工作流。项目提供两种实现方式：**导演台自定义节点**（动态增删分镜头，v2.0.0）与**多节点工作流**（固定 5 段标准人像写真，v2.1.0），集成 Larry Turbo 加速，在 RTX 5060 8GB 上可稳定生成带音频的长视频。
 
 - 工作流文件（v2.1.0 多节点版）：[`minimax_h3_r2v_longvideo_v2.1.0.json`](../minimax_h3_r2v_longvideo_v2.1.0.json)
-- 工作流文件（v2.0.0 导演台版）：[`workflows/minimax_h3_r2v_longvideo_v2.0.0.json`](../workflows/minimax_h3_r2v_longvideo_v2.0.0.json)
+- 工作流文件（v2.0.0 导演台版）：[`workflows/archive/minimax_h3_r2v_longvideo_v2.0.0.json`](../workflows/archive/minimax_h3_r2v_longvideo_v2.0.0.json)（已归档）
 - 返回项目主页：[README](../README.md)
 
 > **v2.1.0 更新**：多节点工作流版本，修复音频连续性问题（`context_audio` 上下文传递），性能优化 27%，镜头语言升级（景别层次化 + 时间分段 + 多样化运镜）。
@@ -210,7 +211,7 @@ git clone https://github.com/pythongosssss/ComfyUI-Custom-Scripts.git
 ### 第二步：加载工作流
 
 1. 打开 ComfyUI 网页界面
-2. 将 `workflows/minimax_h3_r2v_longvideo_v2.0.0.json` 拖入画布
+2. 将 `workflows/archive/minimax_h3_r2v_longvideo_v2.0.0.json` 拖入画布（已归档）
 3. 工作流自动加载，所有节点显示正常（无红色缺失节点）
 
 ### 第三步：加载参考图
@@ -336,7 +337,8 @@ flowchart LR
 | 总耗时（含模型加载） | 366.09s（冷启动） | **273.56s**（热启动/缓存命中） | — |
 
 - 对比图：[`assets/examples/longvideo_v215_deflicker_compare.jpg`](../assets/examples/longvideo_v215_deflicker_compare.jpg)（v2.14 同一底片 OFF/ON 窗区条带）。
-- 实测成片：[`assets/examples/longvideo_v215_deflicker_demo.mp4`](../assets/examples/longvideo_v215_deflicker_demo.mp4)（含 AAC 32kHz stereo 对白与配乐，峰值 -2.52 dBFS、RMS -13.8 dBFS）。
+- 实测成片：[`assets/examples/longvideo_v215_deflicker_demo.mp4`](../assets/examples/longvideo_v215_deflicker_demo.mp4)（含 AAC 32kHz stereo 对白与配乐，峰值 -2.52 dBFS、RMS -13.8 dBFS）；封面：[`longvideo_v215_deflicker_poster.jpg`](../assets/examples/longvideo_v215_deflicker_poster.jpg)。
+- ▶ **在线预览**：[v2.15.0 背景闪烁修复演示页](https://ironmanvincent.github.io/comfyui-minimax-h3-r2v-longvideo/docs/longvideo-v215-preview.html)。
 - **验证边界**：覆盖默认 0.4MP 单镜直出路径与 `deflicker` 默认开启；未重跑多镜长链、`SW_FACE_FIX=true` 的 1MP + SeedVR2 分支；大幅移动/遮挡背景场景尚未单独验证。
 
 ---

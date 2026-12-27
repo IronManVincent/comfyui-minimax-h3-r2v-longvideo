@@ -4,6 +4,48 @@
 
 ---
 
+## 最新版本示例：长视频导演台 v2.15.0（背景闪烁修复）
+
+> 下方“一、输入参考图”起为早期 v2.0.0 教程示例，保留用于复现历史配置；当前版本请以本节和 [minimax-longvideo.md](minimax-longvideo.md) 为准。
+
+<p align="center">
+  <a href="https://ironmanvincent.github.io/comfyui-minimax-h3-r2v-longvideo/docs/longvideo-v215-preview.html" target="_blank">
+    <img src="../assets/examples/longvideo_v215_deflicker_compare.jpg" alt="长视频 v2.15.0 背景闪烁修复对比" width="680" style="border-radius: 8px; border: 1px solid #e1e4e8;">
+  </a>
+  <br>
+  <i>👆 点击进入 v2.15.0 在线预览页（实测成片 + 受控 A/B 对比）</i>
+</p>
+
+### 基本信息
+
+| 项目 | 内容 |
+|------|------|
+| 工作流 | `workflows/minimax_h3_r2v_longvideo_v2.15.0.json`（50 节点 / 70 连线 / 6 分组） |
+| 测试设备 | RTX 5060 8GB / RAM 16GB |
+| 环境 | ComfyUI 0.50.0 / frontend 1.62.3 / Python 3.12.10 / torch 2.9.1+cu130 |
+| 测试参数 | 单镜 39 帧 / 1.625s / 480×848 / 24fps，4 步 turbo，seed 2026122701 |
+| 开关 | `deflicker=true`、`stabilize=true`、`SW_FACE_FIX=false`、`SW_HD=false`、`porcelain_prompt/grade=false` |
+| 输出 | `assets/examples/longvideo_v215_deflicker_demo.mp4`（带 AAC 对白与配乐）；对比图 `longvideo_v215_deflicker_compare.jpg`；封面 `longvideo_v215_deflicker_poster.jpg` |
+| 在线预览 | [v2.15.0 背景闪烁修复演示页](https://ironmanvincent.github.io/comfyui-minimax-h3-r2v-longvideo/docs/longvideo-v215-preview.html) |
+
+### 关键提示词（正面向量约束）
+
+全局提示词（节选）：
+
+```
+整体为写实真人电影质感，浅景深，自然采光的教室环境；主光为窗外柔和自然日光，室内保留自然明暗层次，画面不过曝、不发白，肤色自然红润有层次。背景光照均匀稳定，窗景与窗帘低对比柔和虚化，整段画面亮度平稳。
+```
+
+分镜提示词（节选）：
+
+```
+固定机位，胸部以上中近景，40mm中焦平视……镜头完全固定，三脚架机位，不推拉、不摇移、不变焦。年轻东亚少女在自然采光的教室课桌前，窗光柔和、背景保留明暗层次，背景光照均匀稳定，窗景与窗帘低对比柔和虚化，画面不过曝不过白；轻轻眨眼，嘴角带自然浅笑，轻声开口说：<d>[中文] 今天的阳光真舒服。</d> 说完自然合唇微笑。
+```
+
+> 经验：不要在 H3 提示词中写“无闪烁/无频闪”等负向词（CFG=1 下可能被反向放大），改用正向的“背景光照均匀稳定、窗景低对比柔和虚化”。实测窗区相邻帧亮度 std 2.05→0.74，受控 A/B 2.05→0.48；脸部无副作用。
+
+---
+
 ## 一、输入参考图
 
 <p align="center">
@@ -101,7 +143,7 @@ chromatic aberration, oversaturated, unnatural skin, plastic skin
 | 音频衔接 | trim首尾静音 + 100ms等功率交叉淡入淡出 |
 | 画面衔接 | 硬切（分镜头本质就是硬切） |
 
-> **当前版本说明**：本示例成片由 v2.0.0 导演台生成；长视频导演台当前最新稳定版为 v2.1.0（仓库根目录 `minimax_h3_r2v_longvideo_v2.1.0.json`），版本差异见 [docs/minimax-longvideo.md](minimax-longvideo.md)。
+> **当前版本说明**：本示例成片由 v2.0.0 导演台生成；长视频导演台当前最新稳定版为 v2.15.0（[`workflows/minimax_h3_r2v_longvideo_v2.15.0.json`](../workflows/minimax_h3_r2v_longvideo_v2.15.0.json)），版本差异见 [docs/minimax-longvideo.md](minimax-longvideo.md)。
 
 > **v2.0.0 导演台说明**：采用自定义节点实现真正的动态分镜头增删，默认1段分镜头，用户可点击"添加分镜头"按钮动态增加。larry Turbo LoRA必须使用v4版本（`minimax_h3_turbo_v4_step600_ema.safetensors`），旧版4step LoRA质量不佳。
 

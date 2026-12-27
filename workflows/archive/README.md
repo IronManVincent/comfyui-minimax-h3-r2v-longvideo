@@ -8,9 +8,8 @@
 
 | 版本 | 文件 | 状态 | 说明 |
 |------|------|------|------|
-| v2.13.0 | `../minimax_h3_r2v_longvideo_v2.13.0.json` | 当前主推 | 远景小脸自动修复：开启 SW_FACE_FIX 原生 1MP 768×1344 → SeedVR2 ×1.4167 → 1088×1904；修复曝光偏亮发白 |
-| v2.11.0 | `../minimax_h3_r2v_longvideo_v2.11.0.json` | 上一稳定版 | 默认关闭的 SW_HD 与 SeedVR2 高清循环（480×848 → 1080×1908） |
-| v2.0.0 | `../minimax_h3_r2v_longvideo_v2.0.0.json` | 早期导演台版 | 动态分镜头增删基线 |
+| v2.15.0 | `../minimax_h3_r2v_longvideo_v2.15.0.json` | 当前主推 | 背景低频闪烁修复：新增 `deflicker` 开关（默认开），窗区相邻帧亮度 std 2.05→0.74；同时包含 v2.14 按钮修复与 v2.13 远景小脸修复 |
+| v2.14.0 | `../minimax_h3_r2v_longvideo_v2.14.0.json` | 上一稳定版 | 修复 Vue 节点下分镜按钮无响应，整理分镜卡片界面与扩展路由；保留 v2.13 能力 |
 
 ### 动作迁移
 
@@ -39,6 +38,9 @@
 
 | 版本 | 文件 | 归档日期 | 核心特点 |
 |------|------|---------|---------|
+| v2.13.0 | `minimax_h3_r2v_longvideo_v2.13.0.json` | 2026-12-28 | 远景小脸自动修复 + 曝光修正：SW_FACE_FIX 原生 1MP → SeedVR2 ×1.4167；v2.15 发版后归档 |
+| v2.11.0 | `minimax_h3_r2v_longvideo_v2.11.0.json` | 2026-12-28 | 默认关闭的 SW_HD 与 SeedVR2 高清循环回退基线 |
+| v2.0.0 | `minimax_h3_r2v_longvideo_v2.0.0.json` | 2026-12-28 | 早期导演台动态分镜基线 |
 | v2.12.0 | `minimax_h3_r2v_longvideo_v2.12.0.json` | 2026-12-27 | 本地草稿（已撤回）：SW_FACE_FIX 自动小脸触发 SeedVR2 ×2.25；存在远景仍糊、画面偏亮发白问题，由 v2.13.0 取代 |
 | v2.10.0 | `minimax_h3_r2v_longvideo_v2.10.0.json` | 2026-12-27 | 4 镜剧情分镜与连续配乐混音基线 |
 | v2.9.1 | `minimax_h3_r2v_longvideo_v2.9.1.json` | 2026-12-27 | 音频解耦与分镜精简过渡版 |
