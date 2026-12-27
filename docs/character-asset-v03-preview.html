@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>人物资产四视图 v0.3 · 文生 / 参考图二合一预览</title>
+  <title>人物资产四视图 v0.3 · 原理、工作流设计与实测</title>
   <style>
     :root {
       color-scheme: dark;
@@ -16,6 +16,7 @@
       --accent: #7dd3fc;
       --accent-2: #f0abfc;
       --good: #86efac;
+      --warn: #fbbf24;
     }
     * { box-sizing: border-box; }
     body {
@@ -31,10 +32,10 @@
     }
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
-    .wrap { width: min(1160px, calc(100% - 32px)); margin: 0 auto; padding: 36px 0 60px; }
-    header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
+    .wrap { width: min(1180px, calc(100% - 32px)); margin: 0 auto; padding: 36px 0 60px; }
+    header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 22px; }
     h1 { margin: 0; font-size: clamp(26px, 4vw, 42px); letter-spacing: -0.02em; }
-    .subtitle { margin: 8px 0 0; color: var(--muted); font-size: 15px; max-width: 780px; }
+    .subtitle { margin: 8px 0 0; color: var(--muted); font-size: 15px; max-width: 820px; }
     .badge {
       display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 999px;
       border: 1px solid rgba(134, 239, 172, 0.35); background: rgba(134, 239, 172, 0.1); color: var(--good);
@@ -42,23 +43,6 @@
     }
     .hero { border-radius: 18px; overflow: hidden; border: 1px solid var(--line); background: #0b0e14; box-shadow: 0 18px 52px rgba(0,0,0,0.32); }
     .hero img { display: block; width: 100%; height: auto; }
-    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; align-items: start; margin-top: 22px; }
-    .card {
-      background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.015)), var(--panel);
-      border: 1px solid var(--line); border-radius: 18px; padding: 18px; box-shadow: 0 16px 48px rgba(0,0,0,0.28);
-    }
-    .card h2 { margin: 0 0 10px; font-size: 18px; }
-    .card p { margin: 0 0 12px; color: var(--muted); font-size: 14px; }
-    img.shot { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }
-    .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-    .pill { padding: 5px 10px; border-radius: 999px; background: var(--panel-2); border: 1px solid var(--line); color: var(--muted); font-size: 12px; }
-    .section { margin-top: 22px; }
-    .section h2 { margin: 0 0 12px; font-size: 22px; }
-    .caption { color: var(--muted); font-size: 13px; margin: 10px 0 0; }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 12px; }
-    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
-    th { color: var(--muted); font-weight: 600; background: rgba(255,255,255,0.025); }
-    td:first-child { color: var(--text); font-weight: 600; }
     .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
     .btn {
       display: inline-flex; align-items: center; justify-content: center; padding: 10px 16px; border-radius: 10px;
@@ -66,11 +50,66 @@
     }
     .btn.primary { border-color: rgba(125, 211, 252, 0.45); background: rgba(125, 211, 252, 0.14); color: var(--accent); }
     .btn.good { border-color: rgba(134, 239, 172, 0.4); background: rgba(134, 239, 172, 0.12); color: var(--good); }
-    footer { margin-top: 28px; color: var(--muted); font-size: 13px; }
-    @media (max-width: 820px) {
-      .grid { grid-template-columns: 1fr; }
+    .facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
+    .fact { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+    .fact b { display: block; font-size: 19px; color: var(--text); }
+    .fact span { color: var(--muted); font-size: 12.5px; }
+    .section { margin-top: 26px; }
+    .section > h2 { margin: 0 0 6px; font-size: 22px; }
+    .section > .lead { margin: 0 0 14px; color: var(--muted); font-size: 14px; max-width: 960px; }
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.015)), var(--panel);
+      border: 1px solid var(--line); border-radius: 18px; padding: 18px; box-shadow: 0 16px 48px rgba(0,0,0,0.28);
+    }
+    .card h3 { margin: 0 0 10px; font-size: 17px; }
+    .card p { margin: 0 0 12px; color: var(--muted); font-size: 14px; }
+    .two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
+    .three-col { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .mini { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 15px 16px; }
+    .mini h3 { margin: 0 0 8px; font-size: 15px; }
+    .mini p, .mini ul { margin: 0; color: var(--muted); font-size: 13.5px; }
+    .mini ul { padding-left: 18px; }
+    .mini li + li { margin-top: 5px; }
+    .tag { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 12px; border: 1px solid var(--line); background: var(--panel-2); color: var(--muted); margin-bottom: 8px; }
+    .tag.good { color: var(--good); border-color: rgba(134, 239, 172, 0.35); background: rgba(134, 239, 172, 0.08); }
+    .tag.warn { color: var(--warn); border-color: rgba(251, 191, 36, 0.35); background: rgba(251, 191, 36, 0.08); }
+    img.figure { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }
+    .caption { color: var(--muted); font-size: 12.5px; margin: 9px 0 0; }
+    .figure-link { display: block; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 10px; }
+    th, td { padding: 9px 11px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; background: rgba(255,255,255,0.025); }
+    td:first-child { color: var(--text); font-weight: 600; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .bars { display: grid; gap: 10px; margin-top: 14px; }
+    .bar-row { display: grid; grid-template-columns: 190px 1fr 78px; gap: 10px; align-items: center; font-size: 13px; }
+    .bar-row .label { color: var(--muted); }
+    .bar-track { height: 12px; border-radius: 999px; background: rgba(255,255,255,0.06); overflow: hidden; }
+    .bar-track span { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, rgba(125,211,252,.75), rgba(240,171,252,.85)); }
+    .bar-row .val { text-align: right; font-variant-numeric: tabular-nums; color: var(--text); }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; align-items: start; margin-top: 16px; }
+    .card img.shot { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }
+    .card img.shot.scene { max-height: 520px; object-fit: contain; background: #0b0e14; }
+    .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .pill { padding: 5px 10px; border-radius: 999px; background: var(--panel-2); border: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+    .callout { border-left: 3px solid var(--accent); padding: 10px 14px; background: rgba(125,211,252,0.07); border-radius: 0 10px 10px 0; color: var(--muted); font-size: 13.5px; margin-top: 12px; }
+    .callout b { color: var(--text); }
+    ol.steps { margin: 8px 0 0; padding-left: 20px; color: var(--muted); font-size: 13.5px; }
+    ol.steps li + li { margin-top: 6px; }
+    code { color: #cfe3f7; background: rgba(255,255,255,0.06); padding: 1px 5px; border-radius: 5px; font-size: 0.92em; }
+    footer { margin-top: 30px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); padding-top: 16px; }
+    @media (max-width: 900px) {
+      .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .three-col { grid-template-columns: 1fr; }
+      .two-col, .grid { grid-template-columns: 1fr; }
+      .bar-row { grid-template-columns: 130px 1fr 64px; }
       .wrap { padding-top: 24px; }
-      th, td { padding: 9px 8px; }
+    }
+    @media (max-width: 560px) {
+      .facts { grid-template-columns: 1fr; }
+      th, td { padding: 8px 7px; }
+      .bar-row { grid-template-columns: 1fr; gap: 4px; }
+      .bar-row .val { text-align: left; }
     }
   </style>
 </head>
@@ -79,9 +118,9 @@
     <header>
       <div>
         <h1>人物资产四视图 v0.3</h1>
-        <p class="subtitle">文生 / 参考图二合一 · Qwen-Image 2.1 · 2K 原生直出 → 4K 超分。默认文生；打开开关后以参考图为唯一人物与场景基准，保留原场景生成四视图。</p>
+        <p class="subtitle">Qwen-Image 2.1 · 文生 / 参考图二合一 · 2K 原生采样 → 4K 超分。一条工作流同时覆盖「从提示词生成角色设定图」与「按参考图保留人物和原场景」两种用法。</p>
       </div>
-      <span class="badge">● 双模式实测通过</span>
+      <span class="badge">● 双模式实测通过 · 仅用 ComfyUI 原生节点</span>
     </header>
 
     <div class="hero">
@@ -89,87 +128,251 @@
     </div>
 
     <div class="links">
-      <a class="btn primary" href="character-asset-v03-preview.html">本页预览</a>
-      <a class="btn" href="character-asset-sheet.md">详细文档</a>
+      <a class="btn primary" href="character-asset-v03-preview.html">本页：原理与实测</a>
+      <a class="btn" href="character-asset-sheet.md">详细文档 Markdown</a>
       <a class="btn good" href="https://github.com/IronManVincent/comfyui-minimax-h3-r2v-longvideo/blob/main/workflows/qwen_character_asset_sheet_v0.3.json">获取工作流 JSON</a>
       <a class="btn" href="https://github.com/IronManVincent/comfyui-minimax-h3-r2v-longvideo/releases/tag/character-asset-v0.3">GitHub Release</a>
     </div>
 
-    <div class="grid">
-      <div class="card">
-        <h2>文生 4K · 酒红丝绒高定</h2>
-        <p>仅输入中文提示词：22 岁成年东亚女性，狐狸系鹅蛋脸、猫眼红唇妆、黑色大波浪，酒红丝绒深 V 大露背短裙 + 宝石耳坠 / 钻链 + 黑色尖头高跟，浅灰无缝棚拍。</p>
-        <a href="../assets/examples/character_asset/character_asset_v03_t2i_4k.jpg"><img class="shot" src="../assets/examples/character_asset/character_asset_v03_t2i_preview.jpg" alt="文生 4K 人物资产四视图"></a>
-        <div class="meta">
-          <span class="pill">3840×2160</span>
-          <span class="pill">实测 325s</span>
-          <span class="pill">seed 2026122803</span>
-          <span class="pill">严格四视图</span>
+    <div class="facts">
+      <div class="fact"><b>19 节点 / 22 连线 / 5 分组</b><span>仅 ComfyUI 原生节点，结构校验 0 错误</span></div>
+      <div class="fact"><b>默认文生 · 开关切参考图</b><span>PrimitiveBoolean 驱动双 ComfySwitchNode</span></div>
+      <div class="fact"><b>2560×1440 → 3840×2160</b><span>2K 原生采样 + RealESRGAN 4× + Lanczos</span></div>
+      <div class="fact"><b>103.3–317.0s</b><span>RTX 5060 8GB 热启动服务端实测（含超分）</span></div>
+    </div>
+
+    <!-- 01 定位 -->
+    <section class="section">
+      <h2>01 · 项目定位与适用场景</h2>
+      <p class="lead">把「角色四视图设定图」做成一条可复用工作流：既能用中文提示词从零生成，也能拿一张人物参考图保留身份和场景，输出统一 16:9、四个视图、可放大的 4K PNG。</p>
+      <div class="three-col">
+        <div class="mini">
+          <span class="tag good">解决什么问题</span>
+          <h3>一个角色，四个统一视图</h3>
+          <p>固定版式：左侧约 45% 正面头肩近景，右侧约 55% 正面 / 90°侧面 / 正背面三张全身；同一人物、同一服装配饰、头顶与脚底对齐，方便后续建模、换装或视频参考。</p>
         </div>
-        <p class="caption">点击图片查看 4K JPG。成品保留脸部、发丝、面料与鞋履细节。</p>
-      </div>
-
-      <div class="card">
-        <h2>参考图 4K · 绿缎面会客厅</h2>
-        <p>打开参考图开关：保留人物身份、港风红唇妆、深棕大波浪、祖母绿缎面深 V 短裙、金饰与黑色高跟，同时还原暖调法式会客厅场景。</p>
-        <a href="../assets/examples/character_asset/character_asset_v03_ref_4k.jpg"><img class="shot" src="../assets/examples/character_asset/character_asset_v03_ref_preview.jpg" alt="参考图 4K 人物资产四视图"></a>
-        <div class="meta">
-          <span class="pill">3840×2160</span>
-          <span class="pill">实测 323s</span>
-          <span class="pill">seed 2026122806</span>
-          <span class="pill">原场景保留</span>
+        <div class="mini">
+          <span class="tag">两条输入路线</span>
+          <h3>文生从零设计，参考图保留原貌</h3>
+          <p>文生按中文提示词设计人物、妆发、服饰与棚拍背景；参考图模式以参考图作为唯一人物与场景基准，保留脸、发型、妆容、服装鞋袜、配饰与环境陈设，不替换为纯色背景。</p>
         </div>
-        <p class="caption">四个面板为模型重绘背景，面板间可见轻微竖向拼接感，属参考图版式固有。</p>
+        <div class="mini">
+          <span class="tag warn">不适用 / 注意</span>
+          <h3>不是逐像素复刻工具</h3>
+          <p>参考图只做生成引导，四个面板背景是模型重绘，会有轻微竖向拼接感；半身 / 近景参考图的全身与背面由模型补全。多面板与 seed、分辨率相关，成品仍需逐张验收。</p>
+        </div>
       </div>
-    </div>
+    </section>
 
-    <div class="section card">
-      <h2>参考图升级前后：旧花房日常装 → 新会客厅高定</h2>
-      <p>同一工作流与 4K 超分链路，仅更换参考图与参考 seed：v0.2 旧参考图为花房日常装；v0.3 新参考图为祖母绿缎面深 V 短裙 + 暖调法式会客厅，人物气场、妆发、服饰与场景同步升级。</p>
-      <img class="shot" src="../assets/examples/character_asset/character_asset_v03_ref_compare.jpg" alt="参考图模式 v0.2 与 v0.3 对比">
-      <p class="caption">左：v0.2 旧参考图模式（花房日常装）；右：v0.3 新参考图模式（绿缎面会客厅）。</p>
-    </div>
-
-    <div class="section card">
-      <h2>4K 面部细节质检</h2>
-      <img class="shot" src="../assets/examples/character_asset/character_asset_v03_face_detail.jpg" alt="文生 4K 与参考图 4K 的面部近景细节对比">
-      <p class="caption">脸上五官、发丝、妆容与饰品在 4K 成品中保持清晰；参考图模式的面部身份与参考图一致。</p>
-    </div>
-
-    <div class="section card">
-      <h2>实测数据</h2>
-      <table>
-        <thead><tr><th>测试</th><th>耗时</th><th>输出</th><th>质检结论</th></tr></thead>
-        <tbody>
-          <tr><td>文生模式（开关 false）</td><td>325s</td><td>3840×2160</td><td>四视图齐全，无第五视图 / 重复面板；造型、肤色、手足鞋履与背景曝光正常</td></tr>
-          <tr><td>新参考图生成（v0.3 输入）</td><td>124s</td><td>1088×1920</td><td>头脚完整、双脚高跟完整，无文字水印</td></tr>
-          <tr><td>参考图模式（开关 true，旧花房 v0.2）</td><td>321s</td><td>3840×2160</td><td>四视图齐全，保留旧花房日常装（已替换）</td></tr>
-          <tr><td>参考图模式（开关 true，新会客厅 v0.3）</td><td>323s</td><td>3840×2160</td><td>四视图齐全；人物身份、妆发、绿缎面裙、金饰、黑高跟与会客厅场景保留；局部质检通过</td></tr>
-        </tbody>
-      </table>
-      <div class="links">
-        <a class="btn" href="../assets/examples/character_asset/character_asset_v03_ref_scene.jpg">查看新参考图</a>
-        <a class="btn" href="../assets/examples/character_asset/character_asset_v03_t2i_4k.jpg">下载文生 4K JPG</a>
-        <a class="btn" href="../assets/examples/character_asset/character_asset_v03_ref_4k.jpg">下载参考图 4K JPG</a>
+    <!-- 02 原理 -->
+    <section class="section">
+      <h2>02 · 工作原理：一条链路，两处输入</h2>
+      <p class="lead">两种模式不复制整张工作流，只在最前面的「条件层」分流：<code>positive / negative conditioning</code> 二选一后进入同一个采样器与同一套 4K 超分链路。</p>
+      <div class="card">
+        <img class="figure" src="../assets/examples/character_asset/character_asset_v03_architecture.png" alt="人物资产四视图 v0.3 工作流总览架构图：输入与模型、模式切换、2K 原生采样、4K 超分输出">
+        <p class="caption">工作流总览：模型底座 → 两条输入分支 → 条件切换 → 2K 原生采样 → 4K 超分输出。底部为三项关键设计取舍。</p>
+        <div class="three-col" style="margin-top:14px">
+          <div class="mini"><h3>① 条件层分流</h3><p>文生与参考图各有一套 <code>TextEncodeQwenImage21</code>，只切换编码后的条件；模型、latent、KSampler、VAE 解码与超分完全共用。</p></div>
+          <div class="mini"><h3>② 2K 原生 → 4K 超分</h3><p>先用 <code>ResolutionSelector</code> 得到 2560×1440 原生采样，再经 <code>RealESRGAN_x4plus</code> 4× 放大并用 Lanczos 落到 3840×2160。</p></div>
+          <div class="mini"><h3>③ CFG=1 的约束方式</h3><p>CFG=1 时负向文本不参与引导，人物、版式、禁止项主要写进中文正向提示词；固定 seed 便于同条件复盘与质检。</p></div>
+        </div>
       </div>
-    </div>
+    </section>
 
-    <div class="section card">
-      <h2>分辨率与参数速查</h2>
-      <table>
-        <thead><tr><th>项</th><th>值</th><th>说明</th></tr></thead>
-        <tbody>
-          <tr><td>默认采样</td><td>16:9 · 3.515625MP · multiple 8 → 2560×1440</td><td>2K 原生直出，兼顾细节与耗时</td></tr>
-          <tr><td>4K 链路</td><td>RealESRGAN_x4plus → Lanczos 3840×2160</td><td>crop disabled</td></tr>
-          <tr><td>采样参数</td><td>40 steps · CFG 1 · euler · simple · denoise 1</td><td>CFG=1 时负向不参与引导</td></tr>
-          <tr><td>工作流结构</td><td>19 节点 / 22 连线 / 5 分组</td><td>结构校验 0 错误，布局无重叠</td></tr>
-          <tr><td>推荐画质档</td><td>2K 原生 → 超分 4K</td><td>低质量 1536×864 直出再超分易偏软；4K 直出约 13 分钟，超官方原生 2K 上限</td></tr>
-        </tbody>
-      </table>
-    </div>
+    <!-- 03 工作流设计 -->
+    <section class="section">
+      <h2>03 · 工作流设计与开关实现</h2>
+      <p class="lead">工作流按真实画布 5 个分组组织，节点编号与 JSON 一致。二合一开关由 1 个布尔值和 2 个条件切换节点组成，未选中的分支由 ComfyUI 惰性绕过，不执行也不增加采样开销。</p>
+      <div class="card">
+        <a class="figure-link" href="../assets/examples/character_asset/character_asset_v03_workflow_map.png"><img class="figure" src="../assets/examples/character_asset/character_asset_v03_workflow_map.png" alt="人物资产四视图 v0.3 工作流分组与节点连线图：5 个分组、19 个节点、22 条按数据类型着色的连线"></a>
+        <p class="caption">按工作流 JSON 画布坐标等比绘制：5 个分组、19 个节点、22 条连线（颜色区分数据类型）。顶部 2 个 MarkdownNote 为说明卡，不参与执行。</p>
+      </div>
+
+      <div class="two-col" style="margin-top:16px">
+        <div class="card">
+          <h3>5 个分组各自负责什么</h3>
+          <table>
+            <thead><tr><th>分组</th><th>节点</th><th>职责</th></tr></thead>
+            <tbody>
+              <tr><td>01 模型加载</td><td><code>UNETLoader</code> / <code>CLIPLoader</code> / <code>VAELoader</code></td><td>加载 Qwen-Image 2.1 int8、Qwen3-VL 8B 文本/视觉编码器、Qwen2.1 VAE</td></tr>
+              <tr><td>02 模式切换</td><td><code>PrimitiveBoolean</code> #4 + <code>ComfySwitchNode</code> #5/#6</td><td>一个开关同时驱动正向 / 负向两条条件切换</td></tr>
+              <tr><td>03 文生分支</td><td><code>TextEncodeQwenImage21</code> #8</td><td>默认分支：中文正向 / 负向提示词，<code>resolution=1024</code></td></tr>
+              <tr><td>04 参考图分支</td><td><code>LoadImage</code> #7 + <code>TextEncodeQwenImage21</code> #9</td><td>参考图经 <code>images.image_1</code> 进入编码器，提示词约束保留原场景</td></tr>
+              <tr><td>05 采样与 4K 超分</td><td><code>ResolutionSelector</code> #10 → <code>EmptyLatentImage</code> #11 → <code>KSampler</code> #12 → <code>VAEDecode</code> #13 → <code>UpscaleModelLoader</code> #14 → <code>ImageUpscaleWithModel</code> #15 → <code>ImageScale</code> #16 → <code>SaveImage</code> #17</td><td>两模式共用：2K 原生采样、RealESRGAN 4×、Lanczos 3840×2160 输出</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <h3>开关真值表与连线逻辑</h3>
+          <table>
+            <thead><tr><th>PrimitiveBoolean #4</th><th>#5 / #6 选择</th><th>实际执行</th><th>输出</th></tr></thead>
+            <tbody>
+              <tr><td><code>false</code>（默认）</td><td><code>on_false</code> = 文生 #8</td><td>文生分支；#7 / #9 与 LoadImage 不执行</td><td>文生四视图</td></tr>
+              <tr><td><code>true</code>（开启）</td><td><code>on_true</code> = 参考图 #9</td><td>参考图分支；#8 不执行，参考图经 #7 输入</td><td>保留原场景四视图</td></tr>
+            </tbody>
+          </table>
+          <div class="callout"><b>为什么用两个 SwitchNode？</b> Qwen-Image 的条件输入分为 positive 与 negative 两路。只用一路切换会导致文本与参考图条件错配，因此 #5 切正向、#6 切负向，两路必须由同一个 #4 开关同步驱动。</div>
+          <div class="callout"><b>为什么默认是文生？</b> 开箱即用不需要准备参考图；需要参考图时只需打开 #4 一个开关，避免用户同时改多条连线。参考图默认文件名为 <code>character_asset_ref_scene_02.png</code>。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 参数 -->
+    <section class="section">
+      <h2>04 · 关键参数与选型理由</h2>
+      <p class="lead">所有参数都写在工作流 JSON 中，拖入 ComfyUI 即可复现；需要换风格时主要改中文提示词、seed 与参考图。</p>
+      <div class="card">
+        <table>
+          <thead><tr><th>项</th><th>v0.3 值</th><th>为什么这样选</th></tr></thead>
+          <tbody>
+            <tr><td>UNET</td><td><code>qwen_image_2.1_int8_convrot.safetensors</code></td><td>Qwen-Image 2.1 图像生成主模型，int8 量化适配 8GB 显存</td></tr>
+            <tr><td>CLIP / 文本视觉编码器</td><td><code>qwen3vl_8b_int8_convrot.safetensors</code>（type <code>qwen_image</code>）</td><td>同时处理中文提示词与参考图多模态条件</td></tr>
+            <tr><td>VAE</td><td><code>qwen_image_2.1_vae_bf16.safetensors</code></td><td>与 Qwen-Image 2.1 匹配的 bf16 解码器</td></tr>
+            <tr><td>采样分辨率</td><td>16:9 · 3.515625MP · multiple 8 → <b>2560×1440</b></td><td>2K 原生细节足够；相比 4K 直出耗时约为其 1/3，且不超过官方原生 2K 上限</td></tr>
+            <tr><td>采样</td><td>40 steps · CFG 1 · <code>euler</code> / <code>simple</code> · denoise 1</td><td>40 步保证四视图与服饰细节；CFG 1 遵循模型推荐设置</td></tr>
+            <tr><td>Seed</td><td>文生 <code>2026122803</code>；参考图 <code>2026122806</code></td><td>固定便于同条件复盘、对比与质检；换图时可自行修改</td></tr>
+            <tr><td>超分链路</td><td><code>RealESRGAN_x4plus.safetensors</code> → <code>ImageScale</code> Lanczos 3840×2160（crop disabled）</td><td>4× 放大后等比落到 4K 横版，不裁切构图；Lanczos 保证缩小干净</td></tr>
+            <tr><td>输出前缀</td><td><code>CharacterAsset_Qwen21_v0.3_4K</code></td><td>区分版本与 4K 成品，便于批量归档</td></tr>
+          </tbody>
+        </table>
+        <div class="callout"><b>CFG=1 的副作用：</b>负向文本框仍保留用于对照，但 CFG=1 时实际不参与引导；约束要写进正向提示词，例如「严格四个视图、无第五视图、无重复面板、无文字水印」。</div>
+      </div>
+    </section>
+
+    <!-- 05 性能 -->
+    <section class="section">
+      <h2>05 · 实测性能与质量指标</h2>
+      <p class="lead">测试时间 2026-12-28，环境 RTX 5060 8GB / ComfyUI 0.50.0 / Python 3.12.10 / PyTorch 2.9.1+cu130。下表耗时统一为 ComfyUI 服务端执行时间（<code>execution_start → execution_success</code>），模型加载节点命中缓存，属热启动口径。</p>
+      <div class="card">
+        <h3>服务端实测耗时</h3>
+        <div class="bars">
+          <div class="bar-row"><span class="label">v0.3 新参考图生成（1088×1920）</span><div class="bar-track"><span style="width:32.6%"></span></div><span class="val">103.3s</span></div>
+          <div class="bar-row"><span class="label">v0.2 文生 4K（v0.3 沿用）</span><div class="bar-track"><span style="width:79.4%"></span></div><span class="val">251.7s</span></div>
+          <div class="bar-row"><span class="label">v0.2 旧花房参考图 4K</span><div class="bar-track"><span style="width:99.9%"></span></div><span class="val">316.8s</span></div>
+          <div class="bar-row"><span class="label">v0.3 新参考图 4K</span><div class="bar-track"><span style="width:100%"></span></div><span class="val">317.0s</span></div>
+        </div>
+        <table>
+          <thead><tr><th>测试</th><th>开关</th><th class="num">服务端耗时</th><th>输出</th><th>质检结果</th></tr></thead>
+          <tbody>
+            <tr><td>文生模式（v0.2 提示词 / 链路，v0.3 沿用）</td><td><code>false</code></td><td class="num">251.7s</td><td>3840×2160 PNG</td><td>严格四视图：左近景 + 右正 / 90°侧 / 背三全身；无第五视图 / 重复面板；造型、肤色、手足鞋履与背景曝光正常</td></tr>
+            <tr><td>参考图旧版回归（v0.2，旧花房参考图）</td><td><code>true</code></td><td class="num">316.8s</td><td>3840×2160 PNG</td><td>四视图齐全；保留旧花房日常装，造型偏日常，已由 v0.3 替换</td></tr>
+            <tr><td>新参考图生成（v0.3 测试输入）</td><td>—</td><td class="num">103.3s</td><td>1088×1920 PNG</td><td>祖母绿缎面裙 + 暖调法式会客厅；头脚完整、双脚高跟完整、无文字水印</td></tr>
+            <tr><td>参考图模式（v0.3 新参考图）</td><td><code>true</code></td><td class="num">317.0s</td><td>3840×2160 PNG</td><td>四视图齐全；保留会客厅场景与人物身份、港风妆发、绿缎面裙、金饰与黑高跟；面部近景、正面双手、背面全身与三组高跟鞋局部通过</td></tr>
+          </tbody>
+        </table>
+        <p class="caption">口径说明：早期页面里的 325s / 321s / 124s / 323s 是从提交到客户端轮询下载完成的墙钟时间，包含约 1 分钟轮询与取回延迟；本页统一改为上面 4 个服务端执行耗时。</p>
+      </div>
+
+      <div class="two-col" style="margin-top:16px">
+        <div class="card">
+          <h3>4K 成品质量指标</h3>
+          <table>
+            <thead><tr><th>产出</th><th>尺寸 / 大小</th><th>亮度均值 / p1 / p99</th><th>高光裁切</th></tr></thead>
+            <tbody>
+              <tr><td>文生 4K</td><td>3840×2160 · 9.84 MB</td><td>0.577 / 0.004 / 0.902</td><td>0.006%</td></tr>
+              <tr><td>参考图 4K</td><td>3840×2160 · 10.82 MB</td><td>0.296 / 0.006 / 0.731</td><td>0.002%</td></tr>
+              <tr><td>新参考图输入</td><td>1088×1920 · 2.98 MB</td><td>0.316 / — / —</td><td>—</td></tr>
+            </tbody>
+          </table>
+          <p class="caption">两套 4K 成品高光裁切均低于 0.01%，暗部未被压死；详细面部近景见下方「4K 面部细节质检」。</p>
+        </div>
+        <div class="card">
+          <h3>分辨率选型结论</h3>
+          <table>
+            <thead><tr><th>方案</th><th>耗时 / 质量</th><th>结论</th></tr></thead>
+            <tbody>
+              <tr><td>1536×864 直出 → 超分 4K</td><td>最快，但 1.33MP 原生细节不足，脸、发丝与面料经超分后偏软</td><td>只适合快速定构图 / 草图</td></tr>
+              <tr><td><b>2560×1440 原生 → 4K</b></td><td>本机 40 步 2K 约 4–8 分钟 + 超分约 10–30 秒，细节与耗时平衡最好</td><td><b>默认推荐</b></td></tr>
+              <tr><td>4K 直出</td><td>本机 40 步横版约 13 分钟，约 2K 的 3.2 倍，超出官方原生 2K 上限</td><td>仅用于原生 4K 画布或 A/B 对照</td></tr>
+            </tbody>
+          </table>
+          <p class="caption">同 seed 换分辨率会改变构图，不能「2K 试构图、同 seed 出 4K」；正式出 4K 直接用本工作流的 2K → 超分链路。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 成果 -->
+    <section class="section">
+      <h2>06 · 成果展示</h2>
+      <p class="lead">下面两张 4K 成品对应上表的两次 4K 实测；其后是输入参考图、参考图升级对比与 4K 面部细节。点击图片可查看 4K JPG 或原始大图。</p>
+      <div class="grid">
+        <div class="card">
+          <h3>文生 4K · 酒红丝绒高定</h3>
+          <p>仅输入中文提示词：22 岁成年东亚女性，狐狸系鹅蛋脸、猫眼红唇妆、黑色大波浪，酒红丝绒深 V 大露背短裙 + 宝石耳坠 / 钻链 + 黑色尖头高跟，浅灰无缝棚拍。</p>
+          <a href="../assets/examples/character_asset/character_asset_v03_t2i_4k.jpg"><img class="shot" src="../assets/examples/character_asset/character_asset_v03_t2i_preview.jpg" alt="文生 4K 人物资产四视图"></a>
+          <div class="meta">
+            <span class="pill">3840×2160</span>
+            <span class="pill">服务端 251.7s</span>
+            <span class="pill">seed 2026122803</span>
+            <span class="pill">严格四视图</span>
+          </div>
+          <p class="caption">点击图片查看 4K JPG。</p>
+        </div>
+        <div class="card">
+          <h3>参考图 4K · 绿缎面会客厅</h3>
+          <p>打开参考图开关：保留人物身份、港风红唇妆、深棕大波浪、祖母绿缎面深 V 短裙、金饰与黑色高跟，同时还原暖调法式会客厅场景。</p>
+          <a href="../assets/examples/character_asset/character_asset_v03_ref_4k.jpg"><img class="shot" src="../assets/examples/character_asset/character_asset_v03_ref_preview.jpg" alt="参考图 4K 人物资产四视图"></a>
+          <div class="meta">
+            <span class="pill">3840×2160</span>
+            <span class="pill">服务端 317.0s</span>
+            <span class="pill">seed 2026122806</span>
+            <span class="pill">原场景保留</span>
+          </div>
+          <p class="caption">四个面板背景为模型重绘，面板间有轻微竖向拼接感，属参考图版式固有。</p>
+        </div>
+      </div>
+
+      <div class="two-col" style="margin-top:16px">
+        <div class="card">
+          <h3>输入参考图：绿缎面裙 × 法式会客厅</h3>
+          <a href="../assets/examples/character_asset/character_asset_v03_ref_scene.jpg"><img class="shot scene" src="../assets/examples/character_asset/character_asset_v03_ref_scene.jpg" alt="v0.3 新参考图：祖母绿缎面裙女性与暖调法式会客厅"></a>
+          <p class="caption">默认参考图文件 <code>character_asset_ref_scene_02.png</code>，1088×1920。参考图模式会把这张图作为人物与场景的唯一基准。</p>
+        </div>
+        <div class="card">
+          <h3>参考图升级前后：旧花房日常装 → 新会客厅高定</h3>
+          <a href="../assets/examples/character_asset/character_asset_v03_ref_compare.jpg"><img class="shot" src="../assets/examples/character_asset/character_asset_v03_ref_compare.jpg" alt="参考图模式 v0.2 与 v0.3 对比"></a>
+          <p class="caption">同一工作流与 4K 链路，仅更换参考图与参考 seed：左为 v0.2 旧花房日常装（服务端 316.8s），右为 v0.3 新会客厅高定（服务端 317.0s）。</p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <h3>4K 面部细节质检</h3>
+        <img class="figure" src="../assets/examples/character_asset/character_asset_v03_face_detail.jpg" alt="文生 4K 与参考图 4K 的面部近景细节对比">
+        <p class="caption">脸上五官、发丝、妆容与饰品在 4K 成品中保持清晰；参考图模式的面部身份与参考图一致。</p>
+      </div>
+    </section>
+
+    <!-- 07 快速开始与限制 -->
+    <section class="section">
+      <h2>07 · 快速开始与已知限制</h2>
+      <div class="two-col">
+        <div class="card">
+          <h3>四步跑起来</h3>
+          <ol class="steps">
+            <li>把 4 个模型放入对应目录：<code>models/diffusion_models/</code>、<code>models/text_encoders/</code>、<code>models/vae/</code>、<code>models/upscale_models/</code>（文件名见上方参数表）。</li>
+            <li>把 <code>workflows/qwen_character_asset_sheet_v0.3.json</code> 拖入 ComfyUI 画布。</li>
+            <li><b>文生模式：</b>保持「参考图模式开关」为 <code>false</code>，改中文提示词与 seed，点击 Queue。</li>
+            <li><b>参考图模式：</b>把参考图放入 <code>ComfyUI/input/</code>，打开「参考图模式开关」即可；默认文件名为 <code>character_asset_ref_scene_02.png</code>。</li>
+          </ol>
+          <div class="callout"><b>常见问题：</b>开关打开后没走参考图？确认 <code>PrimitiveBoolean #4</code> 为 <code>true</code>，且 #5 / #6 两路 Switch 同时切换。CFG=1 改负向提示词没变化？把约束写进正向提示词。4K 图和 2K 构图不同？分辨率变化会改变采样布局，直接走 2K → 超分链路。</div>
+        </div>
+        <div class="card">
+          <h3>已知限制与质检清单</h3>
+          <ul class="steps">
+            <li><b>多面板风险：</b>v0.1 / v0.2 / v0.3 共 5 次实出（文生 2 次、参考图 3 次）均严格四视图，未见第五视图、重复面板或额外人物；该风险与 seed、分辨率相关，验收时仍需逐张数视图与人物数量。</li>
+            <li><b>参考图背景接缝：</b>四个面板背景为模型重绘而非逐像素复现，面板之间可见轻微竖向背景拼接感；作为角色设定图可接受。</li>
+            <li><b>半身 / 近景参考图：</b>全身与背面细节属于模型合理补全，验收时需标注清楚。</li>
+            <li><b>参考图默认文件：</b>工作流里的 <code>LoadImage</code> 填的是通用文件名，首次使用需把参考图复制到 ComfyUI <code>input/</code> 目录或改成自己的文件名。</li>
+            <li><b>耗时口径：</b>本页 103.3–317.0s 为热启动服务端执行耗时；不同显卡、是否冷启动、队列与插件版本会影响实际耗时。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
 
     <footer>
-      人物资产四视图 v0.3 · 2026-12-28 · 实测环境 RTX 5060 8GB · 模型 Qwen-Image 2.1 / RealESRGAN x4plus。
+      人物资产四视图 v0.3 · 文档重构版 · 2026-12-28 · 实测环境 RTX 5060 8GB / ComfyUI 0.50.0 / Python 3.12.10 / PyTorch 2.9.1+cu130 · 模型 Qwen-Image 2.1 / RealESRGAN x4plus。<br>
+      详细文字与完整提示词见 <a href="character-asset-sheet.md">character-asset-sheet.md</a>；工作流见 <a href="https://github.com/IronManVincent/comfyui-minimax-h3-r2v-longvideo/blob/main/workflows/qwen_character_asset_sheet_v0.3.json">qwen_character_asset_sheet_v0.3.json</a>。
     </footer>
   </div>
 </body>
