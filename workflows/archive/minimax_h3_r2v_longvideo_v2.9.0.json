@@ -1,0 +1,1616 @@
+{
+  "id": "b7c9e4f1-2d1a-4e6a-9c3b-1a2b3c4d5e6f",
+  "revision": 0,
+  "last_node_id": 27,
+  "last_link_id": 31,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "UNETLoader",
+      "pos": [
+        40,
+        40
+      ],
+      "size": [
+        320,
+        100
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "UNet名称",
+          "name": "unet_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "unet_name"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "数据类型",
+          "name": "weight_dtype",
+          "type": "COMBO",
+          "widget": {
+            "name": "weight_dtype"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "模型",
+          "name": "MODEL",
+          "type": "MODEL",
+          "slot_index": 0,
+          "links": [
+            22
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.34.3",
+        "Node name for S&R": "UNETLoader"
+      },
+      "widgets_values": [
+        "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+        "default"
+      ]
+    },
+    {
+      "id": 2,
+      "type": "CLIPLoader",
+      "pos": [
+        40,
+        160
+      ],
+      "size": [
+        320,
+        106
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "CLIP名称",
+          "name": "clip_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "clip_name"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "类型",
+          "name": "type",
+          "type": "COMBO",
+          "widget": {
+            "name": "type"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "设备",
+          "name": "device",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "device"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "CLIP",
+          "name": "CLIP",
+          "type": "CLIP",
+          "slot_index": 0,
+          "links": [
+            16
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.34.3",
+        "Node name for S&R": "CLIPLoader"
+      },
+      "widgets_values": [
+        "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+        "minimax",
+        "default"
+      ]
+    },
+    {
+      "id": 3,
+      "type": "VAELoader",
+      "pos": [
+        40,
+        290
+      ],
+      "size": [
+        320,
+        60
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "vae名称",
+          "name": "vae_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "vae_name"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "VAE",
+          "name": "VAE",
+          "type": "VAE",
+          "slot_index": 0,
+          "links": [
+            17
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.34.3",
+        "Node name for S&R": "VAELoader"
+      },
+      "widgets_values": [
+        "minimax_h3_video_vae_fp16.safetensors"
+      ]
+    },
+    {
+      "id": 4,
+      "type": "VAELoader",
+      "pos": [
+        40,
+        360
+      ],
+      "size": [
+        320,
+        60
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "vae名称",
+          "name": "vae_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "vae_name"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "VAE",
+          "name": "VAE",
+          "type": "VAE",
+          "slot_index": 0,
+          "links": [
+            18
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.34.3",
+        "Node name for S&R": "VAELoader"
+      },
+      "widgets_values": [
+        "minimax_h3_audio_vae_fp32.safetensors"
+      ]
+    },
+    {
+      "id": 5,
+      "type": "MiniMaxH3TurboSampler",
+      "pos": [
+        380,
+        200
+      ],
+      "size": [
+        300,
+        60
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "localized_name": "采样器",
+          "name": "SAMPLER",
+          "type": "SAMPLER",
+          "slot_index": 0,
+          "links": [
+            19
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui-minimax-h3-turbo",
+        "ver": "4274783a23afcfdbea3b4876cb79effd6c510785",
+        "Node name for S&R": "MiniMaxH3TurboSampler"
+      }
+    },
+    {
+      "id": 6,
+      "type": "BasicScheduler",
+      "pos": [
+        780,
+        40
+      ],
+      "size": [
+        300,
+        106
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "模型",
+          "name": "model",
+          "type": "MODEL",
+          "link": 6
+        },
+        {
+          "localized_name": "调度器",
+          "name": "scheduler",
+          "type": "COMBO",
+          "widget": {
+            "name": "scheduler"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "步数",
+          "name": "steps",
+          "type": "INT",
+          "widget": {
+            "name": "steps"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "降噪",
+          "name": "denoise",
+          "type": "FLOAT",
+          "widget": {
+            "name": "denoise"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "Sigmas",
+          "name": "SIGMAS",
+          "type": "SIGMAS",
+          "slot_index": 0,
+          "links": [
+            20
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.34.3",
+        "Node name for S&R": "BasicScheduler"
+      },
+      "widgets_values": [
+        "simple",
+        4,
+        1
+      ]
+    },
+    {
+      "id": 7,
+      "type": "LoadImage",
+      "pos": [
+        380,
+        300
+      ],
+      "size": [
+        320,
+        320
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "图像",
+          "name": "image",
+          "type": "COMBO",
+          "widget": {
+            "name": "image"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "选择文件上传",
+          "name": "upload",
+          "type": "IMAGEUPLOAD",
+          "widget": {
+            "name": "upload"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "图像",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            21
+          ]
+        },
+        {
+          "localized_name": "遮罩",
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.34.3",
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "campus_girl_final_00001_.png",
+        "image"
+      ]
+    },
+    {
+      "id": 9,
+      "type": "VHS_VideoCombine",
+      "pos": [
+        1800,
+        40
+      ],
+      "size": [
+        350,
+        354
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "link": 12
+        },
+        {
+          "localized_name": "audio",
+          "name": "audio",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": 13
+        },
+        {
+          "localized_name": "meta_batch",
+          "name": "meta_batch",
+          "shape": 7,
+          "type": "VHS_BatchManager",
+          "link": null
+        },
+        {
+          "localized_name": "vae",
+          "name": "vae",
+          "shape": 7,
+          "type": "VAE",
+          "link": null
+        },
+        {
+          "localized_name": "frame_rate",
+          "name": "frame_rate",
+          "type": "FLOAT",
+          "widget": {
+            "name": "frame_rate"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "loop_count",
+          "name": "loop_count",
+          "type": "INT",
+          "widget": {
+            "name": "loop_count"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "filename_prefix",
+          "name": "filename_prefix",
+          "type": "STRING",
+          "widget": {
+            "name": "filename_prefix"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "format",
+          "name": "format",
+          "type": "COMBO",
+          "widget": {
+            "name": "format"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "pingpong",
+          "name": "pingpong",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "pingpong"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "save_output",
+          "name": "save_output",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "save_output"
+          },
+          "link": null
+        },
+        {
+          "name": "fps",
+          "type": "FLOAT",
+          "link": 14
+        },
+        {
+          "name": "pix_fmt",
+          "type": [
+            "yuv420p",
+            "yuv420p10le"
+          ],
+          "widget": {
+            "name": "pix_fmt"
+          },
+          "link": null
+        },
+        {
+          "name": "crf",
+          "type": "INT",
+          "widget": {
+            "name": "crf"
+          },
+          "link": null
+        },
+        {
+          "name": "save_metadata",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "save_metadata"
+          },
+          "link": null
+        },
+        {
+          "name": "trim_to_audio",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "trim_to_audio"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "Filenames",
+          "name": "Filenames",
+          "type": "VHS_FILENAMES",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui-videohelpersuite",
+        "ver": "4d907bee61e92c2e65af3bd6383a4e4d356126d1",
+        "Node name for S&R": "VHS_VideoCombine"
+      },
+      "widgets_values": {
+        "frame_rate": 24,
+        "loop_count": 0,
+        "filename_prefix": "MiniMax_H3_LongVideo_v2.9.0_4shot_unified_music",
+        "format": "video/h264-mp4",
+        "pix_fmt": "yuv420p",
+        "crf": 18,
+        "save_metadata": true,
+        "trim_to_audio": false,
+        "pingpong": false,
+        "save_output": true,
+        "videopreview": ""
+      }
+    },
+    {
+      "id": 10,
+      "type": "MiniMaxH3LongVideoDirector",
+      "pos": [
+        1180,
+        40
+      ],
+      "size": [
+        560,
+        980
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "model",
+          "name": "model",
+          "type": "MODEL",
+          "link": 15
+        },
+        {
+          "localized_name": "clip",
+          "name": "clip",
+          "type": "CLIP",
+          "link": 16
+        },
+        {
+          "localized_name": "vae",
+          "name": "vae",
+          "type": "VAE",
+          "link": 17
+        },
+        {
+          "localized_name": "audio_vae",
+          "name": "audio_vae",
+          "type": "VAE",
+          "link": 18
+        },
+        {
+          "localized_name": "sampler",
+          "name": "sampler",
+          "type": "SAMPLER",
+          "link": 19
+        },
+        {
+          "localized_name": "sigmas",
+          "name": "sigmas",
+          "type": "SIGMAS",
+          "link": 20
+        },
+        {
+          "localized_name": "reference_image",
+          "name": "reference_image",
+          "type": "IMAGE",
+          "link": 21
+        },
+        {
+          "localized_name": "global_prompt",
+          "name": "global_prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "global_prompt"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "shots_data",
+          "name": "shots_data",
+          "type": "STRING",
+          "widget": {
+            "name": "shots_data"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "lora_name",
+          "name": "lora_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "lora_name"
+          },
+          "link": null,
+          "shape": 7
+        },
+        {
+          "localized_name": "lora_strength",
+          "name": "lora_strength",
+          "type": "FLOAT",
+          "widget": {
+            "name": "lora_strength"
+          },
+          "link": null,
+          "shape": 7
+        },
+        {
+          "localized_name": "context_length",
+          "name": "context_length",
+          "type": "COMBO",
+          "widget": {
+            "name": "context_length"
+          },
+          "link": null,
+          "shape": 7
+        },
+        {
+          "localized_name": "audio_context_length",
+          "name": "audio_context_length",
+          "type": "INT",
+          "widget": {
+            "name": "audio_context_length"
+          },
+          "link": null,
+          "shape": 7
+        },
+        {
+          "localized_name": "seed",
+          "name": "seed",
+          "type": "INT",
+          "widget": {
+            "name": "seed"
+          },
+          "link": null,
+          "shape": 7
+        },
+        {
+          "localized_name": "clean_gpu_before_decode",
+          "name": "clean_gpu_before_decode",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "clean_gpu_before_decode"
+          },
+          "link": null,
+          "shape": 7
+        },
+        {
+          "localized_name": "output_megapixels",
+          "name": "output_megapixels",
+          "type": "FLOAT",
+          "widget": {
+            "name": "output_megapixels"
+          },
+          "link": null,
+          "shape": 7
+        },
+        {
+          "localized_name": "ref_image_size",
+          "name": "ref_image_size",
+          "type": "COMBO",
+          "widget": {
+            "name": "ref_image_size"
+          },
+          "link": null,
+          "shape": 7
+        },
+        {
+          "localized_name": "porcelain_prompt",
+          "name": "porcelain_prompt",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "porcelain_prompt"
+          },
+          "link": null,
+          "shape": 7
+        },
+        {
+          "localized_name": "porcelain_grade",
+          "name": "porcelain_grade",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "porcelain_grade"
+          },
+          "link": null,
+          "shape": 7
+        },
+        {
+          "localized_name": "stabilize",
+          "name": "stabilize",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "stabilize"
+          },
+          "link": null,
+          "shape": 7
+        },
+        {
+          "localized_name": "fresh_audio_per_shot",
+          "name": "fresh_audio_per_shot",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "fresh_audio_per_shot"
+          },
+          "link": null,
+          "shape": 7
+        },
+        {
+          "name": "music_audio",
+          "type": "AUDIO",
+          "link": 31
+        },
+        {
+          "name": "music_mix_db",
+          "type": "FLOAT",
+          "widget": {
+            "name": "music_mix_db"
+          },
+          "link": null
+        },
+        {
+          "name": "music_duck_db",
+          "type": "FLOAT",
+          "widget": {
+            "name": "music_duck_db"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "links": [
+            12
+          ]
+        },
+        {
+          "localized_name": "audio",
+          "name": "audio",
+          "type": "AUDIO",
+          "links": [
+            13
+          ]
+        },
+        {
+          "localized_name": "fps",
+          "name": "fps",
+          "type": "FLOAT",
+          "links": [
+            14
+          ]
+        },
+        {
+          "localized_name": "shot_count",
+          "name": "shot_count",
+          "type": "INT",
+          "links": null
+        },
+        {
+          "localized_name": "shots_info",
+          "name": "shots_info",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MiniMaxH3LongVideoDirector"
+      },
+      "widgets_values": [
+        "subject_definitions:\n<主体 1>是<Picture 1>中的年轻东亚少女：深色长卷发双马尾，白色蝴蝶结发饰，白色无袖罗纹短上衣，黑色项圈配银色项链，黑色百褶短裙；保持原有五官、发型、发色与服饰特征。\n<Picture 1>是人物参考图，用于保持人物身份、发型和服饰的一致性。\n整体为写实真人电影质感，浅景深，干净教室环境；主光为窗外中性偏冷柔和自然光（约5200K），室内柔和补光，避免橙黄夕阳染色。",
+        "{\"shots\": [{\"id\": \"shot_1_discover_letter\", \"duration\": 4.75, \"seed\": 29001, \"enabled\": true, \"prompt\": \"固定机位，胸部以上中近景，脸部清晰且占画面约三分之一。白天明亮教室，<主体 1>坐在木质课桌前，拉开抽屉取出一封泛黄旧信，双手将信纸缓缓展开，低头阅读，眼神由好奇转为疑惑，眉头轻蹙。人物上身坐姿稳定，动作缓慢自然，仅见轻微呼吸、眨眼、手指与眼神变化。镜头完全锁定，三脚架固定，不推拉、不摇移、不变焦、不手持晃动。背景课桌与窗帘柔和虚化，窗外明亮中性柔光从侧前方照亮面部。禁止全身，禁止中远景，禁止背影，禁止腿部入画，禁止奔跑走动，禁止镜头运动，禁止画面抖动，禁止人脸崩坏，禁止暖黄滤镜，禁止油光，禁止人声歌唱，禁止水珠水滴，禁止液体痕迹。\", \"soundscape\": \"安静教室环境音，木质抽屉轻响，信纸展开的沙沙声，窗外极轻的风声。\", \"music\": \"无配乐：本镜不生成任何背景音乐、器乐、旋律、和弦或鼓点；仅保留上述教室环境音与动作音，无人声、无歌唱、无旁白。\"}, {\"id\": \"shot_2_shock_reading\", \"duration\": 4.5, \"seed\": 29002, \"enabled\": true, \"prompt\": \"固定机位，面部与肩部近景，脸部占画面约二分之一，始终正侧面清晰可见。同一间明亮教室，<主体 1>坐在课桌前，双手拿着展开的旧信纸，右手食指沿着字迹轻轻划过；她的表情从疑惑骤然转为震惊，眼睛微微睁大，呼吸一滞，轻抿嘴唇，随后缓缓抬眼望向画外右侧。肩颈与头部只做细微自然转动，发丝与蝴蝶结轻微摆动。镜头完全锁定，三脚架固定，不推拉、不摇移、不变焦、不手持晃动。背景教室浅景深柔和虚化，中性偏冷柔光照亮面部与眼神光。禁止全身，禁止中远景，禁止背影，禁止腿部入画，禁止镜头运动，禁止画面抖动，禁止人脸崩坏，禁止暖黄滤镜，禁止油光，禁止人声歌唱，禁止水珠水滴，禁止液体痕迹。\", \"soundscape\": \"安静教室环境音，信纸轻微颤动声，少女轻促的呼吸声，窗外远处隐约风声。\", \"music\": \"无配乐：本镜不生成任何背景音乐、器乐、旋律、和弦或鼓点；仅保留上述教室环境音与动作音，无人声、无歌唱、无旁白。\"}, {\"id\": \"shot_3_held_letter\", \"duration\": 4.75, \"seed\": 29003, \"enabled\": true, \"prompt\": \"固定机位，胸部以上近景，脸部占画面约三分之一且五官清晰。同一间明亮教室，<主体 1>坐在课桌前，将旧信纸轻轻贴到胸前，另一只手按在信纸边缘；眼神克制而微湿，但画面中不出现任何水珠、水滴或液体反光，嘴唇轻颤，眼神从不安逐渐转为坚定，视线先低垂再缓缓抬起望向画外左侧。坐姿与肩线保持稳定，仅呼吸、眨眼、眼神与手指微小动作。镜头完全锁定，三脚架固定，不推拉、不摇移、不变焦、不手持晃动。背景课桌与窗户浅景深柔和虚化，窗外中性偏冷柔光勾勒发丝与肩部轮廓。禁止全身，禁止中远景，禁止背影，禁止起身走动，禁止腿部入画，禁止镜头运动，禁止画面抖动，禁止人脸崩坏，禁止暖黄滤镜，禁止油光，禁止人声歌唱，禁止水珠水滴，禁止液体痕迹。\", \"soundscape\": \"安静教室环境音，信纸轻贴衣料的细微摩擦声，少女轻柔呼吸声，窗外微风声。\", \"music\": \"无配乐：本镜不生成任何背景音乐、器乐、旋律、和弦或鼓点；仅保留上述教室环境音与动作音，无人声、无歌唱、无旁白。\"}, {\"id\": \"shot_4_quiet_resolve\", \"duration\": 5.0, \"seed\": 29004, \"enabled\": true, \"prompt\": \"固定机位，胸部以上中近景，脸部占画面约三分之一，与镜头距离全程保持不变。同一间明亮教室，<主体 1>坐在课桌前，双手将信纸轻按在胸前；先低头轻抿下唇，呼吸放缓，随后缓缓抬眼望向镜头，嘴角露出克制而释然的浅笑。眼部只有轻微湿润感，画面中不出现任何水珠、水滴或液体反光。头部与肩线保持稳定，仅眨眼、呼吸和极轻的微笑变化。镜头完全锁定，三脚架固定，不推近、不拉远、不变焦、不摇移、不手持晃动；禁止人物靠近镜头，禁止脸部变大，禁止特写推进。背景教室浅景深柔和虚化，中性偏冷柔光照亮面部，眼神光清晰，亮部不过曝、暗部不死黑。禁止全身，禁止中远景，禁止背影，禁止腿部入画，禁止镜头运动，禁止画面抖动，禁止人脸崩坏，禁止暖黄滤镜，禁止油光，禁止人声歌唱，禁止水珠水滴，禁止液体痕迹，禁止突兀推镜。\", \"soundscape\": \"安静教室环境音，信纸轻响，少女轻缓呼气声，窗外极轻风声与远处校园钟声余韵。\", \"music\": \"无配乐：本镜不生成任何背景音乐、器乐、旋律、和弦或鼓点；仅保留上述教室环境音与动作音，无人声、无歌唱、无旁白。\"}]}",
+        "None",
+        1.0,
+        "22",
+        24,
+        42,
+        true,
+        0.4,
+        "match",
+        true,
+        true,
+        true,
+        true,
+        -12.0,
+        -4.0
+      ]
+    },
+    {
+      "id": 8,
+      "type": "MiniMaxH3TurboLoRA",
+      "pos": [
+        380,
+        40
+      ],
+      "size": [
+        380,
+        120
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "model",
+          "name": "model",
+          "type": "MODEL",
+          "link": 22
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "slot_index": 0,
+          "links": [
+            6,
+            15
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MiniMaxH3TurboLoRA"
+      },
+      "widgets_values": [
+        "minimax_h3_turbo_v4_step600_ema.safetensors",
+        1.0,
+        false
+      ],
+      "color": "#2a3b4d",
+      "bgcolor": "#1d2a38"
+    },
+    {
+      "id": 20,
+      "type": "UNETLoader",
+      "pos": [
+        40,
+        1080
+      ],
+      "size": [
+        340,
+        100
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "unet_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "unet_name"
+          },
+          "link": null
+        },
+        {
+          "name": "weight_dtype",
+          "type": "COMBO",
+          "widget": {
+            "name": "weight_dtype"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            23
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "UNETLoader"
+      },
+      "widgets_values": [
+        "minimax_music3_dit_int8_convrot.safetensors",
+        "default"
+      ]
+    },
+    {
+      "id": 21,
+      "type": "CLIPLoader",
+      "pos": [
+        40,
+        1210
+      ],
+      "size": [
+        340,
+        120
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "clip_name"
+          },
+          "link": null
+        },
+        {
+          "name": "type",
+          "type": "COMBO",
+          "widget": {
+            "name": "type"
+          },
+          "link": null
+        },
+        {
+          "name": "device",
+          "type": "COMBO",
+          "widget": {
+            "name": "device"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            24
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPLoader"
+      },
+      "widgets_values": [
+        "minimax_music3_text_encoder_pruned_int8_convrot.safetensors",
+        "minimax",
+        "default"
+      ]
+    },
+    {
+      "id": 22,
+      "type": "VAELoader",
+      "pos": [
+        40,
+        1360
+      ],
+      "size": [
+        340,
+        70
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "vae_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "vae_name"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            30
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAELoader"
+      },
+      "widgets_values": [
+        "minimax_music3_dav.safetensors"
+      ]
+    },
+    {
+      "id": 23,
+      "type": "MiniMaxMusic3TextEncode",
+      "pos": [
+        420,
+        1080
+      ],
+      "size": [
+        500,
+        750
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 24
+        },
+        {
+          "name": "caption",
+          "type": "STRING",
+          "widget": {
+            "name": "caption"
+          },
+          "link": null
+        },
+        {
+          "name": "lyrics",
+          "type": "STRING",
+          "widget": {
+            "name": "lyrics"
+          },
+          "link": null
+        },
+        {
+          "name": "seed",
+          "type": "INT",
+          "widget": {
+            "name": "seed"
+          },
+          "link": null
+        },
+        {
+          "name": "max_duration",
+          "type": "FLOAT",
+          "widget": {
+            "name": "max_duration"
+          },
+          "link": null
+        },
+        {
+          "name": "cfg_scale",
+          "type": "FLOAT",
+          "widget": {
+            "name": "cfg_scale"
+          },
+          "link": null
+        },
+        {
+          "name": "top_k",
+          "type": "INT",
+          "widget": {
+            "name": "top_k"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            25,
+            26
+          ]
+        },
+        {
+          "name": "seconds",
+          "type": "FLOAT",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MiniMaxMusic3TextEncode"
+      },
+      "widgets_values": [
+        "Global Metadata: Cinematic chamber music for a short emotional film, solo felt piano and warm strings, D major, 72 BPM, instrumental only, intimate and gentle, 16 seconds arc. The feeling moves from quiet curiosity to sudden tension, then resolves into warm reassurance. No vocals, no singing, no lyrics, no humming, no choir, no spoken word.\n\nVocal Details: Instrumental only. No vocals, no singing, no lyrics, no humming, no choir, no spoken word.\n\nArrangement: Solo felt piano with intimate room reverb and a soft sustained cello and violin pad. Begin with sparse high piano notes; introduce a subtle low string pulse around 4 seconds; lift harmonic tension around 8 seconds; bloom into a warm resolved chord around 12 seconds; end with a gentle piano note and soft decay by 16 seconds. Continuous musical development across the whole track, no abrupt cuts, no silence gaps, no sound effects, no drums, no beat, no speech.",
+        "[Instrumental]",
+        2909001,
+        "fixed",
+        18.0,
+        1.7,
+        50
+      ]
+    },
+    {
+      "id": 24,
+      "type": "ConditioningZeroOut",
+      "pos": [
+        960,
+        1080
+      ],
+      "size": [
+        260,
+        60
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 26
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            27
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ConditioningZeroOut"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 25,
+      "type": "EmptyMiniMaxMusic3LatentAudio",
+      "pos": [
+        960,
+        1170
+      ],
+      "size": [
+        320,
+        90
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "seconds",
+          "type": "FLOAT",
+          "widget": {
+            "name": "seconds"
+          },
+          "link": null
+        },
+        {
+          "name": "batch_size",
+          "type": "INT",
+          "widget": {
+            "name": "batch_size"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            28
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "EmptyMiniMaxMusic3LatentAudio"
+      },
+      "widgets_values": [
+        18.0,
+        1
+      ]
+    },
+    {
+      "id": 26,
+      "type": "KSampler",
+      "pos": [
+        1320,
+        1080
+      ],
+      "size": [
+        330,
+        270
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 23
+        },
+        {
+          "name": "seed",
+          "type": "INT",
+          "widget": {
+            "name": "seed"
+          },
+          "link": null
+        },
+        {
+          "name": "steps",
+          "type": "INT",
+          "widget": {
+            "name": "steps"
+          },
+          "link": null
+        },
+        {
+          "name": "cfg",
+          "type": "FLOAT",
+          "widget": {
+            "name": "cfg"
+          },
+          "link": null
+        },
+        {
+          "name": "sampler_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "sampler_name"
+          },
+          "link": null
+        },
+        {
+          "name": "scheduler",
+          "type": "COMBO",
+          "widget": {
+            "name": "scheduler"
+          },
+          "link": null
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 25
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 27
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 28
+        },
+        {
+          "name": "denoise",
+          "type": "FLOAT",
+          "widget": {
+            "name": "denoise"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            29
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "KSampler"
+      },
+      "widgets_values": [
+        2909001,
+        "fixed",
+        30,
+        1.7,
+        "euler",
+        "simple",
+        1.0
+      ]
+    },
+    {
+      "id": 27,
+      "type": "VAEDecodeAudioTiled",
+      "pos": [
+        1690,
+        1080
+      ],
+      "size": [
+        300,
+        110
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 29
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 30
+        },
+        {
+          "name": "tile_size",
+          "type": "INT",
+          "widget": {
+            "name": "tile_size"
+          },
+          "link": null
+        },
+        {
+          "name": "overlap",
+          "type": "INT",
+          "widget": {
+            "name": "overlap"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "links": [
+            31
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEDecodeAudioTiled"
+      },
+      "widgets_values": [
+        1536,
+        64
+      ]
+    }
+  ],
+  "links": [
+    [
+      6,
+      8,
+      0,
+      6,
+      0,
+      "MODEL"
+    ],
+    [
+      12,
+      10,
+      0,
+      9,
+      0,
+      "IMAGE"
+    ],
+    [
+      12,
+      10,
+      0,
+      9,
+      0,
+      "IMAGE"
+    ],
+    [
+      13,
+      10,
+      1,
+      9,
+      1,
+      "AUDIO"
+    ],
+    [
+      13,
+      10,
+      1,
+      9,
+      1,
+      "AUDIO"
+    ],
+    [
+      14,
+      10,
+      2,
+      9,
+      10,
+      "FLOAT"
+    ],
+    [
+      14,
+      10,
+      2,
+      9,
+      10,
+      "FLOAT"
+    ],
+    [
+      15,
+      8,
+      0,
+      10,
+      0,
+      "MODEL"
+    ],
+    [
+      16,
+      2,
+      0,
+      10,
+      1,
+      "CLIP"
+    ],
+    [
+      17,
+      3,
+      0,
+      10,
+      2,
+      "VAE"
+    ],
+    [
+      18,
+      4,
+      0,
+      10,
+      3,
+      "VAE"
+    ],
+    [
+      19,
+      5,
+      0,
+      10,
+      4,
+      "SAMPLER"
+    ],
+    [
+      20,
+      6,
+      0,
+      10,
+      5,
+      "SIGMAS"
+    ],
+    [
+      21,
+      7,
+      0,
+      10,
+      6,
+      "IMAGE"
+    ],
+    [
+      22,
+      1,
+      0,
+      8,
+      0,
+      "MODEL"
+    ],
+    [
+      23,
+      20,
+      0,
+      26,
+      0,
+      "MODEL"
+    ],
+    [
+      24,
+      21,
+      0,
+      23,
+      0,
+      "CLIP"
+    ],
+    [
+      25,
+      23,
+      0,
+      26,
+      6,
+      "CONDITIONING"
+    ],
+    [
+      26,
+      23,
+      0,
+      24,
+      0,
+      "CONDITIONING"
+    ],
+    [
+      27,
+      24,
+      0,
+      26,
+      7,
+      "CONDITIONING"
+    ],
+    [
+      28,
+      25,
+      0,
+      26,
+      8,
+      "LATENT"
+    ],
+    [
+      29,
+      26,
+      0,
+      27,
+      0,
+      "LATENT"
+    ],
+    [
+      30,
+      22,
+      0,
+      27,
+      1,
+      "VAE"
+    ],
+    [
+      31,
+      27,
+      0,
+      10,
+      21,
+      "AUDIO"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "① 模型加载与 Larry Turbo LoRA",
+      "bounding": [
+        20,
+        -20,
+        760,
+        480
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    },
+    {
+      "id": 2,
+      "title": "② 分辨率/调度/参考图",
+      "bounding": [
+        360,
+        180,
+        340,
+        460
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    },
+    {
+      "id": 3,
+      "title": "③ 长视频导演台（4镜·20s·瓷感肌·逐镜防抖·独立音频·0.4MP）",
+      "bounding": [
+        1150,
+        -20,
+        640,
+        960
+      ],
+      "color": "#8c4a4a",
+      "flags": {}
+    },
+    {
+      "id": 4,
+      "title": "④ 输出（H3音频+视频硬切拼接）",
+      "bounding": [
+        1780,
+        -20,
+        420,
+        420
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.75,
+      "offset": [
+        40,
+        20
+      ]
+    }
+  },
+  "version": 0.4
+}

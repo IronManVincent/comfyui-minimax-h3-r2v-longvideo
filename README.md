@@ -6,7 +6,7 @@
 
 ![License](https://img.shields.io/badge/License-MIT-green)
 ![Platform](https://img.shields.io/badge/Platform-ComfyUI-blue)
-![LongVideo](https://img.shields.io/badge/LongVideo-v2.1.0-orange)
+![LongVideo](https://img.shields.io/badge/LongVideo-v2.13.0-orange)
 ![ActionTransfer](https://img.shields.io/badge/Action%20Transfer-v1.16-purple)
 ![Portrait](https://img.shields.io/badge/Portrait%20Photo%20Enhance-v0.12-brightgreen)
 ![Wallpaper](https://img.shields.io/badge/Wallpaper%204K-v1.3-amber)
@@ -15,9 +15,9 @@
 <table>
 <tr>
 <td align="center" width="25%">
-  <a href="docs/minimax-longvideo.md"><img src="assets/examples/reference_input.png" alt="长视频导演台" height="220"></a><br>
-  <b>长视频导演台 v2.1.0</b><br>
-  <sub>多段分镜 · 镜头调度 · 音频延续</sub>
+  <a href="docs/minimax-longvideo.md"><img src="assets/examples/longvideo_v213_face_fix_compare.jpg" alt="长视频导演台 v2.13.0 远景小脸修复对比" height="220"></a><br>
+  <b>长视频导演台 v2.13.0</b><br>
+  <sub>远景小脸 1MP 修复 · 自然曝光 · 音频延续</sub>
 </td>
 <td align="center" width="25%">
   <a href="docs/action-transfer.md"><img src="assets/examples/action_transfer_v116_face_fix_compare.jpg" alt="动作迁移 v1.16 远景糊脸修复前后对比" height="220"></a><br>
@@ -43,21 +43,34 @@
 
 | 工作流 | 版本 | 输入 → 输出 | 核心能力 | 文档 |
 |---|---|---|---|---|
-| **长视频导演台** | v2.1.0 | 参考图 + 分镜提示词 → 带音频长视频 | 多段分镜、镜头与运镜、段间 audio 上下文延续、Larry Turbo 加速 | [minimax-longvideo.md](docs/minimax-longvideo.md) |
+| **长视频导演台** | v2.13.0 | 参考图 + 分镜提示词 → 带音频长视频 | 多段分镜、镜头与运镜、段间 audio 上下文延续、Larry Turbo 加速、远景小脸自动修复（`SW_FACE_FIX` 默认关，开启后原生 1MP 768×1344 → SeedVR2 ×1.4167）、自然曝光修正 | [minimax-longvideo.md](docs/minimax-longvideo.md) · [▶ 在线预览](https://ironmanvincent.github.io/comfyui-minimax-h3-r2v-longvideo/docs/longvideo-v213-preview.html) |
 | **动作迁移** | v1.16 | 人物参考图 + 动作参考视频 → 10 秒竖版短片 | **远景小脸糊脸修复**：可选 `SW_FACE_FIX` 自动质检分档（默认关，39 帧小样 → 1MP 档）；保留自动深度白模、动作与节拍迁移、SeedVR2 超分、RIFE 60fps | [文档](docs/action-transfer.md) · [▶ 在线预览](https://ironmanvincent.github.io/comfyui-minimax-h3-r2v-longvideo/docs/action-transfer-v116-far-preview.html) |
 | **人像后期** | v0.12 | 单张人像照片 → 4K 竖版 PNG | 原有元素优先、参考图亮度自适应、氛围感水光妆、单反浅景深、全图 4K 细节 | [portrait-photo-enhance.md](docs/portrait-photo-enhance.md) |
 | **横版 4K 壁纸** | v1.3 | 中文提示词 → 3840×2160 PNG | Qwen-Image 2.1 2K 直出、分位数通透校正（补黑白场 + 去黄/去绿）、不抠图、RealESRGAN 4× + Lanczos 4K、内置 3 条完整提示词 | [qwen-wallpaper-4k.md](docs/qwen-wallpaper-4k.md) |
 
+> ▶ **长视频导演台 v2.13.0 在线预览**：[远景小脸修复 + 曝光修正演示](https://ironmanvincent.github.io/comfyui-minimax-h3-r2v-longvideo/docs/longvideo-v213-preview.html)（含 OFF / ON 实测成片与第19帧对比）
 > ▶ **动作迁移 v1.16 在线预览**：[远景小脸糊脸修复演示](https://ironmanvincent.github.io/comfyui-minimax-h3-r2v-longvideo/docs/action-transfer-v116-far-preview.html)（含修复前后对比、10 秒实测成片与 6 帧人脸放大）
 > ▶ **动作迁移 v1.13 同步预览**：[深度白模 ↔ 成片同步播放](https://ironmanvincent.github.io/comfyui-minimax-h3-r2v-longvideo/docs/action-transfer-preview.html)（支持同步播放/暂停、共享时间轴、倍速与循环）
 
 **工作流文件**
 
-- 长视频导演台：[`minimax_h3_r2v_longvideo_v2.1.0.json`](minimax_h3_r2v_longvideo_v2.1.0.json)（v2.0.0 导演台版：[`workflows/minimax_h3_r2v_longvideo_v2.0.0.json`](workflows/minimax_h3_r2v_longvideo_v2.0.0.json)）
+- 长视频导演台：[`workflows/minimax_h3_r2v_longvideo_v2.13.0.json`](workflows/minimax_h3_r2v_longvideo_v2.13.0.json)（上一稳定版：[`workflows/minimax_h3_r2v_longvideo_v2.11.0.json`](workflows/minimax_h3_r2v_longvideo_v2.11.0.json)；v2.0.0 导演台版：[`workflows/minimax_h3_r2v_longvideo_v2.0.0.json`](workflows/minimax_h3_r2v_longvideo_v2.0.0.json)）
 - 动作迁移：[`workflows/minimax_h3_r2v_action_transfer_v1.16.json`](workflows/minimax_h3_r2v_action_transfer_v1.16.json)（上一稳定版：[`workflows/minimax_h3_r2v_action_transfer_v1.13.json`](workflows/minimax_h3_r2v_action_transfer_v1.13.json)；早期稳定版：[`workflows/minimax_h3_r2v_action_transfer_v1.11.json`](workflows/minimax_h3_r2v_action_transfer_v1.11.json)）
 - 人像后期：[`workflows/portrait_photo_enhance_v0.12.json`](workflows/portrait_photo_enhance_v0.12.json)
 - 横版 4K 壁纸：[`workflows/qwen_wallpaper_4k_v1.3.json`](workflows/qwen_wallpaper_4k_v1.3.json)（上一稳定版：[`workflows/qwen_wallpaper_4k_v1.2.json`](workflows/qwen_wallpaper_4k_v1.2.json)；已归档：[`v1.1`](workflows/archive/qwen_wallpaper_4k_v1.1.json)、[`v1.0`](workflows/archive/qwen_wallpaper_4k_v1.0.json)）
 
+
+### 长视频导演台 v2.13.0 · 远景小脸修复与曝光修正
+
+开启 `SW_FACE_FIX`（默认关闭）后，导演台输出原生 1MP（32 对齐 **768×1344**，配合远景 `summary` 硬约束）→ SeedVR2 ×1.4167 → **1088×1904**；关闭时保持 0.4MP 480×848 原路径。新增人脸质检代理图 480×848 保持阈值不变，同时默认关闭瓷白提示词与自动提亮，修复画面偏亮发白。
+
+![长视频导演台 v2.13.0 远景小脸修复与曝光修正对比](assets/examples/longvideo_v213_face_fix_compare.jpg)
+
+- **对照条件**：同一参考图 / 同一分镜 / seed 2026122701；第19帧对比，左为 v2.12 问题版，中为 v2.13 OFF，右为 v2.13 ON（底部为人脸放大）。
+- **实测**：OFF 远景 136.83s / 480×848（亮度 p95 0.844，高光裁切 0.07%）；ON 远景 489.79s / 1088×1904，代理脸 66.4px <80px 强制 1MP + SeedVR2，亮度 p95 0.825、高光裁切 0.01%、脸宽 163px，五官清晰。
+- ▶ **在线预览**：[v2.13.0 对比演示页](https://ironmanvincent.github.io/comfyui-minimax-h3-r2v-longvideo/docs/longvideo-v213-preview.html)（含 OFF / ON 成片与数据表）。
+
+---
 
 ### 动作迁移 v1.16 · 远景小脸糊脸修复
 
@@ -105,7 +118,7 @@ git clone https://github.com/IronManVincent/comfyui-minimax-h3-r2v-longvideo.git
 
 | 工作流 | 当前版本 | 本次重点 |
 |---|---|---|
-| 长视频导演台 | **v2.1.0** | `context_audio` 音频上下文延续、耗时优化 27%、镜头语言升级 |
+| 长视频导演台 | **v2.13.0** | 远景小脸自动修复：开启 `SW_FACE_FIX` / `SW_HD` 原生 1MP 768×1344 → SeedVR2 ×1.4167 → 1088×1904；修复曝光偏亮发白；支持分镜 `summary` 远景硬约束 |
 | 动作迁移 | **v1.16** | **远景小脸糊脸修复**：新增 `SW_FACE_FIX` 总开关（默认关）；39 帧小样按脸宽自动升 1MP 档，C2 成片实测脸宽 140–146px、无糊脸；D / C2 / E 回归通过 |
 | 人像后期 | **v0.12** | 参考图亮度自适应、亮图高光保护、氛围感水光妆、全图 4K 真实细节 |
 | 横版 4K 壁纸 | **v1.3** | 新增 `WQ_TransparencyGrade` 通透校正：分位数补黑白场 + 中性高光去黄/暗部去绿，不抠图、无人物蒙版；提示词同步写入通透法与真人感约束 |

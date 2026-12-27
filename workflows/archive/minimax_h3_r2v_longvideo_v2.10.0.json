@@ -1,0 +1,1122 @@
+{
+  "id": "39cd5521-9d07-4f9e-b939-cdafa0ee978a",
+  "revision": 1,
+  "last_node_id": 20,
+  "last_link_id": 31,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "UNETLoader",
+      "pos": [
+        40,
+        40
+      ],
+      "size": [
+        320,
+        100
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "UNet名称",
+          "name": "unet_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "unet_name"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "数据类型",
+          "name": "weight_dtype",
+          "type": "COMBO",
+          "widget": {
+            "name": "weight_dtype"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "模型",
+          "name": "MODEL",
+          "type": "MODEL",
+          "slot_index": 0,
+          "links": [
+            22
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.34.3",
+        "Node name for S&R": "UNETLoader"
+      },
+      "widgets_values": [
+        "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+        "default"
+      ]
+    },
+    {
+      "id": 2,
+      "type": "CLIPLoader",
+      "pos": [
+        40,
+        160
+      ],
+      "size": [
+        320,
+        106
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "CLIP名称",
+          "name": "clip_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "clip_name"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "类型",
+          "name": "type",
+          "type": "COMBO",
+          "widget": {
+            "name": "type"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "设备",
+          "name": "device",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "device"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "CLIP",
+          "name": "CLIP",
+          "type": "CLIP",
+          "slot_index": 0,
+          "links": [
+            16
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.34.3",
+        "Node name for S&R": "CLIPLoader"
+      },
+      "widgets_values": [
+        "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+        "minimax",
+        "default"
+      ]
+    },
+    {
+      "id": 3,
+      "type": "VAELoader",
+      "pos": [
+        40,
+        290
+      ],
+      "size": [
+        320,
+        60
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "vae名称",
+          "name": "vae_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "vae_name"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "VAE",
+          "name": "VAE",
+          "type": "VAE",
+          "slot_index": 0,
+          "links": [
+            17
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.34.3",
+        "Node name for S&R": "VAELoader"
+      },
+      "widgets_values": [
+        "minimax_h3_video_vae_fp16.safetensors"
+      ]
+    },
+    {
+      "id": 4,
+      "type": "VAELoader",
+      "pos": [
+        40,
+        360
+      ],
+      "size": [
+        320,
+        60
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "vae名称",
+          "name": "vae_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "vae_name"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "VAE",
+          "name": "VAE",
+          "type": "VAE",
+          "slot_index": 0,
+          "links": [
+            18
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.34.3",
+        "Node name for S&R": "VAELoader"
+      },
+      "widgets_values": [
+        "minimax_h3_audio_vae_fp32.safetensors"
+      ]
+    },
+    {
+      "id": 5,
+      "type": "MiniMaxH3TurboSampler",
+      "pos": [
+        380,
+        200
+      ],
+      "size": [
+        300,
+        60
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "localized_name": "采样器",
+          "name": "SAMPLER",
+          "type": "SAMPLER",
+          "slot_index": 0,
+          "links": [
+            19
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui-minimax-h3-turbo",
+        "ver": "4274783a23afcfdbea3b4876cb79effd6c510785",
+        "Node name for S&R": "MiniMaxH3TurboSampler"
+      }
+    },
+    {
+      "id": 6,
+      "type": "BasicScheduler",
+      "pos": [
+        780,
+        40
+      ],
+      "size": [
+        300,
+        106
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "模型",
+          "name": "model",
+          "type": "MODEL",
+          "link": 6
+        },
+        {
+          "localized_name": "调度器",
+          "name": "scheduler",
+          "type": "COMBO",
+          "widget": {
+            "name": "scheduler"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "步数",
+          "name": "steps",
+          "type": "INT",
+          "widget": {
+            "name": "steps"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "降噪",
+          "name": "denoise",
+          "type": "FLOAT",
+          "widget": {
+            "name": "denoise"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "Sigmas",
+          "name": "SIGMAS",
+          "type": "SIGMAS",
+          "slot_index": 0,
+          "links": [
+            20
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.34.3",
+        "Node name for S&R": "BasicScheduler"
+      },
+      "widgets_values": [
+        "simple",
+        4,
+        1
+      ]
+    },
+    {
+      "id": 7,
+      "type": "LoadImage",
+      "pos": [
+        380,
+        300
+      ],
+      "size": [
+        320,
+        320
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "图像",
+          "name": "image",
+          "type": "COMBO",
+          "widget": {
+            "name": "image"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "选择文件上传",
+          "name": "upload",
+          "type": "IMAGEUPLOAD",
+          "widget": {
+            "name": "upload"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "图像",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            21
+          ]
+        },
+        {
+          "localized_name": "遮罩",
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.34.3",
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "campus_girl_final_00001_.png",
+        "image"
+      ]
+    },
+    {
+      "id": 9,
+      "type": "VHS_VideoCombine",
+      "pos": [
+        1800,
+        40
+      ],
+      "size": [
+        350,
+        354
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "link": 12
+        },
+        {
+          "localized_name": "audio",
+          "name": "audio",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": 13
+        },
+        {
+          "localized_name": "meta_batch",
+          "name": "meta_batch",
+          "shape": 7,
+          "type": "VHS_BatchManager",
+          "link": null
+        },
+        {
+          "localized_name": "vae",
+          "name": "vae",
+          "shape": 7,
+          "type": "VAE",
+          "link": null
+        },
+        {
+          "localized_name": "frame_rate",
+          "name": "frame_rate",
+          "type": "FLOAT",
+          "widget": {
+            "name": "frame_rate"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "loop_count",
+          "name": "loop_count",
+          "type": "INT",
+          "widget": {
+            "name": "loop_count"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "filename_prefix",
+          "name": "filename_prefix",
+          "type": "STRING",
+          "widget": {
+            "name": "filename_prefix"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "format",
+          "name": "format",
+          "type": "COMBO",
+          "widget": {
+            "name": "format"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "pingpong",
+          "name": "pingpong",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "pingpong"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "save_output",
+          "name": "save_output",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "save_output"
+          },
+          "link": null
+        },
+        {
+          "name": "fps",
+          "type": "FLOAT",
+          "link": 14
+        },
+        {
+          "name": "pix_fmt",
+          "type": [
+            "yuv420p",
+            "yuv420p10le"
+          ],
+          "widget": {
+            "name": "pix_fmt"
+          },
+          "link": null
+        },
+        {
+          "name": "crf",
+          "type": "INT",
+          "widget": {
+            "name": "crf"
+          },
+          "link": null
+        },
+        {
+          "name": "save_metadata",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "save_metadata"
+          },
+          "link": null
+        },
+        {
+          "name": "trim_to_audio",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "trim_to_audio"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "Filenames",
+          "name": "Filenames",
+          "type": "VHS_FILENAMES",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui-videohelpersuite",
+        "ver": "4d907bee61e92c2e65af3bd6383a4e4d356126d1",
+        "Node name for S&R": "VHS_VideoCombine"
+      },
+      "widgets_values": {
+        "frame_rate": 24,
+        "loop_count": 0,
+        "filename_prefix": "MiniMax_H3_LongVideo_v2.10.0_story_dialogue",
+        "format": "video/h264-mp4",
+        "pix_fmt": "yuv420p",
+        "crf": 18,
+        "save_metadata": true,
+        "trim_to_audio": false,
+        "pingpong": false,
+        "save_output": true,
+        "videopreview": ""
+      }
+    },
+    {
+      "id": 10,
+      "type": "MiniMaxH3LongVideoDirector",
+      "pos": [
+        1180,
+        40
+      ],
+      "size": [
+        560,
+        980
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "model",
+          "name": "model",
+          "type": "MODEL",
+          "link": 15
+        },
+        {
+          "localized_name": "clip",
+          "name": "clip",
+          "type": "CLIP",
+          "link": 16
+        },
+        {
+          "localized_name": "vae",
+          "name": "vae",
+          "type": "VAE",
+          "link": 17
+        },
+        {
+          "localized_name": "audio_vae",
+          "name": "audio_vae",
+          "type": "VAE",
+          "link": 18
+        },
+        {
+          "localized_name": "sampler",
+          "name": "sampler",
+          "type": "SAMPLER",
+          "link": 19
+        },
+        {
+          "localized_name": "sigmas",
+          "name": "sigmas",
+          "type": "SIGMAS",
+          "link": 20
+        },
+        {
+          "localized_name": "reference_image",
+          "name": "reference_image",
+          "type": "IMAGE",
+          "link": 21
+        },
+        {
+          "localized_name": "global_prompt",
+          "name": "global_prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "global_prompt"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "shots_data",
+          "name": "shots_data",
+          "type": "STRING",
+          "widget": {
+            "name": "shots_data"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "lora_name",
+          "name": "lora_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "lora_name"
+          },
+          "link": null,
+          "shape": 7
+        },
+        {
+          "localized_name": "lora_strength",
+          "name": "lora_strength",
+          "type": "FLOAT",
+          "widget": {
+            "name": "lora_strength"
+          },
+          "link": null,
+          "shape": 7
+        },
+        {
+          "localized_name": "context_length",
+          "name": "context_length",
+          "type": "COMBO",
+          "widget": {
+            "name": "context_length"
+          },
+          "link": null,
+          "shape": 7
+        },
+        {
+          "localized_name": "audio_context_length",
+          "name": "audio_context_length",
+          "type": "INT",
+          "widget": {
+            "name": "audio_context_length"
+          },
+          "link": null,
+          "shape": 7
+        },
+        {
+          "localized_name": "seed",
+          "name": "seed",
+          "type": "INT",
+          "widget": {
+            "name": "seed"
+          },
+          "link": null,
+          "shape": 7
+        },
+        {
+          "localized_name": "clean_gpu_before_decode",
+          "name": "clean_gpu_before_decode",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "clean_gpu_before_decode"
+          },
+          "link": null,
+          "shape": 7
+        },
+        {
+          "localized_name": "output_megapixels",
+          "name": "output_megapixels",
+          "type": "FLOAT",
+          "widget": {
+            "name": "output_megapixels"
+          },
+          "link": null,
+          "shape": 7
+        },
+        {
+          "localized_name": "ref_image_size",
+          "name": "ref_image_size",
+          "type": "COMBO",
+          "widget": {
+            "name": "ref_image_size"
+          },
+          "link": null,
+          "shape": 7
+        },
+        {
+          "localized_name": "porcelain_prompt",
+          "name": "porcelain_prompt",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "porcelain_prompt"
+          },
+          "link": null,
+          "shape": 7
+        },
+        {
+          "localized_name": "porcelain_grade",
+          "name": "porcelain_grade",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "porcelain_grade"
+          },
+          "link": null,
+          "shape": 7
+        },
+        {
+          "localized_name": "stabilize",
+          "name": "stabilize",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "stabilize"
+          },
+          "link": null,
+          "shape": 7
+        },
+        {
+          "localized_name": "fresh_audio_per_shot",
+          "name": "fresh_audio_per_shot",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "fresh_audio_per_shot"
+          },
+          "link": null,
+          "shape": 7
+        },
+        {
+          "name": "music_audio",
+          "type": "AUDIO",
+          "link": 31
+        },
+        {
+          "name": "music_mix_db",
+          "type": "FLOAT",
+          "widget": {
+            "name": "music_mix_db"
+          },
+          "link": null
+        },
+        {
+          "name": "music_duck_db",
+          "type": "FLOAT",
+          "widget": {
+            "name": "music_duck_db"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "links": [
+            12
+          ]
+        },
+        {
+          "localized_name": "audio",
+          "name": "audio",
+          "type": "AUDIO",
+          "links": [
+            13
+          ]
+        },
+        {
+          "localized_name": "fps",
+          "name": "fps",
+          "type": "FLOAT",
+          "links": [
+            14
+          ]
+        },
+        {
+          "localized_name": "shot_count",
+          "name": "shot_count",
+          "type": "INT",
+          "links": null
+        },
+        {
+          "localized_name": "shots_info",
+          "name": "shots_info",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MiniMaxH3LongVideoDirector"
+      },
+      "widgets_values": [
+        "subject_definitions:\n<主体 1>是<Picture 1>中的年轻东亚少女：深色长卷发双马尾，白色蝴蝶结发饰，白色无袖罗纹短上衣，黑色项圈配银色项链，黑色百褶短裙；保持原有五官、发型、发色与服饰特征。\n<Picture 1>是人物参考图，用于保持人物身份、发型和服饰的一致性。\n声音设定：<主体 1>声线为清亮自然的年轻女声，普通话标准，语速稍慢，情绪克制真实；全片保持同一音色与说话习惯。\n整体为写实真人电影质感，浅景深，干净教室环境；主光为窗外中性偏冷柔和自然光（约5200K），室内柔和补光，避免橙黄夕阳染色。",
+        "{\n  \"shots\": [\n    {\n      \"id\": \"shot_1_found_letter\",\n      \"duration\": 4.8,\n      \"seed\": 30001,\n      \"prompt\": \"同一间明亮干净的白天教室，<主体 1>坐在木质课桌前，桌面放着一只泛黄的旧信封。她低头看见信封，伸手拿起并翻到正面，眉头轻蹙、眼神疑惑，视线在信封上停顿片刻。她轻声开口，嘴唇随字句自然开合、口型同步，用清亮自然的年轻女声说：<d>[中文] 给三年后的我？……这是我写的？</d> 说完双唇自然合拢，轻轻眨眼，仍低头看着信封。固定机位，胸部以上中近景，40mm中焦平视，取景从头顶上方约1/8留白到胸口下方，头部、双肩与双手完整入画，脸部占画面约三分之一，人物居中。镜头完全固定，三脚架机位，不推拉、不摇移、不变焦；画面里只有<主体 1>一人。中性偏冷窗光从侧前方照亮面部，皮肤冷白瓷感、干爽柔雾、保留细毛孔与自然唇纹，背景课桌与窗帘浅景深柔和虚化。\",\n      \"soundscape\": \"安静教室环境音，泛黄信封被拿起的轻微纸张声，窗外极轻的风声，人物轻微呼吸声。\",\n      \"music\": \"N/A\"\n    },\n    {\n      \"id\": \"shot_2_question\",\n      \"duration\": 4.8,\n      \"seed\": 30002,\n      \"prompt\": \"同一间明亮教室，与上一镜完全相同的机位、焦段与构图。<主体 1>双手展开一张泛黄的旧信纸，低头读信；她的目光沿字迹移动，原本轻松的表情消失，眼神变得不安，眉头轻蹙，呼吸略微停顿。她轻声读出声，嘴唇随字句自然开合、口型同步，用同一清亮自然的年轻女声说：<d>[中文] 现在的你，考上想去的学校了吗？</d> 说完双唇自然合拢，视线垂在信纸上，肩线保持稳定。固定机位，胸部以上中近景，40mm中焦平视，取景从头顶上方约1/8留白到胸口下方，头部、双肩与双手完整入画，脸部占画面约三分之一，人物居中。镜头完全固定，三脚架机位，不推拉、不摇移、不变焦；画面里只有<主体 1>一人。中性偏冷窗光从侧前方照亮面部，皮肤冷白瓷感、干爽柔雾、保留细毛孔与自然唇纹，背景课桌与窗帘浅景深柔和虚化。\",\n      \"soundscape\": \"安静教室环境音，旧信纸展开时的轻微沙沙声，窗外极轻的风声，人物轻微呼吸声。\",\n      \"music\": \"N/A\"\n    },\n    {\n      \"id\": \"shot_3_comfort\",\n      \"duration\": 4.8,\n      \"seed\": 30003,\n      \"prompt\": \"同一间明亮教室，与上一镜完全相同的机位、焦段与构图。<主体 1>双手拿着展开的旧信纸，读到下一行时目光停住；她先轻轻抿唇、眼神有些失落，随后眉眼慢慢舒展开来，呼吸放缓，露出被安慰到的柔和神色。她轻声读出声，嘴唇随字句自然开合、口型同步，用同一清亮自然的年轻女声说：<d>[中文] 如果还没有，也别弄丢喜欢的事。</d> 说完双唇自然合拢，她轻轻吸了一口气，眼神重新聚焦在信纸上。固定机位，胸部以上中近景，40mm中焦平视，取景从头顶上方约1/8留白到胸口下方，头部、双肩与双手完整入画，脸部占画面约三分之一，人物居中。镜头完全固定，三脚架机位，不推拉、不摇移、不变焦；画面里只有<主体 1>一人。中性偏冷窗光从侧前方照亮面部，皮肤冷白瓷感、干爽柔雾、保留细毛孔与自然唇纹，背景课桌与窗帘浅景深柔和虚化。\",\n      \"soundscape\": \"安静教室环境音，信纸在手中轻轻摩擦的细微声响，窗外极轻的风声，人物轻缓呼吸声。\",\n      \"music\": \"N/A\"\n    },\n    {\n      \"id\": \"shot_4_resolve\",\n      \"duration\": 4.8,\n      \"seed\": 30004,\n      \"prompt\": \"同一间明亮教室，与上一镜完全相同的机位、焦段与构图。<主体 1>把旧信纸轻轻折好并按在胸前，抬头望向前方，眼神由犹豫转为坚定，嘴角扬起克制而释然的微笑。她轻声说话，嘴唇随字句自然开合、口型同步，用同一清亮自然的年轻女声说：<d>[中文] 那就从现在开始吧。</d> 说完双唇自然合拢，保持浅笑，轻轻眨眼，胸口随平稳呼吸微微起伏。固定机位，胸部以上中近景，40mm中焦平视，取景从头顶上方约1/8留白到胸口下方，头部、双肩与双手完整入画，脸部占画面约三分之一，人物居中。镜头完全固定，三脚架机位，不推拉、不摇移、不变焦；画面里只有<主体 1>一人。中性偏冷窗光从侧前方照亮面部，皮肤冷白瓷感、干爽柔雾、保留细毛孔与自然唇纹，背景课桌与窗帘浅景深柔和虚化。\",\n      \"soundscape\": \"安静教室环境音，信纸折叠的轻微纸张声，窗外极轻的风声与远处校园钟声余韵，人物轻缓呼吸声。\",\n      \"music\": \"N/A\"\n    }\n  ]\n}",
+        "None",
+        1.0,
+        "22",
+        24,
+        42,
+        true,
+        0.4,
+        "match",
+        true,
+        true,
+        true,
+        true,
+        -12.0,
+        -4.0
+      ]
+    },
+    {
+      "id": 8,
+      "type": "MiniMaxH3TurboLoRA",
+      "pos": [
+        380,
+        40
+      ],
+      "size": [
+        380,
+        120
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "model",
+          "name": "model",
+          "type": "MODEL",
+          "link": 22
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "slot_index": 0,
+          "links": [
+            6,
+            15
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MiniMaxH3TurboLoRA"
+      },
+      "widgets_values": [
+        "minimax_h3_turbo_v4_step600_ema.safetensors",
+        1.0,
+        false
+      ],
+      "color": "#2a3b4d",
+      "bgcolor": "#1d2a38"
+    },
+    {
+      "id": 20,
+      "type": "VHS_LoadAudio",
+      "pos": [
+        1050,
+        780
+      ],
+      "size": [
+        340,
+        120
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "audio_file",
+          "type": "STRING",
+          "widget": {
+            "name": "audio_file"
+          },
+          "link": null
+        },
+        {
+          "name": "seek_seconds",
+          "type": "FLOAT",
+          "widget": {
+            "name": "seek_seconds"
+          },
+          "link": null
+        },
+        {
+          "name": "duration",
+          "type": "FLOAT",
+          "widget": {
+            "name": "duration"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "links": [
+            31
+          ]
+        },
+        {
+          "name": "duration",
+          "type": "FLOAT",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VHS_LoadAudio"
+      },
+      "widgets_values": [
+        "input/music_beds/cinematic_chamber_18s.wav",
+        0,
+        0
+      ]
+    }
+  ],
+  "links": [
+    [
+      6,
+      8,
+      0,
+      6,
+      0,
+      "MODEL"
+    ],
+    [
+      12,
+      10,
+      0,
+      9,
+      0,
+      "IMAGE"
+    ],
+    [
+      12,
+      10,
+      0,
+      9,
+      0,
+      "IMAGE"
+    ],
+    [
+      13,
+      10,
+      1,
+      9,
+      1,
+      "AUDIO"
+    ],
+    [
+      13,
+      10,
+      1,
+      9,
+      1,
+      "AUDIO"
+    ],
+    [
+      14,
+      10,
+      2,
+      9,
+      10,
+      "FLOAT"
+    ],
+    [
+      14,
+      10,
+      2,
+      9,
+      10,
+      "FLOAT"
+    ],
+    [
+      15,
+      8,
+      0,
+      10,
+      0,
+      "MODEL"
+    ],
+    [
+      16,
+      2,
+      0,
+      10,
+      1,
+      "CLIP"
+    ],
+    [
+      17,
+      3,
+      0,
+      10,
+      2,
+      "VAE"
+    ],
+    [
+      18,
+      4,
+      0,
+      10,
+      3,
+      "VAE"
+    ],
+    [
+      19,
+      5,
+      0,
+      10,
+      4,
+      "SAMPLER"
+    ],
+    [
+      20,
+      6,
+      0,
+      10,
+      5,
+      "SIGMAS"
+    ],
+    [
+      21,
+      7,
+      0,
+      10,
+      6,
+      "IMAGE"
+    ],
+    [
+      22,
+      1,
+      0,
+      8,
+      0,
+      "MODEL"
+    ],
+    [
+      31,
+      20,
+      0,
+      10,
+      21,
+      "AUDIO"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "① 模型加载与 Larry Turbo LoRA",
+      "bounding": [
+        20,
+        -20,
+        760,
+        480
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    },
+    {
+      "id": 2,
+      "title": "② 分辨率/调度/参考图",
+      "bounding": [
+        360,
+        180,
+        340,
+        460
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    },
+    {
+      "id": 3,
+      "title": "③ 长视频导演台（4镜·20s·瓷感肌·逐镜防抖·独立音频·0.4MP）",
+      "bounding": [
+        1150,
+        -20,
+        640,
+        960
+      ],
+      "color": "#8c4a4a",
+      "flags": {}
+    },
+    {
+      "id": 4,
+      "title": "④ 输出（H3音频+视频硬切拼接）",
+      "bounding": [
+        1780,
+        -20,
+        420,
+        420
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.75,
+      "offset": [
+        40,
+        20
+      ]
+    }
+  },
+  "version": 0.4
+}

@@ -1,4 +1,10 @@
-# 长视频导演台 v2.1.0
+# 长视频导演台 v2.13.0（当前工作流：`workflows/minimax_h3_r2v_longvideo_v2.13.0.json`）
+
+> **v2.13.0 远景小脸修复 + 曝光修正**：`SW_FACE_FIX` 默认关闭；开启 `SW_FACE_FIX` 或 `SW_HD` 时导演台输出原生 1MP（32 对齐 **768×1344**，配合远景 `summary` 硬约束）→ SeedVR2 ×1.4167 → **1088×1904**；关闭时保持 0.4MP 480×848 原路径。导演台 `porcelain_prompt / porcelain_grade` 默认改为关闭，调色默认值降低冷白与自动提亮，解决画面偏亮偏白。
+>
+> **门控口径**：`MiniMaxH3FaceTierGate` 使用 480×848 代理图保持阈值不变（<80px 强制 1MP）；开启修复时导演台已按 1MP 采样，SeedVR2 倍率自动切到 ×1.4167。
+>
+> ▶ **在线预览**：[v2.13.0 远景修复与曝光对比演示](https://ironmanvincent.github.io/comfyui-minimax-h3-r2v-longvideo/docs/longvideo-v213-preview.html)（OFF / ON 实测成片 + 第19帧对比图）。对比图：[`assets/examples/longvideo_v213_face_fix_compare.jpg`](../assets/examples/longvideo_v213_face_fix_compare.jpg)。
 
 基于 ComfyUI 的 MiniMax-H3 参考生视频（Reference-to-Video）长视频工作流。项目提供两种实现方式：**导演台自定义节点**（动态增删分镜头，v2.0.0）与**多节点工作流**（固定 5 段标准人像写真，v2.1.0），集成 Larry Turbo 加速，在 RTX 5060 8GB 上可稳定生成带音频的长视频。
 
@@ -301,6 +307,44 @@ flowchart LR
     M --> N["输出 MP4"]
 ```
 
+### 远景小脸自动修复与高清分支（v2.13.0）
+
+```mermaid
+flowchart LR
+    A["分镜 summary / 提示词"] --> B["10 导演台"]
+    C["SW_HD / SW_FACE_FIX"] --> D["614 有效高清 = a or b"]
+    D -->|"false"| E["0.4MP 480×848"]
+    D -->|"true"| F["1.0MP 768×1344<br/>32 对齐原生采样"]
+    E --> G["622 门控代理图 480×848"]
+    F --> G
+    G --> H["603 人脸质检<br/>9 帧 / face_yolov8m"]
+    H -->|"<80px 小脸 → use_1mp"| I["618/621 切 1MP + ×1.4167"]
+    H -->|">110px 近景"| J["不触发 SeedVR2"]
+    I --> K["SeedVR2 动态分段超分"]
+    K --> L["1088×1904 成片"]
+    E --> M["480×848 直出"]
+```
+
+| 开关 | 导演采样 | 人脸质检 | SeedVR2 | 输出 |
+|---|---|---|---|---|
+| `SW_FACE_FIX=false`、`SW_HD=false` | 0.4MP 480×848 | 不执行（惰性绕过） | 否 | 480×848 |
+| `SW_FACE_FIX=true`、`SW_HD=false` | 原生 1MP 768×1344 | 480×848 代理图，9 帧 | 命中远/小脸则触发 | 1088×1904 或 768×1344 |
+| `SW_HD=true` | 原生 1MP 768×1344 | 按需 | 是（×1.4167） | 1088×1904 |
+
+- 1MP 尺寸必须按 32 的倍数对齐（实测 752×1328 会导致模型偏离远景构图，自动拉成中近景）；导演台对 1MP 目标自动对齐为 **768×1344**。
+- 远景/全身镜头需在分镜 JSON 的 `summary` 中写清远景景别硬约束（如“全身远景、头顶到鞋完整、人物占画面高度 70%–75%、脸宽 4%–5%”），`build_prompt` 会用分镜 `summary` / `retention_analysis` 覆盖默认 summary；未提供时沿用原默认逻辑。
+- 曝光：默认关闭瓷白提示词与瓷白调色；`ceramic_grade_video_frames` 默认 `wb_r=0.97, wb_b=1.06, exposure_ev=0.0, glow_strength=0.0`，自动曝光按镜头亮度补偿，高调镜头不再继续提亮。
+
+**v2.13.0 实测**（RTX 5060 8GB / 16GB，单镜 39 帧 / 1.625s，seed 2026122701，最小链路不插帧）：
+
+| 测试 | 开关 | 耗时 | 门控 / 输出 | 第19帧指标 |
+|---|---|---|---|---|
+| OFF 远景 | `SW_FACE_FIX=false` | 136.83s | 未执行 / 480×848 | 亮度 p95 0.844；高光裁切 0.07%；脸宽 71px |
+| ON 远景 | `SW_FACE_FIX=true` | 489.79s | 代理脸 66.4px <80px，强制 1MP + SeedVR2 / 1088×1904 | 亮度 p95 0.825；高光裁切 0.01%；脸宽 163px，五官清晰 |
+
+- 对比图：[`assets/examples/longvideo_v213_face_fix_compare.jpg`](../assets/examples/longvideo_v213_face_fix_compare.jpg)。
+- 实测成片：[`assets/examples/longvideo_v213_off_demo.mp4`](../assets/examples/longvideo_v213_off_demo.mp4)、[`assets/examples/longvideo_v213_face_fix_demo.mp4`](../assets/examples/longvideo_v213_face_fix_demo.mp4)。
+
 ### 导演节点内部流程
 
 1. 接收 model、clip、参考图、通用提示词、分镜头数据
@@ -419,6 +463,31 @@ MiniMax-H3 的视频帧数必须符合 `17×k+5` 网格，导演台节点自动�
 ---
 
 ## 版本更新
+
+### v2.13.0（2026-12-27）
+
+**远景小脸自动修复 + 曝光修正**：修复 v2.12 草稿中远景小脸仍偏糊、画面偏亮发白的问题。
+
+- `output_megapixels` 上限提升到 1.0MP；1MP 输出按 32 对齐得到 768×1344（修复 752×1328 拉近构图）。
+- 新增 614 有效 1MP 合并、616–618 像素档位切换、619–621 SeedVR2 倍率切换（0.4MP ×2.25 / 1MP ×1.4167 → 1088×1904）、622 门控代理图。
+- 导演台支持分镜 `summary` / `retention_analysis` 覆盖默认 summary；瓷白开关默认改 False，提示词与调色默认值改为自然肤色与自然曝光。
+- 实测 OFF 远景 136.83s / 480×848；ON 远景 489.79s / 1088×1904，代理脸 66.4px 触发，亮度 p95 0.825、高光裁切 0.01%、脸宽 163px。
+- 新增对比图 `longvideo_v213_face_fix_compare.jpg`、成片 `longvideo_v213_off_demo.mp4` / `longvideo_v213_face_fix_demo.mp4` 与在线预览页。
+
+### v2.12.0（本地草稿，已撤回，2026-12-27）
+
+
+
+**远景小脸自动修复版**：复用动作迁移 v1.16 `MiniMaxH3FaceTierGate`，新增默认关闭的 `SW_FACE_FIX` 开关；开启且检测到小脸时自动触发既有 SeedVR2 ×2.25 高清链路。
+
+- 新增 602 `SW_FACE_FIX`、603 人脸质检、604/605/607 惰性合并逻辑；关闭时不执行质检与 SeedVR2。
+- 修复 HD 循环固定分段越界：610–613 按总帧数动态计算循环次数与每段时长，短镜头/末段不再报 `Failed to slice video`。
+- 实测 OFF 远景 219.83s / 480×848；ON 远景自动触发 1080×1908（冷启动 514.19s，脸宽 67.1 → 150.7px）；ON 近景 122.88s / 480×848（未触发）。
+- 新增对比图 `assets/examples/longvideo_v212_face_fix_compare.jpg`。
+
+### v2.11.0（2026-12-27）
+
+新增默认关闭的 `SW_HD` 与 ⑤ SeedVR2 高清后处理循环（480×848 → ×2.25 → 1080×1908）；默认路径与 v2.10 一致。
 
 ### v2.1.0（2026-09-25）
 

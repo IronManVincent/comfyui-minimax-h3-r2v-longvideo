@@ -4,6 +4,44 @@
 
 ---
 
+## [长视频导演台 v2.13.0] - 2026-12-27
+
+### 版本定位
+
+长视频导演台 **远景小脸自动修复 + 曝光修正正式版**：引入动作迁移 v1.16 已验证的 `MiniMaxH3FaceTierGate` 人脸质检与 `SW_FACE_FIX` 总开关（默认关闭），并修复草稿版“远景仍糊、画面偏亮偏白”问题。开启 `SW_FACE_FIX` 或 `SW_HD` 时，导演台输出原生 1MP（32 对齐 **768×1344**）→ SeedVR2 ×1.4167 → **1088×1904**；关闭时保持 0.4MP 480×848 原路径。
+
+对应工作流：`workflows/minimax_h3_r2v_longvideo_v2.13.0.json`（50 节点 / 70 连线 / 6 分组）。
+
+### 核心变化
+
+- **原生 1MP 1:1 采样**：`MiniMaxH3LongVideoDirector` 的 `output_megapixels` 上限提升至 1.0MP；目标为 1MP 时宽高按 **32 的倍数对齐**（参考图 720×1280 → 768×1344）。修复 752×1328 等非 32 对齐尺寸导致 H3 偏离远景构图、自动拉成中近景的问题。
+- **1MP / 0.4MP 动态档位**：614 合并 `SW_HD or SW_FACE_FIX` 为有效高清；616–618 在 0.4MP 与 1.0MP 之间切换导演台输出；619–621 同步切换 SeedVR2 倍率（0.4MP ×2.25；1MP **×1.4167** → 1088×1904）。622 生成 480×848 门控代理图，保持 `MiniMaxH3FaceTierGate` 阈值口径不变（<80px 强制 1MP；>110px 不触发）。
+- **远景景别硬约束**：`build_prompt` 支持分镜 JSON 的 `summary` / `retention_analysis` 覆盖导演台默认 summary；远/全身镜头在 `summary` 中写清全身远景约束，避免 1MP 被拉近；未提供时沿用原默认逻辑。
+- **曝光与肤色修正**：`porcelain_prompt`、`porcelain_grade` 默认改为 `False`；`PORCELAIN_SKIN_PROMPT` 改为自然健康肤色、保留红润血色、不过曝发白；`ceramic_grade_video_frames` 默认降低冷白/提亮（`wb_r=0.97, wb_b=1.06, exposure_ev=0.0, glow_strength=0.0`），自动曝光改为按镜头亮度补偿，高调镜头不再继续提亮。
+- **输出命名**：VHS 输出前缀更新为 `MiniMax_H3_LongVideo_v2.13.0`。
+
+### 本地实测（RTX 5060 8GB / 16GB，单镜 39 帧 / 1.625s，seed 2026122701，最小链路不插帧）
+
+| 项目 | 草稿版 ON（问题版） | v2.13 OFF 远景 | v2.13 ON 远景 |
+|---|---:|---:|---:|
+| 输出分辨率 | 1080×1908 | 480×848 | **1088×1904** |
+| 耗时 | 514s（冷启动） | 136.83s | **489.79s** |
+| 人脸门控 | 67.2px 触发 | 未执行 | 代理脸 66.4px < 80px，强制 1MP + SeedVR2 |
+| 亮度 p95 | 0.924 | 0.844 | **0.825** |
+| 高光裁切 >0.98 | 0.03% | 0.07% | **0.01%** |
+| 人脸宽度 | 172px（细节偏糊） | 71px | **163px（五官清晰）** |
+
+> 实测 ON 成片为全身远景，曝光自然无发白；OFF 保持原流程并已消除瓷白偏亮。本轮只做最小链路单镜验证，未跑完整多镜长链与插帧。
+
+### 发版素材与文档
+
+- 对比图：`assets/examples/longvideo_v213_face_fix_compare.jpg`（问题版 / OFF / ON 第19帧 + 人脸放大）。
+- 实测成片：`assets/examples/longvideo_v213_off_demo.mp4`、`assets/examples/longvideo_v213_face_fix_demo.mp4`。
+- 在线预览页：`docs/longvideo-v213-preview.html`；README、`docs/minimax-longvideo.md` 与 GitHub Release 均提供入口。
+- 归档：v2.8.0 / v2.9.0 / v2.9.1 / v2.10.0 / v2.12.0（草稿）移入 `workflows/archive/`；根目录保留 v2.13.0（当前）与 v2.11.0（上一稳定）。
+
+---
+
 ## [动作迁移 v1.16] - 2026-12-27
 
 ### 版本定位
