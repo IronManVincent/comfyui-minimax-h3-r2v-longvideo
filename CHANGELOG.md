@@ -8,10 +8,11 @@
 
 ### 版本定位
 
-动作迁移工作流 **人脸质检 + 自动分档正式版**：在 v1.13 自动深度白模全链基础上，新增默认关闭的 `SW_FACE_FIX` 总开关与 `MiniMaxH3FaceTierGate` 人脸质检节点；开启后用 39 帧小样自动判断平衡档 / 1MP 档，关闭时惰性绕过全部质检与 1MP 分支。对应工作流：`workflows/minimax_h3_r2v_action_transfer_v1.16.json`（94 节点 / 147 连线 / 7 分区）。
+动作迁移工作流 **远景小脸糊脸修复 + 人脸质检 + 自动分档正式版**：在 v1.13 自动深度白模全链基础上，新增默认关闭的 `SW_FACE_FIX` 总开关与 `MiniMaxH3FaceTierGate` 人脸质检节点；开启后用 39 帧小样自动判断平衡档 / 1MP 档，关闭时惰性绕过全部质检与 1MP 分支。对应工作流：`workflows/minimax_h3_r2v_action_transfer_v1.16.json`（94 节点 / 147 连线 / 7 分区）。
 
 ### 核心变化
 
+- **远景小脸糊脸修复**：超远景 / 全身镜头小脸只占画面约 4%–5% 时，旧平衡档 544×960 一采后再超分容易发糊；开启 `SW_FACE_FIX` 后自动升 1MP 档（768×1344 → SeedVR2 ×1.4167），同 seed 39 帧机制对照中眉眼、睫毛、发丝明显更清晰，全身构图不变；测试 C2 10 秒成片实测脸宽 140.4–145.9px，无糊脸 / 五官崩塌 / 棋盘伪影。
 - **新增 `SW_FACE_FIX` 总开关（节点 213，默认 False）**：节点 1330 `ComfySwitchNode` 在 `on_false` 固定 false、`on_true` 接节点 1300 的 `use_1mp`。关闭时 1320 / 1321 / 223 走平衡档 544×960 → SeedVR2 ×2.0 → 1088×1920，且惰性求值不会执行节点 1300 及其 39 帧质检小样上游（1213→1214→1218→1219）。
 - **新增 `MiniMaxH3FaceTierGate`（节点 1300）**：39 帧 / 544×960 质检小样，抽 5 帧，`face_yolov8m.pt`，confidence 0.35，`face_px_high=110`、`face_px_low=80`。判定口径：
   - `≥ 110px`：平衡档；
@@ -45,8 +46,9 @@
 
 ### 发版素材
 
+- 新增 **远景小脸糊脸修复前后对比图** `assets/examples/action_transfer_v116_face_fix_compare.jpg`（同参考图 / 同提示词 / 同 seed 2026122699，旧平衡档 vs 自动 1MP）。
 - 新增 `assets/examples/action_transfer_v116_far_demo.mp4`、`action_transfer_v116_far_faces.jpg`、`action_transfer_v116_far_poster.jpg`、`action_transfer_v116_balance_faces.jpg`。
-- 新增在线预览页 `docs/action-transfer-v116-far-preview.html`；README、`docs/action-transfer.md` 与 GitHub Release 均提供入口。
+- 新增在线预览页 `docs/action-transfer-v116-far-preview.html`；README、`docs/action-transfer.md` 与 GitHub Release 均内嵌前后对比图并同步提供入口。
 
 ---
 

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>动作迁移 v1.16 · 远景小脸自动分档预览</title>
+  <title>动作迁移 v1.16 · 远景小脸糊脸修复预览</title>
   <style>
     :root {
       color-scheme: dark;
@@ -75,15 +75,21 @@
   <div class="wrap">
     <header>
       <div>
-        <h1>动作迁移 v1.16 · 远景小脸自动分档</h1>
-        <p class="subtitle">开启 <code>SW_FACE_FIX</code> 后，先跑 39 帧质检小样 → 按脸宽自动选择平衡档 / 1MP 档。</p>
+        <h1>动作迁移 v1.16 · 远景小脸糊脸修复</h1>
+        <p class="subtitle">开启 <code>SW_FACE_FIX</code> 后，先跑 39 帧质检小样 → 按脸宽自动升 1MP 档；旧平衡档远景发糊 → 五官 / 睫毛 / 发丝更清晰，默认关闭不改原流程。</p>
       </div>
       <span class="badge">RTX 5060 8GB · 10 秒标准链路</span>
     </header>
 
+    <section class="card full" style="margin: 0 0 22px;">
+      <h2>修复前后对比 · 旧平衡档 vs 自动 1MP</h2>
+      <img class="shot" src="../assets/examples/action_transfer_v116_face_fix_compare.jpg" alt="远景小脸糊脸修复前后对比">
+      <p class="caption">同一参考图 / 同一提示词 / 同一 seed 2026122699 的 39 帧机制对照：左为旧平衡档 544×960 → SeedVR2 ×2.0（544 小样脸宽约 74px，超分后约 147px，五官仍偏软）；右为 1MP 档 768×1344 → SeedVR2 ×1.4167（小样约 100px，超分后约 142px，五官 / 睫毛 / 发丝明显更清晰）；全身构图保持不变。10 秒生产链路结果见下方测试 C2。</p>
+    </section>
+
     <div class="grid">
       <section class="card">
-        <h2>测试 C2 · 提示词直出 · 超远景小脸自动升 1MP 档</h2>
+        <h2>测试 C2 · 提示词直出 · 超远景小脸自动升 1MP 档（修复后）</h2>
         <div class="video-shell">
           <video controls playsinline preload="metadata" poster="../assets/examples/action_transfer_v116_far_poster.jpg">
             <source src="../assets/examples/action_transfer_v116_far_demo.mp4" type="video/mp4">
@@ -95,7 +101,7 @@
           <span class="pill">门控 median 72px → 1MP 档</span>
           <span class="pill">不插帧 · 44m41s</span>
         </div>
-        <p class="caption">测试 C2：`SW_FACE_FIX=true`、提示词直出、关闭插帧；质检小样判定远景小脸，自动使用 768×1344 → SeedVR2 ×1.4167 → 1088×1904。成片实测脸宽 140.4–145.9px，全身远景构图保持，无糊脸或五官崩塌。</p>
+        <p class="caption">测试 C2：<code>SW_FACE_FIX=true</code>、提示词直出、关闭插帧；质检小样判定远景小脸，自动使用 768×1344 → SeedVR2 ×1.4167 → 1088×1904。成片实测脸宽 140.4–145.9px，全身远景构图保持，无糊脸或五官崩塌。</p>
       </section>
 
       <section class="card">
@@ -108,7 +114,7 @@
     <section class="card full">
       <h2>测试 E · 动作迁移全链 · 近中景自动走平衡档</h2>
       <img class="shot" src="../assets/examples/action_transfer_v116_balance_faces.jpg" alt="测试 E 近中景人脸 6 帧放大质检">
-      <p class="caption">测试 E：`SW_FACE_FIX=true`、参考视频 + 超分 + 插帧 + 原声全开；门控测得 median 165px（约 330px 1088 口径），自动保持平衡档 544×960 → SeedVR2 ×2.0 → 1088×1920。成片 1088×1920 / 60fps / 594 帧 / 9.89s，脸宽 311.8–363.2px，动作迁移、变装、补帧与音轨均正常。</p>
+      <p class="caption">测试 E：<code>SW_FACE_FIX=true</code>、参考视频 + 超分 + 插帧 + 原声全开；门控测得 median 165px（约 330px 1088 口径），自动保持平衡档 544×960 → SeedVR2 ×2.0 → 1088×1920。成片 1088×1920 / 60fps / 594 帧 / 9.89s，脸宽 311.8–363.2px，动作迁移、变装、补帧与音轨均正常。</p>
     </section>
 
     <section class="card full">
