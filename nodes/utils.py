@@ -596,6 +596,76 @@ def stabilize_video_frames(images_u8, fps=FPS, smoothing=20, zoom=3.0,
         return images_u8
 
 
+def deflicker_video_frames(images_u8, strength=1.0, temporal_sigma=2.0,
+                           max_gain=0.06):
+    """逐镜低频亮度稳定：抑制 H3 背景间歇性亮度闪烁，不重绘、不磨皮。
+
+    原理（社区常用时域亮度 Deflicker 思路）：
+    1) 对每帧提取低分辨率低频亮度场（只保留背景/环境照明，不碰五官与纹理高频）；
+    2) 沿时间做对称高斯平滑，仅保留缓慢的光线变化；
+    3) 用「平滑场 / 当前场」得到逐像素低频增益，限制在 ±max_gain 内并空间平滑后
+       乘回 RGB。脸部、衣物等原本稳定的区域比值≈1，不会被改亮/改暗；
+    4) 若整镜低频亮度时域残差很小（正常稳定镜头），自动跳过，避免无谓处理。
+
+    输入/输出: CPU uint8 张量 [T,H,W,3]（RGB）。任何异常安全回退原帧。
+    """
+    try:
+        import numpy as np
+        import cv2
+
+        if images_u8 is None or images_u8.ndim != 4 or images_u8.shape[0] < 4:
+            return images_u8
+
+        arr = images_u8.detach().cpu().numpy().astype(np.float32, copy=False)
+        t, h, w = int(arr.shape[0]), int(arr.shape[1]), int(arr.shape[2])
+        if h < 32 or w < 32:
+            return images_u8
+
+        # 1) 低频亮度场：8× 降采样 + 高斯模糊，只保留环境照明明暗
+        ds = max(1, min(8, w // 40, h // 40))
+        sw, sh = max(2, w // ds), max(2, h // ds)
+        lum = 0.2126 * arr[..., 0] + 0.7152 * arr[..., 1] + 0.0722 * arr[..., 2]
+        low = []
+        for i in range(t):
+            small = cv2.resize(lum[i], (sw, sh), interpolation=cv2.INTER_AREA)
+            small = cv2.GaussianBlur(small, (0, 0), 2.5)
+            low.append(cv2.resize(small, (w, h), interpolation=cv2.INTER_LINEAR))
+        low = np.stack(low, axis=0)  # [T,H,W]
+
+        # 2) 对称高斯时间平滑（边界重复，避免首尾变暗/变亮）
+        sig = max(0.5, float(temporal_sigma))
+        radius = max(1, int(round(3.0 * sig)))
+        offsets = np.arange(-radius, radius + 1)
+        kernel = np.exp(-0.5 * (offsets / sig) ** 2)
+        kernel = kernel / kernel.sum()
+        smooth = np.zeros_like(low)
+        for off, weight in zip(offsets, kernel):
+            idx = np.clip(np.arange(t) + int(off), 0, t - 1)
+            smooth += float(weight) * low[idx]
+
+        # 3) 低频时域残差：稳定镜头残差很小，直接跳过
+        flicker_in = float(np.mean(np.abs(smooth - low)))
+        if flicker_in < 0.35:
+            _LOG.info(f"[deflicker] 镜头亮度稳定（残差={flicker_in:.2f}），跳过")
+            return images_u8
+
+        gain = np.clip(smooth / np.maximum(low, 1.0), 1.0 - float(max_gain),
+                       1.0 + float(max_gain))
+        gain = 1.0 + (gain - 1.0) * float(np.clip(strength, 0.0, 1.0))
+        gblur = max(2.5, min(w, h) / 80.0)
+        out = np.empty_like(arr)
+        for i in range(t):
+            g = cv2.GaussianBlur(gain[i], (0, 0), gblur)
+            out[i] = np.clip(arr[i] * g[..., None], 0.0, 255.0)
+        _LOG.info(f"[deflicker] 镜头低频亮度稳定完成: {t}帧 {w}x{h} "
+                  f"(残差={flicker_in:.2f}, strength={float(strength):.2f}, "
+                  f"max_gain={float(max_gain):.2f})")
+        return torch.from_numpy(np.rint(out).astype(np.uint8))
+    except Exception as e:
+        _LOG.warning(f"[deflicker] 低频亮度稳定失败，安全回退原帧: {e}")
+        return images_u8
+
+
 def ceramic_grade_video_frames(images_u8, wb_r=0.97, wb_g=1.00, wb_b=1.06,
                                exposure_ev=0.0, mid_gamma=1.0, glow_strength=0.0,
                                skin_brighten=3.0, reduce_yellow=3.0, rosy=1.0,

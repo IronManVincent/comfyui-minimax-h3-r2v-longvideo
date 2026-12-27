@@ -13,7 +13,7 @@ import comfy.model_management
 from .utils import (
     call_node, seconds_to_frames, resize_image,
     parse_shots_data, concat_audio, mix_music_track, FPS, AUDIO_SAMPLE_RATE,
-    stabilize_video_frames, ceramic_grade_video_frames,
+    stabilize_video_frames, deflicker_video_frames, ceramic_grade_video_frames,
 )
 
 _LOG = logging.getLogger("minimax_h3_longvideo")
@@ -258,6 +258,10 @@ class MiniMaxH3LongVideoDirector:
                     "default": -4.0, "min": -15.0, "max": 0.0, "step": 0.5,
                     "tooltip": "场景音活动度高时对统一配乐的额外侧链压低量（dB），默认 -4dB"
                 }),
+                "deflicker": ("BOOLEAN", {
+                    "default": True,
+                    "tooltip": "逐镜低频亮度时域稳定：抑制 H3 背景间歇性亮度闪烁，只调整环境照明低频增益，不重绘五官、不磨皮；稳定镜头自动跳过"
+                }),
             }
         }
 
@@ -280,13 +284,13 @@ class MiniMaxH3LongVideoDirector:
                  ref_image_size="match", porcelain_prompt=False,
                  porcelain_grade=False, stabilize=True,
                  fresh_audio_per_shot=True, music_audio=None,
-                 music_mix_db=-12.0, music_duck_db=-4.0):
+                 music_mix_db=-12.0, music_duck_db=-4.0, deflicker=True):
 
         import time as _time
         total_t0 = _time.perf_counter()
         timings = {"conditioning": 0.0, "sampling": 0.0, "cleanup": 0.0,
                    "vae_decode": 0.0, "audio_decode": 0.0, "trim": 0.0,
-                   "stabilize": 0.0, "ceramic_grade": 0.0,
+                   "stabilize": 0.0, "deflicker": 0.0, "ceramic_grade": 0.0,
                    "concat": 0.0, "audio_concat": 0.0, "music_mix": 0.0}
 
         # 1. 解析分镜头数据
@@ -325,7 +329,7 @@ class MiniMaxH3LongVideoDirector:
         _LOG.info(f"[LongVideoDirector] 输出档位: {output_megapixels:.2f}MP -> {new_w}x{new_h} "
                   f"(ref_image_size={ref_image_size}, porcelain_prompt={porcelain_prompt}, "
                   f"porcelain_grade={porcelain_grade}, stabilize={stabilize}, "
-                  f"fresh_audio_per_shot={fresh_audio_per_shot})")
+                  f"deflicker={deflicker}, fresh_audio_per_shot={fresh_audio_per_shot})")
 
         if new_w != ref_w or new_h != ref_h:
             reference_image = resize_image(reference_image, new_w, new_h)
@@ -555,11 +559,15 @@ class MiniMaxH3LongVideoDirector:
             # 存为uint8压缩中间帧，避免4镜float32帧累积占满内存（最终输出前再还原float32）
             images_u8 = (images.clamp(0.0, 1.0) * 255.0).round().to(torch.uint8).detach().cpu()
 
-            # 5.4 逐镜后期：先轻量防抖，再做非生成式瓷感调色（均由场景材质/蒙版约束，不重绘五官）
+            # 5.4 逐镜后期：先轻量防抖，再做低频亮度稳定，最后非生成式瓷感调色
             if stabilize:
                 _t = _time.perf_counter()
                 images_u8 = stabilize_video_frames(images_u8, fps=FPS)
                 timings["stabilize"] += _time.perf_counter() - _t
+            if deflicker:
+                _t = _time.perf_counter()
+                images_u8 = deflicker_video_frames(images_u8)
+                timings["deflicker"] += _time.perf_counter() - _t
             if porcelain_grade:
                 _t = _time.perf_counter()
                 images_u8 = ceramic_grade_video_frames(images_u8)
@@ -581,6 +589,7 @@ class MiniMaxH3LongVideoDirector:
                 "seed": meta["seed"],
                 "trim_frames": trim_frames,
                 "stabilized": bool(stabilize),
+                "deflickered": bool(deflicker),
                 "porcelain_graded": bool(porcelain_grade),
                 "fresh_audio": bool(fresh_audio_per_shot),
             })

@@ -6,7 +6,7 @@
 
 ![License](https://img.shields.io/badge/License-MIT-green)
 ![Platform](https://img.shields.io/badge/Platform-ComfyUI-blue)
-![LongVideo](https://img.shields.io/badge/LongVideo-v2.14.0-orange)
+![LongVideo](https://img.shields.io/badge/LongVideo-v2.15.0-orange)
 ![ActionTransfer](https://img.shields.io/badge/Action%20Transfer-v1.16-purple)
 ![Portrait](https://img.shields.io/badge/Portrait%20Photo%20Enhance-v0.12-brightgreen)
 ![Wallpaper](https://img.shields.io/badge/Wallpaper%204K-v1.3-amber)
@@ -16,8 +16,8 @@
 <tr>
 <td align="center" width="25%">
   <a href="docs/minimax-longvideo.md"><img src="assets/examples/longvideo_v213_face_fix_compare.jpg" alt="长视频导演台 v2.13.0 远景小脸修复对比" height="220"></a><br>
-  <b>长视频导演台 v2.14.0</b><br>
-  <sub>按钮修复 · Vue 节点兼容 · 远景小脸修复</sub>
+  <b>长视频导演台 v2.15.0</b><br>
+  <sub>背景闪烁修复 · 按钮修复 · 远景小脸修复</sub>
 </td>
 <td align="center" width="25%">
   <a href="docs/action-transfer.md"><img src="assets/examples/action_transfer_v116_face_fix_compare.jpg" alt="动作迁移 v1.16 远景糊脸修复前后对比" height="220"></a><br>
@@ -43,23 +43,35 @@
 
 | 工作流 | 版本 | 输入 → 输出 | 核心能力 | 文档 |
 |---|---|---|---|---|
-| **长视频导演台** | v2.14.0 | 参考图 + 分镜提示词 → 带音频长视频 | 多段分镜、镜头与运镜、段间 audio 上下文延续、Larry Turbo 加速、远景小脸自动修复（`SW_FACE_FIX` 默认关，开启后原生 1MP 768×1344 → SeedVR2 ×1.4167）、自然曝光修正；v2.14 修复 Vue 节点下分镜按钮无响应并整理界面 | [minimax-longvideo.md](docs/minimax-longvideo.md) · [▶ 上一版在线预览](https://ironmanvincent.github.io/comfyui-minimax-h3-r2v-longvideo/docs/longvideo-v213-preview.html) |
+| **长视频导演台** | v2.15.0 | 参考图 + 分镜提示词 → 带音频长视频 | 多段分镜、镜头与运镜、段间 audio 上下文延续、Larry Turbo 加速、远景小脸自动修复（`SW_FACE_FIX` 默认关，开启后原生 1MP 768×1344 → SeedVR2 ×1.4167）、自然曝光修正；v2.15 新增 `deflicker` 背景低频闪烁抑制（默认开，可关） | [minimax-longvideo.md](docs/minimax-longvideo.md) · [▶ 上一版在线预览](https://ironmanvincent.github.io/comfyui-minimax-h3-r2v-longvideo/docs/longvideo-v213-preview.html) |
 | **动作迁移** | v1.16 | 人物参考图 + 动作参考视频 → 10 秒竖版短片 | **远景小脸糊脸修复**：可选 `SW_FACE_FIX` 自动质检分档（默认关，39 帧小样 → 1MP 档）；保留自动深度白模、动作与节拍迁移、SeedVR2 超分、RIFE 60fps | [文档](docs/action-transfer.md) · [▶ 在线预览](https://ironmanvincent.github.io/comfyui-minimax-h3-r2v-longvideo/docs/action-transfer-v116-far-preview.html) |
 | **人像后期** | v0.12 | 单张人像照片 → 4K 竖版 PNG | 原有元素优先、参考图亮度自适应、氛围感水光妆、单反浅景深、全图 4K 细节 | [portrait-photo-enhance.md](docs/portrait-photo-enhance.md) |
 | **横版 4K 壁纸** | v1.3 | 中文提示词 → 3840×2160 PNG | Qwen-Image 2.1 2K 直出、分位数通透校正（补黑白场 + 去黄/去绿）、不抠图、RealESRGAN 4× + Lanczos 4K、内置 3 条完整提示词 | [qwen-wallpaper-4k.md](docs/qwen-wallpaper-4k.md) |
 
-> ▶ **长视频导演台 v2.14.0**：修复 Vue 节点下分镜按钮无响应，功能区仅保留「添加分镜头 / 删除最后一段」，兼容 ComfyUI Nodes 2.0 并整理分镜卡片界面；默认路径与远景小脸修复能力保持不变。
+> ▶ **长视频导演台 v2.15.0**：新增逐镜 `deflicker` 低频亮度稳定，抑制 H3 背景亮窗/墙面间歇性闪烁（窗区相邻帧亮度 std 2.05→0.74，受控 A/B 2.05→0.48），默认开启、可关闭；保留 v2.14 按钮修复与 v2.13 远景小脸修复。
 > ▶ **长视频导演台 v2.13.0 在线预览（上一稳定版）**：[远景小脸修复 + 曝光修正演示](https://ironmanvincent.github.io/comfyui-minimax-h3-r2v-longvideo/docs/longvideo-v213-preview.html)（含 OFF / ON 实测成片与第19帧对比）
 > ▶ **动作迁移 v1.16 在线预览**：[远景小脸糊脸修复演示](https://ironmanvincent.github.io/comfyui-minimax-h3-r2v-longvideo/docs/action-transfer-v116-far-preview.html)（含修复前后对比、10 秒实测成片与 6 帧人脸放大）
 > ▶ **动作迁移 v1.13 同步预览**：[深度白模 ↔ 成片同步播放](https://ironmanvincent.github.io/comfyui-minimax-h3-r2v-longvideo/docs/action-transfer-preview.html)（支持同步播放/暂停、共享时间轴、倍速与循环）
 
 **工作流文件**
 
-- 长视频导演台：[`workflows/minimax_h3_r2v_longvideo_v2.14.0.json`](workflows/minimax_h3_r2v_longvideo_v2.14.0.json)（上一稳定版：[`workflows/minimax_h3_r2v_longvideo_v2.13.0.json`](workflows/minimax_h3_r2v_longvideo_v2.13.0.json)；v2.11.0：[`workflows/minimax_h3_r2v_longvideo_v2.11.0.json`](workflows/minimax_h3_r2v_longvideo_v2.11.0.json)；v2.0.0 导演台版：[`workflows/minimax_h3_r2v_longvideo_v2.0.0.json`](workflows/minimax_h3_r2v_longvideo_v2.0.0.json)）
+- 长视频导演台：[`workflows/minimax_h3_r2v_longvideo_v2.15.0.json`](workflows/minimax_h3_r2v_longvideo_v2.15.0.json)（上一稳定版：[`workflows/minimax_h3_r2v_longvideo_v2.14.0.json`](workflows/minimax_h3_r2v_longvideo_v2.14.0.json)；v2.13.0：[`workflows/minimax_h3_r2v_longvideo_v2.13.0.json`](workflows/minimax_h3_r2v_longvideo_v2.13.0.json)；v2.11.0：[`workflows/minimax_h3_r2v_longvideo_v2.11.0.json`](workflows/minimax_h3_r2v_longvideo_v2.11.0.json)；v2.0.0 导演台版：[`workflows/minimax_h3_r2v_longvideo_v2.0.0.json`](workflows/minimax_h3_r2v_longvideo_v2.0.0.json)）
 - 动作迁移：[`workflows/minimax_h3_r2v_action_transfer_v1.16.json`](workflows/minimax_h3_r2v_action_transfer_v1.16.json)（上一稳定版：[`workflows/minimax_h3_r2v_action_transfer_v1.13.json`](workflows/minimax_h3_r2v_action_transfer_v1.13.json)；早期稳定版：[`workflows/minimax_h3_r2v_action_transfer_v1.11.json`](workflows/minimax_h3_r2v_action_transfer_v1.11.json)）
 - 人像后期：[`workflows/portrait_photo_enhance_v0.12.json`](workflows/portrait_photo_enhance_v0.12.json)
 - 横版 4K 壁纸：[`workflows/qwen_wallpaper_4k_v1.3.json`](workflows/qwen_wallpaper_4k_v1.3.json)（上一稳定版：[`workflows/qwen_wallpaper_4k_v1.2.json`](workflows/qwen_wallpaper_4k_v1.2.json)；已归档：[`v1.1`](workflows/archive/qwen_wallpaper_4k_v1.1.json)、[`v1.0`](workflows/archive/qwen_wallpaper_4k_v1.0.json)）
 
+
+### 长视频导演台 v2.15.0 · 背景低频闪烁修复
+
+在逐镜防抖后加入非生成式 `deflicker` 低频亮度稳定，只校正背景环境照明的时域亮度波动，保留五官、发丝与纹理；节点新增 `deflicker` 开关（默认开启），关闭即回到原路径。v2.14 单镜最小回归中窗区相邻帧亮度 std 2.05 / 最大跳变 5.91，v2.15 实测降到 **0.74 / 1.54**，同一底片受控 A/B 为 **0.48 / 0.87**，新增处理耗时约 **2.4s**。
+
+![长视频导演台 v2.15.0 背景闪烁修复受控对比](assets/examples/longvideo_v215_deflicker_compare.jpg)
+
+- **对照条件**：同一 v2.14 原始帧序列（39 帧 / 1.625s / 480×848），上为 OFF，下为 ON；窗区逐帧条带见图中标注。
+- **音轨**：实测成片带 AAC 配乐与对白，峰值 -2.52 dBFS、RMS -13.8 dBFS。
+- 详细说明与参数见 [docs/minimax-longvideo.md](docs/minimax-longvideo.md)。
+
+---
 
 ### 长视频导演台 v2.14.0 · 按钮修复与 Nodes 2.0 兼容
 
@@ -129,7 +141,7 @@ git clone https://github.com/IronManVincent/comfyui-minimax-h3-r2v-longvideo.git
 
 | 工作流 | 当前版本 | 本次重点 |
 |---|---|---|
-| 长视频导演台 | **v2.14.0** | 修复 Nodes 2.0（Vue 节点）下分镜按钮无响应；功能区仅保留添加/删除分镜、卡片界面整理与扩展路由去重；保留 v2.13 远景小脸自动修复与自然曝光 |
+| 长视频导演台 | **v2.15.0** | 新增 `deflicker` 背景低频闪烁抑制（默认开、可关）；保留 v2.14 按钮修复与 Nodes 2.0 兼容、v2.13 远景小脸自动修复与自然曝光 |
 | 动作迁移 | **v1.16** | **远景小脸糊脸修复**：新增 `SW_FACE_FIX` 总开关（默认关）；39 帧小样按脸宽自动升 1MP 档，C2 成片实测脸宽 140–146px、无糊脸；D / C2 / E 回归通过 |
 | 人像后期 | **v0.12** | 参考图亮度自适应、亮图高光保护、氛围感水光妆、全图 4K 真实细节 |
 | 横版 4K 壁纸 | **v1.3** | 新增 `WQ_TransparencyGrade` 通透校正：分位数补黑白场 + 中性高光去黄/暗部去绿，不抠图、无人物蒙版；提示词同步写入通透法与真人感约束 |

@@ -1,7 +1,7 @@
-[project]
+﻿[project]
 name = "comfyui-minimax-h3-r2v-longvideo"
 description = "MiniMax-H3 长视频导演台 - 动态分镜头增删，参考生视频长视频工作流"
-version = "2.14.0"
+version = "2.15.0"
 license = { file = "LICENSE" }
 
 [project.urls]
@@ -12,3 +12,4 @@ PublisherId = "IronManVincent"
 DisplayName = "MiniMax-H3 LongVideo Director"
 Icon = ""
 web = "web"
+

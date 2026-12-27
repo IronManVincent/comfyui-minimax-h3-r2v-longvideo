@@ -1,12 +1,14 @@
-# 长视频导演台 v2.14.0（当前工作流：`workflows/minimax_h3_r2v_longvideo_v2.14.0.json`）
+# 长视频导演台 v2.15.0（当前工作流：`workflows/minimax_h3_r2v_longvideo_v2.15.0.json`）
 
+> **v2.15.0 背景低频闪烁修复（当前）**：在逐镜 `stabilize` 防抖之后新增非生成式 `deflicker` 低频亮度稳定（默认开启，可在导演节点关闭），只校正背景环境照明的时域亮度波动，不重绘、不磨皮；`stabilize → deflicker → porcelain_grade` 依次执行。v2.14 最小回归窗区相邻帧亮度 std 2.05 / 最大跳变 5.91，v2.15 实测 0.74 / 1.54，同一底片受控 A/B 为 0.48 / 0.87，新增耗时约 2.4s。保留 v2.14 按钮修复与 v2.13 远景小脸自动修复能力。
+>
 > **v2.14.0 界面与兼容性迭代**：修复 ComfyUI Nodes 2.0（Vue 节点）下分镜编辑器挂载失败、功能区按钮无响应的问题；功能区只保留「➕ 添加分镜头」「➖ 删除最后一段」，移除重置与五段模板；清理重复扩展路由；分镜卡片暗色 UI 与节点尺寸自适应。默认仍为 `SW_FACE_FIX=false`、`SW_HD=false` 的 0.4MP 直出路径，不改变原有提示词直出与远景修复能力。
 >
 > **v2.13.0 远景小脸修复 + 曝光修正**（延续）：开启 `SW_FACE_FIX` 或 `SW_HD` 时导演台输出原生 1MP（32 对齐 **768×1344**，配合远景 `summary` 硬约束）→ SeedVR2 ×1.4167 → **1088×1904**；关闭时保持 0.4MP 480×848 原路径。`porcelain_prompt / porcelain_grade` 默认关闭。
 >
 > **门控口径**：`MiniMaxH3FaceTierGate` 使用 480×848 代理图保持阈值不变（<80px 强制 1MP）；开启修复时导演台已按 1MP 采样，SeedVR2 倍率自动切到 ×1.4167。
 >
-> ▶ **上一稳定版在线预览**：[v2.13.0 远景修复与曝光对比演示](https://ironmanvincent.github.io/comfyui-minimax-h3-r2v-longvideo/docs/longvideo-v213-preview.html)（OFF / ON 实测成片 + 第19帧对比图）。对比图：[`assets/examples/longvideo_v213_face_fix_compare.jpg`](../assets/examples/longvideo_v213_face_fix_compare.jpg)。
+> ▶ **上一稳定版（v2.14.0 / v2.13.0）在线预览**：[v2.13.0 远景修复与曝光对比演示](https://ironmanvincent.github.io/comfyui-minimax-h3-r2v-longvideo/docs/longvideo-v213-preview.html)（OFF / ON 实测成片 + 第19帧对比图）。对比图：[`assets/examples/longvideo_v213_face_fix_compare.jpg`](../assets/examples/longvideo_v213_face_fix_compare.jpg)。
 
 基于 ComfyUI 的 MiniMax-H3 参考生视频（Reference-to-Video）长视频工作流。项目提供两种实现方式：**导演台自定义节点**（动态增删分镜头，v2.0.0）与**多节点工作流**（固定 5 段标准人像写真，v2.1.0），集成 Larry Turbo 加速，在 RTX 5060 8GB 上可稳定生成带音频的长视频。
 
@@ -309,6 +311,36 @@ flowchart LR
     M --> N["输出 MP4"]
 ```
 
+### 背景低频闪烁修复（v2.15.0）
+
+```mermaid
+flowchart LR
+    A["分镜图像序列"] --> B["stabilize 防抖<br/>smoothing=20 / zoom=3.0"]
+    B --> C["deflicker 低频亮度稳定<br/>8× 降采样 + 高斯低通"]
+    C --> D["时间对称高斯平滑<br/>sigma=2.0"]
+    D --> E["低频增益 clamp ±6%<br/>空间平滑乘回 RGB"]
+    E --> F["porcelain_grade（默认关）→ 拼接输出"]
+```
+
+- **参数**：`deflicker=true`（默认，可关）、`strength=1.0`、`temporal_sigma=2.0`、`max_gain=0.06`；残差 `<0.35` 时自动跳过，异常安全回退原帧。
+- **作用范围**：只调整低频亮度场（窗区、墙面等大块环境照明）；脸部、衣物高频与细节通过增益乘回原帧，不做生成式重绘。对慢速推拉漂移不做几何锁定。
+- **提示词配合**：全局与分镜提示词追加正向描述“背景光照均匀稳定，窗景与窗帘低对比柔和虚化……”，避免“无闪烁/无频闪”等负向词。
+
+**v2.15.0 实测**（RTX 5060 8GB，单镜 39 帧 / 1.625s，480×848，24fps，seed 2026122701，含对白与配乐）：
+
+| 指标 | v2.14.0 基线 | v2.15.0 实测 | v2.14 同底片受控 A/B（ON） |
+|---|---:|---:|---:|
+| 窗区相邻帧亮度 std（0–255） | 2.05 | **0.74** | **0.48** |
+| 窗区最大单帧亮度跳变 | 5.91 | **1.54** | **0.87** |
+| `deflicker` 日志残差 / 耗时 | — | 1.99 / 2.4s | — |
+| 总耗时（含模型加载） | 366.09s（冷启动） | **273.56s**（热启动/缓存命中） | — |
+
+- 对比图：[`assets/examples/longvideo_v215_deflicker_compare.jpg`](../assets/examples/longvideo_v215_deflicker_compare.jpg)（v2.14 同一底片 OFF/ON 窗区条带）。
+- 实测成片：[`assets/examples/longvideo_v215_deflicker_demo.mp4`](../assets/examples/longvideo_v215_deflicker_demo.mp4)（含 AAC 32kHz stereo 对白与配乐，峰值 -2.52 dBFS、RMS -13.8 dBFS）。
+- **验证边界**：覆盖默认 0.4MP 单镜直出路径与 `deflicker` 默认开启；未重跑多镜长链、`SW_FACE_FIX=true` 的 1MP + SeedVR2 分支；大幅移动/遮挡背景场景尚未单独验证。
+
+---
+
 ### 分镜编辑界面与 Nodes 2.0 兼容（v2.14.0）
 
 - **适配 Vue 节点**：前端不再依赖 `.dom-widget` 父链，按 `node.editorContainer` → 节点 id 对应的 `.minimax-shot-editor` → 首个编辑器容器顺序查找；使用 `nodeCreated` / `loadedGraphNode` 钩子加 40×150ms 重试，确保按钮与编辑器挂载成功后才置 `_editorInitialized=true`。
@@ -390,6 +422,7 @@ flowchart LR
 | CFG | 1.0 | MiniMax-H3 官方推荐固定值 |
 | context_length | 5 | 上下文帧数，Larry 推荐 |
 | 音频交叉淡入淡出 | 100ms | 衔接处音频平滑过渡 |
+| `deflicker` | True | v2.15.0 逐镜低频亮度稳定，抑制背景间歇性闪烁；关闭回到原防抖路径 |
 
 ---
 
@@ -484,6 +517,15 @@ MiniMax-H3 的视频帧数必须符合 `17×k+5` 网格，导演台节点自动�
 ---
 
 ## 版本更新
+
+### v2.15.0（2026-12-27）
+
+**背景低频闪烁修复**：在逐镜防抖后加入非生成式 `deflicker_video_frames`，抑制 H3 背景亮窗与墙面间歇性亮度闪烁。
+
+- 导演节点新增可选 `deflicker` 开关（默认 `true`），逐镜后期顺序 `stabilize → deflicker → porcelain_grade`；耗时统计与 `shots_info` 同步记录。
+- 低频亮度场 8× 降采样 + 高斯模糊 → 时间对称高斯平滑 → ±6% 增益限幅 → 空间平滑后乘回 RGB；稳定镜头自动跳过。
+- 实测窗区相邻帧亮度 std 2.05→0.74、最大跳变 5.91→1.54；同一底片受控 A/B 为 2.05→0.48、5.91→0.87；`deflicker` 耗时约 2.4s。
+- 新增对比图 `assets/examples/longvideo_v215_deflicker_compare.jpg` 与实测成片 `assets/examples/longvideo_v215_deflicker_demo.mp4`；工作流 `workflows/minimax_h3_r2v_longvideo_v2.15.0.json`。
 
 ### v2.14.0（2026-12-27）
 
