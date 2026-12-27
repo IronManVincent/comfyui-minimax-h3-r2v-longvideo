@@ -4,6 +4,54 @@
 
 ---
 
+## [动作迁移 v1.16] - 2026-12-27
+
+### 版本定位
+
+动作迁移工作流 **人脸质检 + 自动分档正式版**：在 v1.13 自动深度白模全链基础上，新增默认关闭的 `SW_FACE_FIX` 总开关与 `MiniMaxH3FaceTierGate` 人脸质检节点；开启后用 39 帧小样自动判断平衡档 / 1MP 档，关闭时惰性绕过全部质检与 1MP 分支。对应工作流：`workflows/minimax_h3_r2v_action_transfer_v1.16.json`（94 节点 / 147 连线 / 7 分区）。
+
+### 核心变化
+
+- **新增 `SW_FACE_FIX` 总开关（节点 213，默认 False）**：节点 1330 `ComfySwitchNode` 在 `on_false` 固定 false、`on_true` 接节点 1300 的 `use_1mp`。关闭时 1320 / 1321 / 223 走平衡档 544×960 → SeedVR2 ×2.0 → 1088×1920，且惰性求值不会执行节点 1300 及其 39 帧质检小样上游（1213→1214→1218→1219）。
+- **新增 `MiniMaxH3FaceTierGate`（节点 1300）**：39 帧 / 544×960 质检小样，抽 5 帧，`face_yolov8m.pt`，confidence 0.35，`face_px_high=110`、`face_px_low=80`。判定口径：
+  - `≥ 110px`：平衡档；
+  - `80–110px`：普通镜头平衡档，`shot_priority=主角关键镜头` 时升 1MP；
+  - `< 80px`：1MP 档；
+  - 检测不到正脸：按提示词景别兜底（远景 / 全身 / 多人 / 超远景 → 1MP）；
+  - 多人小脸：第二张脸小于 110px 时升 1MP。
+- **两档输出路径**：
+  - 平衡档：544×960 → SeedVR2 ×2.0 → 1088×1920（日常近 / 中景，省时）；
+  - 1MP 档：768×1344（PrimitiveInt 常量）→ SeedVR2 ×1.4167 → 1088×1904（超远景 / 小脸 / 多人关键镜头）。
+  - 节点 1320（图像）/ 1321（音频）/ 223（倍率）同步切换，SeedVR2 `original_resized_images` 同步取所选倍率；`mode` 可手动改为 `强制平衡档` / `强制1MP`。
+- **说明与布局同步**：7 个分区不变；说明区、参数速查、循环说明同步 v1.16；节点 70 输出前缀更新为 `video/MiniMax_H3_ActionTransfer_v1.16`；参考图与参考视频节点默认留空。
+- **版本整理**：v1.14 手动 `SW_1MP` 过渡版移入 `workflows/archive/`；根目录保留 v1.16 当前版、v1.13 与 v1.11 回退版。
+
+### 本地实测（RTX 5060 8GB / 16GB 内存）
+
+| 测试 | 开关与模式 | 总耗时 | 门控结果 | 输出规格 | 结论 |
+|---|---|---|---|---|---|
+| D 冒烟 | `SW_FACE_FIX=false`，其余后处理全关，39 帧 | 2m41s | 未执行（惰性绕过） | 544×960 / 24fps / 39 帧 / 1.62s | 仅节点 70 输出，确认未跑质检与 1MP 分支 |
+| C2 远景 | `SW_FACE_FIX=true`，提示词直出，10 秒，不插帧 | 44m41s | median 72px < 80px → 1MP 档 | 1088×1904 / 24.01fps / 243 帧 / 10.12s / AAC | 实测脸宽 140.4–145.9px；全身远景构图保持，无糊脸 / 五官崩塌 / 棋盘伪影 |
+| E 全链 | `SW_FACE_FIX=true`，动作迁移 + 超分 + 插帧 + 原声，10 秒 | 47m39s | median 165px ≥ 110px → 平衡档 | 1088×1920 / 60.06fps / 594 帧 / 9.89s / AAC 44.1kHz stereo | 实测脸宽 311.8–363.2px；动作迁移、变装、超分、60fps 插帧、原声合流正常 |
+
+> 补充测试 C（5 秒、开关开启 + 超分 + 插帧）失败：SeedVR2 3 段×81 帧、RIFE 9 段×1.125s 均为约 10.125 秒固定循环，5 秒 / 124 帧素材在第三段切片越界，报 `Source duration: 5.199 ... Target duration: 3.3541667`。带超分/插帧请使用 10 秒标准时长（243 帧）。
+
+### 依赖与注意事项
+
+- 开启 `SW_FACE_FIX` 需安装 `ultralytics` 并在 `models/ultralytics/bbox/` 放置 `face_yolov8m.pt`；关闭时不依赖。
+- 开启后增加一次 39 帧质检小样开销；判定 1MP 档时 10 秒正片在 8GB 显存上耗时明显高于平衡档，日常近 / 中景可保持默认关闭。
+- 1MP 档需在提示词写清「超远景全身 / 镜头离人物约 5 米 / 人物占画面高度 70%–75% / 脸宽 4%–5% / 左右各留 1/5」，否则容易自行改成中近景。
+- 旧版 `SW_1MP` 手动开关已由 `SW_FACE_FIX` 自动分档取代，不再作为正式开关；如需回退请使用 v1.13 或归档的 v1.14。
+
+### 发版素材
+
+- 新增 `assets/examples/action_transfer_v116_far_demo.mp4`、`action_transfer_v116_far_faces.jpg`、`action_transfer_v116_far_poster.jpg`、`action_transfer_v116_balance_faces.jpg`。
+- 新增在线预览页 `docs/action-transfer-v116-far-preview.html`；README、`docs/action-transfer.md` 与 GitHub Release 均提供入口。
+
+---
+
+---
+
 ## [壁纸 v1.3] - 2026-12-26
 
 ### 版本定位
