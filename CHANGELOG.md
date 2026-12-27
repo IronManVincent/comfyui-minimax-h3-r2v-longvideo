@@ -4,6 +4,32 @@
 
 ---
 
+## [长视频导演台 v2.14.0] - 2026-12-27
+
+### 版本定位
+
+长视频导演台 **功能区按钮修复 + ComfyUI Nodes 2.0（Vue 节点）兼容 + 节点界面整理**：在不改变原有提示词直出、分镜编辑、配音/配乐与远景人脸修复能力的前提下，修复 Vue 节点模式下分镜编辑器找不到容器、点击「添加/删除分镜头」无响应的问题，并清理重复扩展路由。
+
+对应工作流：`workflows/minimax_h3_r2v_longvideo_v2.14.0.json`（50 节点 / 70 连线 / 6 分组；上一稳定版 v2.13.0 保留）。
+
+### 核心变化
+
+- **重构 `web/director_ui.js`（v2.14.0）**：适配 ComfyUI Nodes 2.0 Vue 节点，不再依赖 `.dom-widget` 父节点。通过 `nodeCreated` / `loadedGraphNode` 钩子加短时重试完成初始化，使用 `_editorInitialized` 标志确保按钮和节点内编辑器挂载成功后才标记完成。
+- **修复功能区按钮**：分镜编辑器改为节点内挂载，提供「➕ 添加分镜头」「➖ 删除最后一段」两个按钮；新增分镜默认空提示词、时长 3 秒、随机 seed、启用状态。移除「重置为 1 段」「加载五段模板」及五段硬编码模板。
+- **界面整理**：`shots_data` 改为隐藏字段并从节点控件区移除；分镜卡片使用暗色面板、数量徽章、时长/种子双列输入与聚焦蓝边；节点宽高按编辑器内容自适应，分镜较多时在编辑器内部滚动。
+- **清理重复扩展路由**：删除重复的 `web/js/director_ui.js`；将 `pyproject.toml` 项目名统一为 `comfyui-minimax-h3-r2v-longvideo`、版本号更新为 `2.14.0`，避免旧项目名产生第二条 `/extensions/comfyui-minimax-h3-longvideo/director_ui.js` 路由。
+
+### 本地验证（ComfyUI 0.50.0 / frontend 1.62.3 / Vue 节点启用）
+
+- 重启后 `/extensions` 仅保留 `/extensions/comfyui-minimax-h3-r2v-longvideo/director_ui.js` 一条扩展路由。
+- 新浏览器标签加载 v2.14 工作流：显示 4 张分镜卡与 2 个按钮；`global_prompt` 保留 275 字；核心 `LoadAudio` 显示 18 秒配乐预览。
+- 交互：点击添加后分镜 4→5→6，新卡默认空提示词、3 秒、随机 seed；编辑第 5 张为 4.2 秒并再次添加后值保留；点击删除最后一段后 6→5，已编辑分镜保留。浏览器测试使用临时副本，磁盘主工作流保持 4 个分镜未污染。
+- 最小功能回归（单镜 39 帧 / 1.625s，480×848，seed 2026122701；`SW_FACE_FIX=false`、`SW_HD=false`、`porcelain_prompt/grade=false`、配乐 `cinematic_chamber_18s.wav`）：成功输出带 AAC 音频的 MP4；冷启动含模型加载总耗时 366.09s（conditioning 149.9s / sampling 128.0s / decode 76.4s / 其余 2.3s），导演台输出 1 个分镜、39 帧、音频=有。
+
+> 本轮为单镜最小回归，覆盖按钮交互与默认 0.4MP 直出路径；未重跑多镜长链及 `SW_FACE_FIX=true` 的 1MP + SeedVR2 分支（该分支沿用 v2.13.0 已验证实现）。
+
+---
+
 ## [长视频导演台 v2.13.0] - 2026-12-27
 
 ### 版本定位

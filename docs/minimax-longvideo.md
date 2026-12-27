@@ -1,10 +1,12 @@
-# 长视频导演台 v2.13.0（当前工作流：`workflows/minimax_h3_r2v_longvideo_v2.13.0.json`）
+# 长视频导演台 v2.14.0（当前工作流：`workflows/minimax_h3_r2v_longvideo_v2.14.0.json`）
 
-> **v2.13.0 远景小脸修复 + 曝光修正**：`SW_FACE_FIX` 默认关闭；开启 `SW_FACE_FIX` 或 `SW_HD` 时导演台输出原生 1MP（32 对齐 **768×1344**，配合远景 `summary` 硬约束）→ SeedVR2 ×1.4167 → **1088×1904**；关闭时保持 0.4MP 480×848 原路径。导演台 `porcelain_prompt / porcelain_grade` 默认改为关闭，调色默认值降低冷白与自动提亮，解决画面偏亮偏白。
+> **v2.14.0 界面与兼容性迭代**：修复 ComfyUI Nodes 2.0（Vue 节点）下分镜编辑器挂载失败、功能区按钮无响应的问题；功能区只保留「➕ 添加分镜头」「➖ 删除最后一段」，移除重置与五段模板；清理重复扩展路由；分镜卡片暗色 UI 与节点尺寸自适应。默认仍为 `SW_FACE_FIX=false`、`SW_HD=false` 的 0.4MP 直出路径，不改变原有提示词直出与远景修复能力。
+>
+> **v2.13.0 远景小脸修复 + 曝光修正**（延续）：开启 `SW_FACE_FIX` 或 `SW_HD` 时导演台输出原生 1MP（32 对齐 **768×1344**，配合远景 `summary` 硬约束）→ SeedVR2 ×1.4167 → **1088×1904**；关闭时保持 0.4MP 480×848 原路径。`porcelain_prompt / porcelain_grade` 默认关闭。
 >
 > **门控口径**：`MiniMaxH3FaceTierGate` 使用 480×848 代理图保持阈值不变（<80px 强制 1MP）；开启修复时导演台已按 1MP 采样，SeedVR2 倍率自动切到 ×1.4167。
 >
-> ▶ **在线预览**：[v2.13.0 远景修复与曝光对比演示](https://ironmanvincent.github.io/comfyui-minimax-h3-r2v-longvideo/docs/longvideo-v213-preview.html)（OFF / ON 实测成片 + 第19帧对比图）。对比图：[`assets/examples/longvideo_v213_face_fix_compare.jpg`](../assets/examples/longvideo_v213_face_fix_compare.jpg)。
+> ▶ **上一稳定版在线预览**：[v2.13.0 远景修复与曝光对比演示](https://ironmanvincent.github.io/comfyui-minimax-h3-r2v-longvideo/docs/longvideo-v213-preview.html)（OFF / ON 实测成片 + 第19帧对比图）。对比图：[`assets/examples/longvideo_v213_face_fix_compare.jpg`](../assets/examples/longvideo_v213_face_fix_compare.jpg)。
 
 基于 ComfyUI 的 MiniMax-H3 参考生视频（Reference-to-Video）长视频工作流。项目提供两种实现方式：**导演台自定义节点**（动态增删分镜头，v2.0.0）与**多节点工作流**（固定 5 段标准人像写真，v2.1.0），集成 Larry Turbo 加速，在 RTX 5060 8GB 上可稳定生成带音频的长视频。
 
@@ -307,6 +309,25 @@ flowchart LR
     M --> N["输出 MP4"]
 ```
 
+### 分镜编辑界面与 Nodes 2.0 兼容（v2.14.0）
+
+- **适配 Vue 节点**：前端不再依赖 `.dom-widget` 父链，按 `node.editorContainer` → 节点 id 对应的 `.minimax-shot-editor` → 首个编辑器容器顺序查找；使用 `nodeCreated` / `loadedGraphNode` 钩子加 40×150ms 重试，确保按钮与编辑器挂载成功后才置 `_editorInitialized=true`。
+- **功能区**：只保留「➕ 添加分镜头」「➖ 删除最后一段」；新增分镜默认空提示词、时长 3 秒、随机 seed、`enabled=true`。不再提供重置为 1 段与五段模板。
+- **界面**：`shots_data` 为隐藏字段，不再出现在节点控件区；分镜卡片含编号、时长徽章、深色提示词框、时长/种子双列输入与聚焦蓝边；节点宽度最小 560，高度随分镜数量在 716–980 间自适应，分镜多时编辑器内部滚动。
+- **扩展路由**：删除重复的 `web/js/director_ui.js`；`pyproject.toml` 项目名统一为 `comfyui-minimax-h3-r2v-longvideo`，避免旧项目名重复注册第二条扩展路由。
+
+**v2.14.0 本地验证**（ComfyUI 0.50.0 / frontend 1.62.3 / Vue 节点启用）：
+
+| 项目 | 结果 |
+|---|---|
+| `/extensions` | 仅 1 条：`/extensions/comfyui-minimax-h3-r2v-longvideo/director_ui.js` |
+| 新标签加载 | 1 个编辑器、4 张分镜卡、2 个按钮；`global_prompt` 275 字；LoadAudio 18 秒配乐预览正常 |
+| 按钮交互 | 添加 4→5→6；新卡空提示词 / 3 秒 / 随机 seed；编辑第 5 张为 4.2 秒后保留；删除最后一段 6→5 |
+| 主工作流保护 | 交互在临时副本上进行；磁盘 v2.14 工作流仍为 4 个 4.8 秒分镜 |
+| 最小回归 | 单镜 39 帧 / 1.625s，480×848，seed 2026122701；冷启动总耗时 366.09s；输出 1 段、39 帧、带 AAC 配乐音轨 |
+
+> 最小回归关闭 `SW_FACE_FIX` / `SW_HD`，覆盖默认直出、配乐混音、硬切与输出链路；未重复执行多镜长链和 1MP + SeedVR2 分支，后者沿用 v2.13.0 实测结论。
+
 ### 远景小脸自动修复与高清分支（v2.13.0）
 
 ```mermaid
@@ -463,6 +484,15 @@ MiniMax-H3 的视频帧数必须符合 `17×k+5` 网格，导演台节点自动�
 ---
 
 ## 版本更新
+
+### v2.14.0（2026-12-27）
+
+**功能区按钮修复 + Nodes 2.0 兼容 + 界面整理**：不改变原有提示词直出与远景修复分支，修复 Vue 节点下分镜编辑器挂载失败的问题。
+
+- 重写 `web/director_ui.js`：容器查找不依赖 `.dom-widget`；`nodeCreated` / `loadedGraphNode` 钩子 + 40×150ms 重试；仅在按钮与编辑器创建完成后置初始化标志。
+- 功能区仅保留「➕ 添加分镜头」「➖ 删除最后一段」，移除重置与五段模板；新增分镜默认空提示词、3 秒、随机 seed。
+- `shots_data` 改为隐藏字段；分镜卡片暗色样式与节点尺寸自适应；删除重复 `web/js/director_ui.js`；`pyproject.toml` 项目名修正，消除重复扩展路由。
+- 本地验证：新标签 4 张分镜卡 / 2 个按钮，添加、编辑、删除与 `shots_data` 同步正常；单镜 39 帧 / 1.625s 最小回归成功，480×848，带 AAC 配乐，冷启动总耗时 366.09s。
 
 ### v2.13.0（2026-12-27）
 
