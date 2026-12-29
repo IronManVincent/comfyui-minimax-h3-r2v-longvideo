@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>人物参考图 · 锁五官换装换景 v1.0 · 原理、工作流设计与实测</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0f1218;
+      --panel: #171c26;
+      --panel-2: #1e2532;
+      --line: rgba(255, 255, 255, 0.09);
+      --text: #eef2f8;
+      --muted: #9aa7ba;
+      --accent: #7dd3fc;
+      --accent-2: #f0abfc;
+      --good: #86efac;
+      --warn: #fbbf24;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(125, 211, 252, 0.12), transparent 32rem),
+        radial-gradient(circle at 88% 12%, rgba(240, 171, 252, 0.1), transparent 30rem),
+        var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.65;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { width: min(1180px, calc(100% - 32px)); margin: 0 auto; padding: 36px 0 60px; }
+    header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 22px; }
+    h1 { margin: 0; font-size: clamp(26px, 4vw, 42px); letter-spacing: -0.02em; }
+    .subtitle { margin: 8px 0 0; color: var(--muted); font-size: 15px; max-width: 850px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 999px;
+      border: 1px solid rgba(134, 239, 172, 0.35); background: rgba(134, 239, 172, 0.1); color: var(--good);
+      font-size: 13px; white-space: nowrap;
+    }
+    .hero { border-radius: 18px; overflow: hidden; border: 1px solid var(--line); background: #0b0e14; box-shadow: 0 18px 52px rgba(0,0,0,0.32); }
+    .hero img { display: block; width: 100%; height: auto; }
+    .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; padding: 10px 16px; border-radius: 10px;
+      border: 1px solid var(--line); background: var(--panel-2); color: var(--text); font-size: 14px;
+    }
+    .btn.primary { border-color: rgba(125, 211, 252, 0.45); background: rgba(125, 211, 252, 0.14); color: var(--accent); }
+    .btn.good { border-color: rgba(134, 239, 172, 0.4); background: rgba(134, 239, 172, 0.12); color: var(--good); }
+    .facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
+    .fact { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+    .fact b { display: block; font-size: 19px; color: var(--text); }
+    .fact span { color: var(--muted); font-size: 12.5px; }
+    .section { margin-top: 26px; }
+    .section > h2 { margin: 0 0 6px; font-size: 22px; }
+    .section > .lead { margin: 0 0 14px; color: var(--muted); font-size: 14px; max-width: 980px; }
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.015)), var(--panel);
+      border: 1px solid var(--line); border-radius: 18px; padding: 18px; box-shadow: 0 16px 48px rgba(0,0,0,0.28);
+    }
+    .card h3 { margin: 0 0 10px; font-size: 17px; }
+    .card p { margin: 0 0 12px; color: var(--muted); font-size: 14px; }
+    .two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
+    .three-col { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .mini { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 15px 16px; }
+    .mini h3 { margin: 0 0 8px; font-size: 15px; }
+    .mini p, .mini ul { margin: 0; color: var(--muted); font-size: 13.5px; }
+    .mini ul { padding-left: 18px; }
+    .mini li + li { margin-top: 5px; }
+    .tag { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 12px; border: 1px solid var(--line); background: var(--panel-2); color: var(--muted); margin-bottom: 8px; }
+    .tag.good { color: var(--good); border-color: rgba(134, 239, 172, 0.35); background: rgba(134, 239, 172, 0.08); }
+    .tag.warn { color: var(--warn); border-color: rgba(251, 191, 36, 0.35); background: rgba(251, 191, 36, 0.08); }
+    img.figure { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }
+    .caption { color: var(--muted); font-size: 12.5px; margin: 9px 0 0; }
+    .figure-link { display: block; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 10px; }
+    th, td { padding: 9px 11px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; background: rgba(255,255,255,0.025); }
+    td:first-child { color: var(--text); font-weight: 600; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .bars { display: grid; gap: 10px; margin-top: 14px; }
+    .bar-row { display: grid; grid-template-columns: 210px 1fr 78px; gap: 10px; align-items: center; font-size: 13px; }
+    .bar-row .label { color: var(--muted); }
+    .bar-track { height: 12px; border-radius: 999px; background: rgba(255,255,255,0.06); overflow: hidden; }
+    .bar-track span { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, rgba(125,211,252,.75), rgba(240,171,252,.85)); }
+    .bar-row .val { text-align: right; font-variant-numeric: tabular-nums; color: var(--text); }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; align-items: start; margin-top: 16px; }
+    .card img.shot { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }
+    .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .pill { padding: 5px 10px; border-radius: 999px; background: var(--panel-2); border: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+    .callout { border-left: 3px solid var(--accent); padding: 10px 14px; background: rgba(125,211,252,0.07); border-radius: 0 10px 10px 0; color: var(--muted); font-size: 13.5px; margin-top: 12px; }
+    .callout b { color: var(--text); }
+    .callout.warn { border-left-color: var(--warn); background: rgba(251,191,36,0.07); }
+    ol.steps { margin: 8px 0 0; padding-left: 20px; color: var(--muted); font-size: 13.5px; }
+    ol.steps li + li { margin-top: 6px; }
+    code { color: #cfe3f7; background: rgba(255,255,255,0.06); padding: 1px 5px; border-radius: 5px; font-size: 0.92em; }
+    footer { margin-top: 30px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); padding-top: 16px; }
+    @media (max-width: 900px) {
+      .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .three-col { grid-template-columns: 1fr; }
+      .two-col, .grid { grid-template-columns: 1fr; }
+      .bar-row { grid-template-columns: 140px 1fr 66px; }
+      .wrap { padding-top: 24px; }
+    }
+    @media (max-width: 560px) {
+      .facts { grid-template-columns: 1fr; }
+      th, td { padding: 8px 7px; }
+      .bar-row { grid-template-columns: 1fr; gap: 4px; }
+      .bar-row .val { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>人物参考图 · 锁五官换装换景 v1.0</h1>
+        <p class="subtitle">Qwen-Image 2.1 · 只锁定五官样貌，发型可保留；服饰、妆容、配饰、场景、构图按任务重新设计。一次运行输出方案 A / 方案 B 两套造型，本地离线可跑。</p>
+      </div>
+      <span class="badge">● 双方案实测通过 · 仅用 ComfyUI 原生节点</span>
+    </header>
+
+    <div class="hero">
+      <img src="../assets/examples/character_ref_identity_swap/identity_swap_hero.jpg" alt="人物参考图 v1.0：原始身份参考图与换装后方案 A / 方案 B 并排对比">
+    </div>
+
+    <div class="links">
+      <a class="btn primary" href="character-ref-identity-swap-v10-preview.html">本页：原理与实测</a>
+      <a class="btn" href="character-ref-identity-swap.md">详细文档 Markdown</a>
+      <a class="btn good" href="https://github.com/IronManVincent/comfyui-minimax-h3-r2v-longvideo/blob/main/workflows/qwen_character_ref_identity_swap_v1.0.json">获取工作流 JSON</a>
+      <a class="btn" href="https://github.com/IronManVincent/comfyui-minimax-h3-r2v-longvideo/releases/tag/character-ref-identity-swap-v1.0">GitHub Release</a>
+    </div>
+
+    <div class="facts">
+      <div class="fact"><b>15 节点 / 20 连线 / 4 分组</b><span>13 个执行节点 + 2 张说明卡，结构校验通过</span></div>
+      <div class="fact"><b>只锁五官 · 双方案同出</b><span>同参考图、同画幅、同 seed，只对比服饰造型</span></div>
+      <div class="fact"><b>768×1344 PNG × 2</b><span>9:16 竖版 · 40 steps · CFG 1 · 无双超分依赖</span></div>
+      <div class="fact"><b>88.4–113.0s</b><span>RTX 5060 8GB 双路服务端实测（2 次）</span></div>
+    </div>
+
+    <!-- 01 -->
+    <section class="section">
+      <h2>01 · 项目定位与适用场景</h2>
+      <p class="lead">把「固定人物、按任务换装换妆换场景」做成一条本地可复用工作流：不必每次写临时脚本，也不靠在线换脸服务；输入一张身份参考图，两路并行输出可对比的人物参考图。</p>
+      <div class="three-col">
+        <div class="mini">
+          <span class="tag good">解决什么问题</span>
+          <h3>同一角色，造型全换</h3>
+          <p>只锁脸型、五官比例、眼型、鼻型、唇形与面部骨相；发型可保留或调整，服饰、妆容、配饰、背景、光线、构图与姿态都可按任务重写。</p>
+        </div>
+        <div class="mini">
+          <span class="tag">一次出两套</span>
+          <h3>方案 A / B 同条件对比</h3>
+          <p>两路共用参考图、画幅、模型与 seed，只改提示词与输出前缀；一次运行同时得到两套服饰造型，便于直接挑选。</p>
+        </div>
+        <div class="mini">
+          <span class="tag warn">不适用 / 注意</span>
+          <h3>不是 FaceID 或像素复刻</h3>
+          <p>参考条件生成依赖参考图质量与提示词；面部一致性需人工对比验收。参考图的 wink / 闭眼等表情不会硬锁，需在正向提示词写明所需表情。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="section">
+      <h2>02 · 工作原理：参考图进条件，双路并行采样</h2>
+      <p class="lead"><code>LoadImage #4</code> 的参考图同时送入两路 <code>TextEncodeQwenImage21</code> 的 <code>images.image_1</code>；两路提示词分别定义方案 A / B 的新造型，在两个 <code>KSampler</code> 中用相同 seed 采样，各自解码保存。</p>
+      <div class="card">
+        <img class="figure" src="../assets/examples/character_ref_identity_swap/identity_swap_v10_architecture.png" alt="人物参考图 v1.0 工作流总览架构图：模型与输入、方案 A 分支、方案 B 分支、双方案输出">
+        <p class="caption">工作流总览：共享模型底座与参考图 → 方案 A / B 两条独立提示词与采样链路 → 同 seed 双图输出。底部为三项关键设计取舍。</p>
+        <div class="three-col" style="margin-top:14px">
+          <div class="mini"><h3>① 只锁五官</h3><p>身份锚点句只约束脸型、五官比例、眼型、鼻型、唇形与面部骨相；美瞳 / 眉形 / 眼影 / 腮红 / 高光 / 唇妆与服饰配饰都放在可重设计区。</p></div>
+          <div class="mini"><h3>② 同 seed 双方案</h3><p>A / B 共享 <code>LoadImage #4</code>、<code>EmptyLatentImage #5</code>、模型 #1–#3 与 seed <code>2026122903</code>；两路独立采样，同时输出两套造型。</p></div>
+          <div class="mini"><h3>③ CFG=1 正向护栏</h3><p>CFG=1 时负向文本不参与引导，所有身份、造型、构图与禁止项约束都写进中文正向提示词；固定 seed 便于同条件复盘。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="section">
+      <h2>03 · 工作流设计与节点职责</h2>
+      <p class="lead">工作流按真实画布 4 个分组组织，节点编号与 JSON 一致；无开关、双路常开。顶部 2 个 <code>MarkdownNote</code> 是使用说明与质检卡，不参与执行。</p>
+      <div class="card">
+        <a class="figure-link" href="../assets/examples/character_ref_identity_swap/identity_swap_v10_workflow_map.png"><img class="figure" src="../assets/examples/character_ref_identity_swap/identity_swap_v10_workflow_map.png" alt="人物参考图 v1.0 分组与节点连线图：4 个分组、15 个节点、20 条按数据类型着色的连线"></a>
+        <p class="caption">按工作流 JSON 画布坐标等比绘制：4 个分组、15 个节点（含 2 张 MarkdownNote）、20 条连线（颜色区分数据类型）。</p>
+      </div>
+
+      <div class="two-col" style="margin-top:16px">
+        <div class="card">
+          <h3>4 个分组各自负责什么</h3>
+          <table>
+            <thead><tr><th>分组</th><th>节点</th><th>职责</th></tr></thead>
+            <tbody>
+              <tr><td>01 模型加载</td><td><code>UNETLoader</code> #1 / <code>CLIPLoader</code> #2 / <code>VAELoader</code> #3</td><td>加载 Qwen-Image 2.1 int8、Qwen3-VL 8B int8（type <code>qwen_image</code>）、Qwen2.1 VAE bf16</td></tr>
+              <tr><td>02 身份参考图与输出画幅</td><td><code>LoadImage</code> #4 / <code>EmptyLatentImage</code> #5</td><td>读取身份参考图；生成 768×1344 竖版 latent（batch 1）</td></tr>
+              <tr><td>03 方案 A 分支</td><td><code>TextEncodeQwenImage21</code> #7 → <code>KSampler</code> #9 → <code>VAEDecode</code> #11 → <code>SaveImage</code> #13</td><td>A 路提示词编码、40 步采样、解码与 PNG 输出</td></tr>
+              <tr><td>04 方案 B 分支</td><td><code>TextEncodeQwenImage21</code> #8 → <code>KSampler</code> #10 → <code>VAEDecode</code> #12 → <code>SaveImage</code> #14</td><td>B 路提示词编码、40 步采样、解码与 PNG 输出</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <h3>关键数据流</h3>
+          <table>
+            <thead><tr><th>数据</th><th>来源 → 去向</th></tr></thead>
+            <tbody>
+              <tr><td>MODEL</td><td><code>UNETLoader #1</code> → <code>KSampler #9 / #10</code></td></tr>
+              <tr><td>CLIP</td><td><code>CLIPLoader #2</code> → <code>TextEncodeQwenImage21 #7 / #8</code></td></tr>
+              <tr><td>VAE</td><td><code>VAELoader #3</code> → <code>#7 / #8 / #11 / #12</code></td></tr>
+              <tr><td>身份参考图</td><td><code>LoadImage #4</code> → <code>#7 / #8</code> 的 <code>images.image_1</code></td></tr>
+              <tr><td>LATENT</td><td><code>EmptyLatentImage #5</code> → <code>KSampler #9 / #10</code></td></tr>
+              <tr><td>条件</td><td><code>#7</code>（positive + negative）→ <code>#9</code>；<code>#8</code> → <code>#10</code></td></tr>
+              <tr><td>输出</td><td><code>#9</code> → <code>#11</code> → <code>#13</code>；<code>#10</code> → <code>#12</code> → <code>#14</code></td></tr>
+            </tbody>
+          </table>
+          <div class="callout"><b>为什么没有模式开关？</b>本工作流的定位是「一次出两套方案」，所以两路默认都执行；只想跑一路时，在 ComfyUI 中静音 / 移除另一路 <code>SaveImage</code> 即可让上游惰性跳过。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 -->
+    <section class="section">
+      <h2>04 · 关键参数与提示词写法</h2>
+      <p class="lead">默认值全部写入工作流 JSON；换主题时主要改两段中文提示词，按需要改参考图、seed 与输出前缀。</p>
+      <div class="card">
+        <table>
+          <thead><tr><th>项</th><th>v1.0 值</th><th>说明</th></tr></thead>
+          <tbody>
+            <tr><td>UNET</td><td><code>qwen_image_2.1_int8_convrot.safetensors</code></td><td>Qwen-Image 2.1 主模型，int8 量化适配 8GB 显存</td></tr>
+            <tr><td>CLIP / 视觉编码器</td><td><code>qwen3vl_8b_int8_convrot.safetensors</code>（type <code>qwen_image</code>）</td><td>同时处理中文提示词与参考图多模态条件</td></tr>
+            <tr><td>VAE</td><td><code>qwen_image_2.1_vae_bf16.safetensors</code></td><td>与 Qwen-Image 2.1 匹配的 bf16 解码器</td></tr>
+            <tr><td>输出画幅</td><td><b>768×1344</b>（9:16，约 1.03MP）</td><td>竖版人物参考图，五官细节与耗时平衡</td></tr>
+            <tr><td>采样</td><td>40 steps · CFG 1.0 · <code>euler</code> / <code>simple</code> · denoise 1.0</td><td>与 Qwen-Image 2.1 推荐设置一致</td></tr>
+            <tr><td>Seed</td><td><code>2026122903</code>（A / B 共用）</td><td>同起点对比两套造型；可分别修改为不同 seed</td></tr>
+            <tr><td>条件分辨率</td><td><code>resolution=1024</code></td><td><code>TextEncodeQwenImage21</code> 默认编码分辨率</td></tr>
+            <tr><td>参考图默认名</td><td><code>identity_ref.png</code></td><td>放入 ComfyUI <code>input/</code>，或改成自己的文件名</td></tr>
+            <tr><td>输出前缀</td><td><code>character_refs/identity_swap_A</code> / <code>_B</code></td><td>运行后到 <code>output/character_refs/</code> 查看</td></tr>
+          </tbody>
+        </table>
+        <div class="callout"><b>CFG=1 的副作用：</b>负向文本框仅作记录 / 对照，CFG=1 时实际不参与引导。身份锚点、造型替换、画幅构图与「无文字 / 水印 / 塑料皮肤」等护栏都要写进中文正向提示词。</div>
+        <div class="callout"><b>提示词六段式：</b>① 身份锚点（脸型 / 五官比例 / 眼型 / 鼻型 / 唇形 / 骨相，不换脸）→ ② 可替换范围（发型可调，服饰 / 妆容 / 配饰 / 场景 / 构图全部重新设计）→ ③ 画幅与景别 → ④ 服饰配饰细节 → ⑤ 妆容与肌肤质感 → ⑥ 场景光线镜头 + 正向护栏。</div>
+      </div>
+    </section>
+
+    <!-- 05 -->
+    <section class="section">
+      <h2>05 · 实测性能与质量指标</h2>
+      <p class="lead">测试时间 2026-12-29；环境 RTX 5060 8GB（8151 MiB，驱动 621.47）/ ComfyUI 0.50.0 / Python 3.12.10 / PyTorch 2.9.1+cu130 / 16GB 内存。耗时统一为 ComfyUI 服务端执行时间（<code>execution_start → execution_success</code>），模型命中缓存，属热启动口径。</p>
+      <div class="card">
+        <h3>服务端实测耗时（双路合计）</h3>
+        <div class="bars">
+          <div class="bar-row"><span class="label">正式测试 #1（768×1344 / 40 步）</span><div class="bar-track"><span style="width:78.2%"></span></div><span class="val">88.4s</span></div>
+          <div class="bar-row"><span class="label">正式测试 #2（最终提示词复测）</span><div class="bar-track"><span style="width:100%"></span></div><span class="val">113.0s</span></div>
+        </div>
+        <table>
+          <thead><tr><th>测试</th><th>参数</th><th class="num">服务端耗时</th><th>输出</th><th>结果</th></tr></thead>
+          <tbody>
+            <tr><td>正式测试 #1</td><td>768×1344 / 40 steps / CFG 1 / seed 2026122903 / 双路</td><td class="num">88.4s</td><td>A / B 各 1 张 768×1344 PNG</td><td>成功；两路输出齐全</td></tr>
+            <tr><td>正式测试 #2（最终提示词复测）</td><td>同上</td><td class="num">113.0s</td><td>A / B 各 1 张 768×1344 PNG</td><td>成功；两路输出齐全</td></tr>
+            <tr><td>结构校验</td><td>15 节点 / 20 连线 / 4 分组 / 2 MarkdownNote</td><td class="num">—</td><td>—</td><td>无悬空连线；节点类型与模型文件解析正常</td></tr>
+          </tbody>
+        </table>
+        <p class="caption">口径说明：早期 384×672 / 4 步测试仅用于图结构冒烟，输出已清理，不计入正式性能与质量结论。</p>
+      </div>
+
+      <div class="two-col" style="margin-top:16px">
+        <div class="card">
+          <h3>产出文件与画面指标</h3>
+          <table>
+            <thead><tr><th>产出</th><th>尺寸 / 大小</th><th>灰度均值 / p1 / p99</th><th>高光裁切</th></tr></thead>
+            <tbody>
+              <tr><td>原始身份参考图</td><td>720×1280 · 1.08 MB</td><td>75.5 / 10 / 251</td><td>0.74%</td></tr>
+              <tr><td>方案 A</td><td>768×1344 · 1.67 MB</td><td>193.1 / 10 / 250</td><td>0.07%</td></tr>
+              <tr><td>方案 B</td><td>768×1344 · 1.58 MB</td><td>199.7 / 10 / 250</td><td>0.08%</td></tr>
+            </tbody>
+          </table>
+          <p class="caption">灰度指标基于 8-bit 直方图；高光裁切 = 灰度 ≥254 的像素占比，仅用于说明曝光与高光控制，不等同于美学评分。</p>
+        </div>
+        <div class="card">
+          <h3>身份与造型质检</h3>
+          <ul style="margin:8px 0 0; padding-left:20px; color:var(--muted); font-size:13.5px; line-height:1.7">
+            <li><b style="color:var(--text)">五官一致性（人工目检）</b>：A / B 两路在脸型、眉眼间距、眼型、鼻梁鼻头、唇形与整体辨识度上与原参考图一致；未见明显换脸、五官错位或塑料假脸。</li>
+            <li><b style="color:var(--text)">表情差异</b>：原图为单眼 wink；默认提示词要求「双眼直视镜头、羞涩甜美微笑」，因此 A / B 为睁眼状态，属于提示词预期的表情变化而非五官变化。</li>
+            <li><b style="color:var(--text)">造型替换</b>：学院短上衣 / 百褶裙 / 过膝袜 / 白球鞋与深灰棚拍 → 两套针织裙造型与奶油粉白梦境舞台；补齐美瞳、猫眼线、卧蚕 / 鼻梁 / 鼻尖高光、腮红与水光唇。</li>
+            <li><b style="color:var(--text)">构图与画面</b>：768×1344 臀部以上近景，头顶与两侧留白收紧；头顶与双肩未误裁；未见文字、Logo、水印或明显多余手指。</li>
+            <li><b style="color:var(--warn)">测试范围</b>：1 张身份参考图 × 2 套提示词 × 2 次独立运行；未做多身份 / 多角度泛化测试，也未计算自动人脸相似度分数，其他参考图仍需人工逐张验收。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 -->
+    <section class="section">
+      <h2>06 · 成果展示：原始参考图 → 换装后</h2>
+      <p class="lead">下方为本次正式实测的两张产出；点击图片可查看原图 JPG。两套方案共享同一身份参考图与 seed，仅在提示词描述的服饰造型上不同。</p>
+      <div class="grid">
+        <div class="card">
+          <h3>方案 A · 毛绒披肩 + 蜜桃粉针织裙</h3>
+          <a href="../assets/examples/character_ref_identity_swap/identity_swap_A.jpg"><img class="shot" src="../assets/examples/character_ref_identity_swap/identity_swap_A.jpg" alt="方案 A：奶白毛绒短披肩 + 蜜桃粉竖罗纹针织裙"></a>
+          <div class="meta"><span class="pill">768×1344</span><span class="pill">灰度均值 193.1</span><span class="pill">高光裁切 0.07%</span></div>
+        </div>
+        <div class="card">
+          <h3>方案 B · 奶白针织裙 + 樱花粉泡泡袖</h3>
+          <a href="../assets/examples/character_ref_identity_swap/identity_swap_B.jpg"><img class="shot" src="../assets/examples/character_ref_identity_swap/identity_swap_B.jpg" alt="方案 B：奶白竖罗纹针织裙 + 樱花粉泡泡短袖"></a>
+          <div class="meta"><span class="pill">768×1344</span><span class="pill">灰度均值 199.7</span><span class="pill">高光裁切 0.08%</span></div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <h3>脸部近景对比：同一张脸，不同妆容</h3>
+        <a class="figure-link" href="../assets/examples/character_ref_identity_swap/identity_swap_face_compare.jpg"><img class="figure" src="../assets/examples/character_ref_identity_swap/identity_swap_face_compare.jpg" alt="身份一致性脸部近景对比：原参考图 wink 表情与方案 A / B 睁眼妆面对比"></a>
+        <p class="caption">原图五官骨相 / 眼型 / 鼻型 / 唇形保持；原图为单眼 wink，方案 A / B 按提示词改为双眼直视镜头，美瞳、眉形、眼影、腮红、高光与唇妆重新设计。</p>
+      </div>
+    </section>
+
+    <!-- 07 -->
+    <section class="section">
+      <h2>07 · 怎么跑</h2>
+      <div class="two-col">
+        <div class="card">
+          <h3>准备</h3>
+          <ol class="steps">
+            <li>ComfyUI ≥ 0.50.0，确保包含原生 <code>TextEncodeQwenImage21</code> 节点。</li>
+            <li>放置模型：<code>models/diffusion_models/qwen_image_2.1_int8_convrot.safetensors</code>、<code>models/text_encoders/qwen3vl_8b_int8_convrot.safetensors</code>、<code>models/vae/qwen_image_2.1_vae_bf16.safetensors</code>。</li>
+            <li>把清晰正面人物参考图复制为 <code>ComfyUI/input/identity_ref.png</code>（或运行后在 <code>LoadImage #4</code> 选择自己的图片）。</li>
+            <li>无需额外自定义节点或云端 API。</li>
+          </ol>
+        </div>
+        <div class="card">
+          <h3>运行</h3>
+          <ol class="steps">
+            <li>把工作流 JSON 拖入 ComfyUI 画布，或在 <code>user/default/workflows/</code> 中打开。</li>
+            <li>编辑 <code>#7</code>（方案 A）与 <code>#8</code>（方案 B）中文提示词，保留开头五官锚点句。</li>
+            <li>需要改画幅时修改 <code>EmptyLatentImage #5</code> 宽高；需要多样姿势时可分别改 seed。</li>
+            <li>点击运行，在 <code>output/character_refs/</code> 查看 A / B；正式任务建议修改 <code>save filename_prefix</code> 归档到任务目录。</li>
+            <li>按 5.3 清单逐张验收：五官一致性、造型替换、构图、肤质与画面洁净度。</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 -->
+    <section class="section">
+      <h2>08 · 已知限制</h2>
+      <div class="card">
+        <div class="three-col">
+          <div class="mini">
+            <span class="tag warn">身份一致性</span>
+            <h3>不是 FaceID</h3>
+            <p>属于 Qwen-Image 2.1 参考条件生成；清晰、正面、无遮挡、脸部占比足够的参考图更稳。极端角度、遮挡或低清参考图一致性会下降，必须人工验收。</p>
+          </div>
+          <div class="mini">
+            <span class="tag warn">表情与构图</span>
+            <h3>不会硬锁表情</h3>
+            <p>参考图的 wink、闭眼、遮挡等表情不保证继承；同 seed 在修改提示词后会改变采样轨迹，构图与背景可能有差异。需要特定表情请在正向提示词写清。</p>
+          </div>
+          <div class="mini">
+            <span class="tag warn">分辨率与 CFG</span>
+            <h3>原生 768×1344</h3>
+            <p>未内置 4K 超分；CFG=1 时负向文本不参与引导，护栏要写进正向提示词。需要更高分辨率可在后段自行接超分链路并重新验收。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>Qwen-Image 2.1 人物参考图 · 锁五官换装换景 · 双方案 v1.0 · 2026-12-29 · <a href="character-ref-identity-swap.md">详细文档</a> · <a href="https://github.com/IronManVincent/comfyui-minimax-h3-r2v-longvideo">项目仓库</a></p>
+    </footer>
+  </div>
+</body>
+</html>
