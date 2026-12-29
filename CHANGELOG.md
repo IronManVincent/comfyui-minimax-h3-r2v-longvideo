@@ -4,6 +4,44 @@
 
 ---
 
+## [人物参考图 · 锁五官换装换景 v1.0] - 2026-12-29
+
+### 版本定位
+
+人物参考图工作流首个正式版：基于本地 Qwen-Image 2.1 参考条件生成，输入一张人物身份参考图，只锁定脸型、五官比例、眼型、鼻型、唇形与面部骨相；发型可适当保留，服饰、妆容（美瞳 / 眉形 / 眼影 / 腮红 / 高光 / 唇妆）、配饰、场景、光线与构图全部按任务重新设计。方案 A / B 共用参考图、画幅与 seed，一次运行同时输出两套 768×1344 造型。
+
+对应工作流：`workflows/qwen_character_ref_identity_swap_v1.0.json`（15 节点 / 20 连线 / 4 分组；13 个执行节点 + 2 张 MarkdownNote；仅使用 ComfyUI 原生节点）。
+
+### 核心变化
+
+- **锁五官不锁造型**：提示词以参考图为唯一五官身份锚点，只约束脸型、五官比例、眼型、鼻型、唇形与面部骨相；发型可保留或调整，美瞳、眉形、眼影、腮红、高光、唇妆、服饰、配饰、背景与构图全部可重新设计。
+- **双方案同 seed 并行**：方案 A（奶白毛绒短披肩 + 蜜桃粉竖罗纹针织裙）与方案 B（奶白竖罗纹针织裙 + 樱花粉泡泡袖）共用 `LoadImage #4`、`EmptyLatentImage #5`、模型与 seed `2026122903`，两路独立采样，一次输出两套造型供对比。
+- **原生双路结构**：`LoadImage #4 → TextEncodeQwenImage21 #7/#8 → KSampler #9/#10 → VAEDecode #11/#12 → SaveImage #13/#14`；4 分组 / 15 节点 / 20 连线；默认参考图 `identity_ref.png`，输出前缀 `character_refs/identity_swap_A` / `_B`。
+- **采样与画幅**：768×1344 竖版（9:16），40 steps，CFG 1.0，`euler` / `simple`，denoise 1.0；CFG=1 时负向文本不参与引导，身份 / 造型 / 构图与禁止项约束写入中文正向提示词。
+- **验证工具增强**：`tools/validate_workflow.py` 新增支持 `COMFY_AUTOGROW_V3` 动态输入（如 `images.image_1`）与前端 `MarkdownNote` 节点，工作流结构校验 0 项问题。
+
+### 本地实测（RTX 5060 8GB，热启动，服务端执行耗时）
+
+| 测试 | 参数 | 耗时 | 输出 | 结果 |
+|---|---|---:|---|---|
+| 正式测试 #1 | 768×1344 / 40 steps / CFG 1 / seed 2026122903 / 双路 | 88.4s | A/B 各 1 张 768×1344 PNG | 成功；两路输出齐全 |
+| 正式测试 #2（最终提示词复测） | 同上 | 113.0s | A/B 各 1 张 768×1344 PNG | 成功；两路输出齐全 |
+| 结构校验 | 15 节点 / 20 连线 / 4 分组 | — | — | 0 项问题 |
+
+- **画面指标**：原始参考图 720×1280（灰度均值 75.5 / 高光裁切 0.74%）；方案 A 768×1344（mean 193.1 / 高光裁切 0.07%）；方案 B 768×1344（mean 199.7 / 高光裁切 0.08%）。
+- **人工目检**：两路在脸型、眉眼间距、眼型、鼻梁鼻头、唇形与整体辨识度上与原参考图一致；未见明显换脸、五官错位、塑料假脸、文字、Logo、水印或明显多余手指。原图 wink 表情按提示词改为双眼直视镜头甜笑，属于表情重设计而非五官变化。
+- **测试边界**：1 张身份参考图 × 2 套提示词 × 2 次独立运行；未做多身份 / 多角度泛化测试，未计算自动 FaceID 相似度分数。
+
+### 文档与发版素材
+
+- **详细文档**：[docs/character-ref-identity-swap.md](docs/character-ref-identity-swap.md) —— 定位与适用场景、锁五官原理、4 分组 / 15 节点职责、双路数据流、参数与提示词结构、安装步骤、实测数据与限制。
+- **在线预览页**：[v1.0 原理、工作流设计与实测](https://ironmanvincent.github.io/comfyui-minimax-h3-r2v-longvideo/docs/character-ref-identity-swap-v10-preview.html) —— 首屏原始参考图与换装后 A/B 对比、架构图、分组节点连线图、性能质量指标、成果展示、运行步骤与限制。
+- **发版素材**：`assets/examples/character_ref_identity_swap/`（`original_identity_ref.jpg`、`identity_swap_A.jpg`、`identity_swap_B.jpg`、`identity_swap_hero.jpg`、`identity_swap_face_compare.jpg`、`identity_swap_v10_architecture.png`、`identity_swap_v10_workflow_map.png`）；生成脚本 `tools/build_identity_swap_v10_assets.py`。
+- **示例文档**：[docs/examples.md](docs/examples.md) 新增「七、人物参考图示例（v1.0）」章节。
+- **GitHub Release**：`character-ref-identity-swap-v1.0`；提交 `2f5349b`。
+
+---
+
 ## [人物资产四视图 v0.3] - 2026-12-28
 
 ### 版本定位
