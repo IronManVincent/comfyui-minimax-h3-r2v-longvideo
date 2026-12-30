@@ -26,23 +26,23 @@
 - **动态分段**：后期按基片实际帧数计算 SeedVR2 `ceil(帧数/81)` 段与 RIFE `ceil(帧数/39)` 段，末段时长自动收窄；自动按基片尺寸选择 ×2.0（1088×1920）或 ×1.4167（1088×1904）。
 - **原路径直读**：`VHS_LoadVideoPath` 读取基片绝对路径，不复制、不改名、不产生中间副本；最终成片输出到 `output/action_transfer/final/`。
 - **循环缓存**：两个 `StartLoop` 开启 `cache_iterations=true`，迭代索引与切片仍按段变化，重复运行同一输入时可复用未变化节点结果。
-- **默认参考图统一为奶猫桃桃**：`ComfyUI/input/dance_catgirl_ref_look5b.png` 直接重命名为 `ComfyUI/input/奶猫桃桃.png`（不复制）；动作迁移 v1.20 `LoadImage #3` 与长视频开发版 `v2.16.0` `LoadImage #7` 默认值同步更新。
+- **参考图输入**：动作迁移 v1.20 `LoadImage #3` 与长视频 v2.16.0 `LoadImage #7` 保持用户自选；仓库不分发参考原图，使用前选择自己的 768×1344 竖版人像图。
 - **文档排版**：README 功能总览改为一行一个工作流（左图右文大图）并在顶部按「在线预览 / 工作流文件」分类表格化；动作迁移文档改为图文速览（成片、架构图、动态分段图、实测摘要、开关速查、关键演示）+ 折叠完整技术参考，原有固定章节保留；补充文档排版约定。
 - **校验器兼容**：`tools/validate_workflow.py` 适配当前 ComfyUI 动态输入、带空格节点名、原生子图 GUID 与 `widgets_values_named`，增加连线双向一致性校验。
 
-### 本地实测（RTX 5060 8GB，服务端执行耗时）
+### 实测（RTX 5060 8GB，服务端执行耗时）
 
 | 测试 | 输入 / 参数 | 耗时 | 输出 | 结果 |
 |---|---|---:|---|---|
 | 三套结构校验 | `validate_workflow.py` | — | 3 套工作流 | 0 项问题 |
-| 后期短片段冒烟 | v7 基片前 48 帧（`frame_load_cap=48`） | 225.27s | 1088×1920 / 60fps / 117 帧 / 1.947s | 成功；临时输出已清理 |
-| 后期完整回归 | v7 基片原路径 311 帧 | 1473s（24m33s） | 1088×1920 / 60fps / 765 帧 / 12.741s / H.264+AAC | 成功；与已验收 v7 成片 SSIM 0.9874，原声相关性 0.9979 |
+| 后期短片段冒烟 | 311 帧基片前 48 帧（`frame_load_cap=48`） | 225.27s | 1088×1920 / 60fps / 117 帧 / 1.947s | 成功；临时输出已清理 |
+| 后期完整回归 | 311 帧基片原路径 | 1473s（24m33s） | 1088×1920 / 60fps / 765 帧 / 12.741s / H.264+AAC | 成功；与已验收 311 帧参考成片 SSIM 0.9874，原声相关性 0.9979 |
 
 ### 注意事项
 
-- 三套工作流均通过 `tools/validate_workflow.py` 结构校验（0 FAIL / 0 WARN）并在本地 ComfyUI 页面加载无缺失节点；按要求未重跑 v7 基片 H3 全流程，基片版与全链路版未单独跑 GPU 全流程。
+- 三套工作流均通过 `tools/validate_workflow.py` 结构校验（0 FAIL / 0 WARN）并在 ComfyUI 页面加载无缺失节点；本次发版未重跑基片 H3 全流程，基片版与全链路版未单独跑 GPU 全流程。
 - 后期工作流按 24fps 基片设计；RIFE 末段帧数存在小幅边界偏差（311 帧基片输出 765 帧，而非理论 777/778 帧）。
-- 版本归档：根目录保留 v1.20 三件套、本地验收回退版 v1.19 与正式稳定版 v1.16；v1.17 / v1.18 移入 `workflows/archive/`。长视频 v2.14.0 同步归档，根目录保留 v2.16.0（当前）与 v2.15.0（上一稳定版）。
+- 版本归档：根目录保留 v1.20 三件套、回退版 v1.19 与正式稳定版 v1.16；v1.17 / v1.18 移入 `workflows/archive/`。长视频 v2.14.0 同步归档，根目录保留 v2.16.0（当前）与 v2.15.0（上一稳定版）。
 - 发布素材：`docs/action-transfer-v1.20-preview.html`、`assets/examples/action_transfer_v120_demo.mp4`、`_poster.jpg`、`_frames.jpg`、`_frames_wide.jpg`；GitHub Release：`action-transfer-v1.20`。
 
 ---
@@ -63,7 +63,7 @@
 - **采样与画幅**：768×1344 竖版（9:16），40 steps，CFG 1.0，`euler` / `simple`，denoise 1.0；CFG=1 时负向文本不参与引导，身份 / 造型 / 构图与禁止项约束写入中文正向提示词。
 - **验证工具增强**：`tools/validate_workflow.py` 新增支持 `COMFY_AUTOGROW_V3` 动态输入（如 `images.image_1`）与前端 `MarkdownNote` 节点，工作流结构校验 0 项问题。
 
-### 本地实测（RTX 5060 8GB，热启动，服务端执行耗时）
+### 实测（RTX 5060 8GB，热启动，服务端执行耗时）
 
 | 测试 | 参数 | 耗时 | 输出 | 结果 |
 |---|---|---:|---|---|
@@ -104,7 +104,7 @@
 
 - 本地重启 ComfyUI 后 `/api/object_info` 已注册 `MiniMaxH3GlobalPrompt`、`MiniMaxH3ShotList`；通过 API 连接 `PreviewAny` 实际执行成功（`prompt_id=726cabbe-42a4-42ce-9654-67b3adec6230`）。
 - 结构校验：v2.16 节点类型全部可解析、无重复输入槽、无悬空连线、6 个分组无重叠；v2.14/v2.15 重复输入槽已清理；v2.14/v2.15/v2.16 的 `link 767`（`output_megapixels`）槽位修正为 node 10 slot 15。
-- 本地页面加载：豆包内置浏览器加载 v2.16.0 工作流成功，无缺失节点弹窗，默认参考图显示 `奶猫桃桃.png`；验证边界：本版为结构/画布迭代，仅做结构校验与页面加载验证，未重跑 H3 长视频 GPU 生成，成片质量以 v2.15.0 实测为准。
+- 页面加载：ComfyUI 页面加载 v2.16.0 工作流成功，无缺失节点弹窗，参考图输入节点显示正常；验证边界：本版为结构/画布迭代，仅做结构校验与页面加载验证，未重跑 H3 长视频 GPU 生成，成片质量以 v2.15.0 实测为准。
 - 发布素材：`docs/longvideo-v216-preview.html`、`assets/examples/longvideo_v216_canvas.jpg`；GitHub Release：`longvideo-v2.16.0`。
 
 ---
@@ -166,7 +166,7 @@
 - **v0.3 新参考图**：24 岁成年东亚女性、港风红唇妆、深棕大波浪、祖母绿真丝缎面深 V 吊带修身短裙、金色流苏耳坠 / 项链 / 手链、黑色尖头细高跟；暖调法式奢华会客厅（胡桃木护墙板、金色壁灯、焦糖皮沙发、大理石与地毯、蓝调黄昏窗景）。
 - **输出与命前缀**：`CharacterAsset_Qwen21_v0.3_4K`；默认参考图文件 `character_asset_ref_scene_02.png`。
 
-### 本地实测（RTX 5060 8GB，服务端执行耗时）
+### 实测（RTX 5060 8GB，服务端执行耗时）
 
 | 测试 | 耗时 | 输出 | 结果 |
 |---|---:|---|---|
@@ -187,7 +187,7 @@
 - **新增 / 刷新示意图与封面**：`assets/examples/character_asset/character_asset_v03_architecture.png`（工作流总览架构图）、`character_asset_v03_workflow_map.png`（按真实画布坐标绘制的 5 分组节点连线图）、`character_asset_v03_hero.jpg`（封面耗时刷新为服务端 251.7s / 317.0s）；生成脚本 `tools/build_character_asset_v03_diagrams.py` 直接读取工作流 JSON，`tools/build_character_asset_v03_hero.py` 读取两张 16:9 成品预览。
 - **预览素材**：`assets/examples/character_asset/`（hero、文生 4K、参考图 4K、新参考图、参考图升级对比、4K 面部细节、架构图、分组连线图）。
 - **GitHub Release**：`character-asset-v0.3`
-- **说明**：本轮仅重写文档与配套图形素材，工作流 JSON 与 tag 未变（tag 仍指向原 v0.3 提交）；本地历史版本 v0.1 / v0.2 保留在同目录。
+- **说明**：本轮仅重写文档与配套图形素材，工作流 JSON 与 tag 未变（tag 仍指向原 v0.3 提交）；历史版本 v0.1 / v0.2 未随仓库发布。
 
 ---
 
@@ -206,7 +206,7 @@
 - **提示词正向约束**：工作流全局与示例分镜提示词追加“背景光照均匀稳定，窗景与窗帘低对比柔和虚化，整段画面亮度平稳。”等正向描述，不使用“无闪烁/无频闪”等可能被 CFG=1 反向放大的负向词。
 - **输出与版本**：`pyproject.toml` 与 VHS 输出前缀更新为 `2.15.0`。
 
-### 本地实测（RTX 5060 8GB，单镜 39 帧 / 1.625s / 480×848 / 24fps，seed 2026122701）
+### 实测（RTX 5060 8GB，单镜 39 帧 / 1.625s / 480×848 / 24fps，seed 2026122701）
 
 | 指标 | v2.14.0 基线 | v2.15.0 实测 | v2.14 同底片受控 A/B（去闪烁 ON） |
 |---|---:|---:|---:|
@@ -271,7 +271,7 @@
 - **曝光与肤色修正**：`porcelain_prompt`、`porcelain_grade` 默认改为 `False`；`PORCELAIN_SKIN_PROMPT` 改为自然健康肤色、保留红润血色、不过曝发白；`ceramic_grade_video_frames` 默认降低冷白/提亮（`wb_r=0.97, wb_b=1.06, exposure_ev=0.0, glow_strength=0.0`），自动曝光改为按镜头亮度补偿，高调镜头不再继续提亮。
 - **输出命名**：VHS 输出前缀更新为 `MiniMax_H3_LongVideo_v2.13.0`。
 
-### 本地实测（RTX 5060 8GB / 16GB，单镜 39 帧 / 1.625s，seed 2026122701，最小链路不插帧）
+### 实测（RTX 5060 8GB / 16GB，单镜 39 帧 / 1.625s，seed 2026122701，最小链路不插帧）
 
 | 项目 | 草稿版 ON（问题版） | v2.13 OFF 远景 | v2.13 ON 远景 |
 |---|---:|---:|---:|
@@ -316,7 +316,7 @@
 - **说明与布局同步**：7 个分区不变；说明区、参数速查、循环说明同步 v1.16；节点 70 输出前缀更新为 `video/MiniMax_H3_ActionTransfer_v1.16`；参考图与参考视频节点默认留空。
 - **版本整理**：v1.14 手动 `SW_1MP` 过渡版移入 `workflows/archive/`；根目录保留 v1.16 当前版、v1.13 与 v1.11 回退版。
 
-### 本地实测（RTX 5060 8GB / 16GB 内存）
+### 实测（RTX 5060 8GB / 16GB 内存）
 
 | 测试 | 开关与模式 | 总耗时 | 门控结果 | 输出规格 | 结论 |
 |---|---|---|---|---|---|
@@ -485,7 +485,7 @@
 - 输出前缀：`video/MiniMax_H3_ActionTransfer_v1.13`。
 - LoRA 保持 `MiniMaxH3TurboLoRA` + `minimax_h3_turbo_v4_step600_ema.safetensors`（strength 1.0）。
 
-### 本地实测（RTX 5060 8GB / 16GB 内存 / 243 帧 / 10 秒）
+### 实测（RTX 5060 8GB / 16GB 内存 / 243 帧 / 10 秒）
 
 - 全链总耗时 **41m28s**（约 00:21:13—01:02:17）：自动深度白模约 2m；H3 一采及解码约 20m08s（其中采样 16m06s）；SeedVR2 3 段超分 15m25s；304 释放模型后 RIFE 9 段补帧 2m36s。
 - 输出规格：**1088×1920 / 60fps / 594 帧 / 9.890998s / AAC / 15.32MB**。

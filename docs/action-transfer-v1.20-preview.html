@@ -97,7 +97,7 @@
 
     <div class="grid">
       <section class="card">
-        <h2>基片超分插帧回归成片（v7 基片原路径）</h2>
+        <h2>基片超分插帧回归成片（311 帧基片原路径）</h2>
         <div class="video-shell">
           <video controls playsinline preload="metadata" poster="../assets/examples/action_transfer_v120_poster.jpg">
             <source src="../assets/examples/action_transfer_v120_demo.mp4" type="video/mp4">
@@ -109,7 +109,7 @@
           <span class="pill">H.264 + AAC 立体声</span>
           <span class="pill">1473s（24m33s）</span>
         </div>
-        <p class="caption">v7 基片（311 帧）原路径直接读取；与已验收 v7 成片对比：同为 765 帧 / 12.741s，画面 SSIM 0.9874，原声相关系数 0.9979。</p>
+        <p class="caption">311 帧基片原路径直接读取；与已验收 311 帧参考成片对比：同为 765 帧 / 12.741s，画面 SSIM 0.9874，原声相关系数 0.9979。</p>
       </section>
 
       <section class="card">
@@ -165,22 +165,22 @@
     <section class="card full">
       <h2>成片 1fps 联系表（12 帧）</h2>
       <img class="shot" src="../assets/examples/action_transfer_v120_frames.jpg" alt="动作迁移 v1.20 成片 1fps 联系表">
-      <p class="caption">画面连续，无花屏、断帧或拼接重影；手部动作、表情与镜头衔接与已验收 v7 成片保持一致。</p>
+      <p class="caption">画面连续，无花屏、断帧或拼接重影；手部动作、表情与镜头衔接与已验收 311 帧参考成片保持一致。</p>
     </section>
 
     <section class="card full">
-      <h2>本地回归测试摘要</h2>
+      <h2>回归测试摘要</h2>
       <table>
         <thead>
           <tr><th>测试</th><th>输入 / 参数</th><th>耗时</th><th>输出</th><th>结论</th></tr>
         </thead>
         <tbody>
           <tr><td>三套结构校验</td><td><code>validate_workflow.py</code></td><td>—</td><td>base / post / full</td><td>0 项问题；ComfyUI UI 加载正常</td></tr>
-          <tr><td>短片段冒烟</td><td>v7 基片前 48 帧（<code>frame_load_cap=48</code>）</td><td>225.27s</td><td>1088×1920 / 60fps / 117 帧 / 1.947s</td><td>成功；临时输出已清理</td></tr>
-          <tr><td>完整回归</td><td>v7 基片原路径 311 帧</td><td>1473s（24m33s）</td><td>1088×1920 / 60fps / 765 帧 / 12.741s / H.264+AAC</td><td>SSIM 0.9874，原声相关性 0.9979</td></tr>
+          <tr><td>短片段冒烟</td><td>311 帧基片前 48 帧（<code>frame_load_cap=48</code>）</td><td>225.27s</td><td>1088×1920 / 60fps / 117 帧 / 1.947s</td><td>成功；临时输出已清理</td></tr>
+          <tr><td>完整回归</td><td>311 帧基片原路径</td><td>1473s（24m33s）</td><td>1088×1920 / 60fps / 765 帧 / 12.741s / H.264+AAC</td><td>SSIM 0.9874，原声相关性 0.9979</td></tr>
         </tbody>
       </table>
-      <p class="caption">本轮按要求未重跑 v7 基片 H3 全流程；基片版与全链路版复用已验证主链节点，完成结构校验与 UI 加载检查。</p>
+      <p class="caption">本次发版未重跑基片 H3 全流程；基片版与全链路版复用已验证主链节点，完成结构校验与 UI 加载检查。</p>
     </section>
 
     <div class="links">
@@ -191,7 +191,7 @@
       <a class="btn" href="../README.md">返回项目主页</a>
     </div>
 
-    <footer>在线预览页 · 动作迁移 v1.20 · 生成于本地测试（RTX 5060 8GB）</footer>
+    <footer>在线预览页 · 动作迁移 v1.20 · 测试环境：RTX 5060 8GB</footer>
   </div>
 </body>
 </html>

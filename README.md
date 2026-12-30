@@ -29,7 +29,7 @@
   <h3>🎬 长视频导演台 <code>v2.16.0</code></h3>
   <p><b>多分镜带音频长视频生成</b>：参考图 + 分镜提示词，一次生成带配乐 / 对白的多镜头长视频。</p>
   <p>• 全局提示词 / 分镜列表独立节点，6 分组画布，无标红<br>
-  • 默认参考图统一「奶猫桃桃」；前后端兼容 ComfyUI Nodes 2.0<br>
+  • 节点拆分 / 画布治理，兼容 ComfyUI Nodes 2.0<br>
   • 背景低频闪烁修复（v2.15）· 远景小脸自动分档（v2.13）</p>
   <p><a href="https://ironmanvincent.github.io/comfyui-minimax-h3-r2v-longvideo/docs/longvideo-v216-preview.html">▶ 在线预览</a> · <a href="docs/minimax-longvideo.md">📖 详细文档</a> · <a href="workflows/minimax_h3_r2v_longvideo_v2.16.0.json">⬇ 工作流</a></p>
 </td>
@@ -43,7 +43,7 @@
   <p><b>先把动作做对，再把画质拉满</b>：基片动作迁移只管生成 24fps 基片，基片超分插帧只管 SeedVR2 超分 + RIFE 60fps，全链路是两者合并版。</p>
   <p>• 两步走：先抽基片验收手部 / 表情 / 镜头，再只对选中基片超分插帧<br>
   • 后期原路径直读不复制，按帧数动态分段，末段自动收窄<br>
-  • 默认参考图「奶猫桃桃」；v7 基片回归 1473s，SSIM 0.9874</p>
+  • 311 帧基片回归 1473s，SSIM 0.9874</p>
   <p><a href="https://ironmanvincent.github.io/comfyui-minimax-h3-r2v-longvideo/docs/action-transfer-v1.20-preview.html">▶ 在线预览</a> · <a href="docs/action-transfer.md">📖 详细文档</a> · <a href="workflows/minimax_h3_r2v_action_transfer_base_v1.20.json">⬇ 基片</a> / <a href="workflows/minimax_h3_r2v_action_transfer_post_v1.20.json">后期</a> / <a href="workflows/minimax_h3_r2v_action_transfer_full_v1.20.json">全链路</a></p>
 </td>
 </tr>
@@ -122,7 +122,7 @@
 |---|---|---|---|
 | 长视频导演台 | [v2.16.0](workflows/minimax_h3_r2v_longvideo_v2.16.0.json) | [v2.15.0](workflows/minimax_h3_r2v_longvideo_v2.15.0.json) | [v2.14.0](workflows/archive/minimax_h3_r2v_longvideo_v2.14.0.json) · [v2.13.0](workflows/archive/minimax_h3_r2v_longvideo_v2.13.0.json) · [v2.11.0](workflows/archive/minimax_h3_r2v_longvideo_v2.11.0.json) · [v2.0.0](workflows/archive/minimax_h3_r2v_longvideo_v2.0.0.json) |
 | 动作迁移 | [基片 v1.20](workflows/minimax_h3_r2v_action_transfer_base_v1.20.json) · [基片超分插帧 v1.20](workflows/minimax_h3_r2v_action_transfer_post_v1.20.json) · [全链路 v1.20](workflows/minimax_h3_r2v_action_transfer_full_v1.20.json) | [v1.19](workflows/minimax_h3_r2v_action_transfer_v1.19.json) · [v1.16](workflows/minimax_h3_r2v_action_transfer_v1.16.json) | [v1.18](workflows/archive/minimax_h3_r2v_action_transfer_v1.18.json) · [v1.17](workflows/archive/minimax_h3_r2v_action_transfer_v1.17.json) · [v1.13](workflows/archive/minimax_h3_r2v_action_transfer_v1.13.json) · [v1.11](workflows/archive/minimax_h3_r2v_action_transfer_v1.11.json) |
-| 人物资产四视图 | [v0.3](workflows/qwen_character_asset_sheet_v0.3.json) | 本地历史版 v0.1 / v0.2 保留在同目录 | — |
+| 人物资产四视图 | [v0.3](workflows/qwen_character_asset_sheet_v0.3.json) | — | — |
 | 人物参考图（锁五官换装换景） | [v1.0](workflows/qwen_character_ref_identity_swap_v1.0.json) | — | — |
 | 人像后期 | [v0.12](workflows/portrait_photo_enhance_v0.12.json) | — | — |
 | 横版 4K 壁纸 | [v1.3](workflows/qwen_wallpaper_4k_v1.3.json) | [v1.2](workflows/qwen_wallpaper_4k_v1.2.json) | [v1.1](workflows/archive/qwen_wallpaper_4k_v1.1.json) · [v1.0](workflows/archive/qwen_wallpaper_4k_v1.0.json) |
@@ -167,8 +167,8 @@ git clone https://github.com/IronManVincent/comfyui-minimax-h3-r2v-longvideo.git
 
 | 工作流 | 当前版本 | 本次重点 |
 |---|---|---|
-| 长视频导演台 | **v2.16.0** | 全局提示词 / 分镜列表拆为独立节点，修复重复输入槽红标与 `output_megapixels` 槽位，6 分组画布重排，默认参考图统一奶猫桃桃；生成能力延续 v2.15 `deflicker` 与 v2.13 远景小脸修复 |
-| 动作迁移 | **v1.20** | **基片 / 超分插帧 / 全链路三工作流拆分**：先抽 24fps 基片确认动作与镜头，再只对选中基片做 SeedVR2 ×2 + RIFE ×5；后期原路径直读不复制，动态分段；默认参考图统一奶猫桃桃；后期子工作流 v7 基片完整回归 1473s、SSIM 0.9874、原声相关 0.9979 |
+| 长视频导演台 | **v2.16.0** | 全局提示词 / 分镜列表拆为独立节点，修复重复输入槽红标与 `output_megapixels` 槽位，6 分组画布重排；生成能力延续 v2.15 `deflicker` 与 v2.13 远景小脸修复 |
+| 动作迁移 | **v1.20** | **基片 / 超分插帧 / 全链路三工作流拆分**：先抽 24fps 基片确认动作与镜头，再只对选中基片做 SeedVR2 ×2 + RIFE ×5；后期原路径直读不复制，动态分段；后期子工作流以 311 帧基片完整回归 1473s、SSIM 0.9874、原声相关 0.9979 |
 | 人物资产四视图 | **v0.3** | **文生 / 参考图二合一**：19 节点 / 5 分组、单开关双 SwitchNode、2K 原生 → 4K 超分；实测 103.3–317.0s；新参考图升级为港风红唇 + 绿缎面会客厅；文档补全原理、工作流设计与完整实测 |
 | 人物参考图 · 锁五官换装换景 | **v1.0** | 只锁五官、不锁造型；15 节点 / 4 分组，A/B 同 seed 双路并行输出 768×1344；RTX 5060 8GB 双路 88.4–113.0s；详细文档、在线预览与原始图对比素材齐全 |
 | 人像后期 | **v0.12** | 参考图亮度自适应、亮图高光保护、氛围感水光妆、全图 4K 真实细节 |
@@ -210,12 +210,12 @@ git clone https://github.com/IronManVincent/comfyui-minimax-h3-r2v-longvideo.git
 
 ### 长视频导演台 v2.16.0 · 节点拆分与画布治理
 
-全局提示词与分镜列表拆成独立节点（`MiniMaxH3GlobalPrompt` / `MiniMaxH3ShotList`），清理导演台重复输入槽修复节点标红，修复 `output_megapixels` 连线槽位不一致；画布按 6 个功能分区重排，用户参数外露、内部节点收进子图。默认参考图统一 `奶猫桃桃.png`，生成能力与 v2.15 保持一致。
+全局提示词与分镜列表拆成独立节点（`MiniMaxH3GlobalPrompt` / `MiniMaxH3ShotList`），清理导演台重复输入槽修复节点标红，修复 `output_megapixels` 连线槽位不一致；画布按 6 个功能分区重排，用户参数外露、内部节点收进子图。参考图使用前在 `LoadImage` 节点自选；生成能力与 v2.15 保持一致。
 
 ![长视频导演台 v2.16.0 画布分组总览](assets/examples/longvideo_v216_canvas.jpg)
 
 - **结构校验**：52 节点 / 72 连线 / 6 分组；v2.14.0 / v2.15.0 / v2.16.0 均修复 `link 767` 槽位，`tools/validate_workflow.py` 链接一致性 FAIL = 0。
-- **本地加载**：ComfyUI 页面加载 v2.16.0 无缺失节点弹窗，默认参考图显示奶猫桃桃；未保存 UI 修改、未改动生成链。
+- **页面加载**：ComfyUI 页面加载 v2.16.0 无缺失节点弹窗，参考图输入节点显示正常；未保存 UI 修改、未改动生成链。
 - **验证范围**：本版为结构与画布迭代，未重跑视频生成；成片质量以 v2.15.0 实测为准。
 - ▶ **在线预览**：[v2.16.0 画布与节点治理](https://ironmanvincent.github.io/comfyui-minimax-h3-r2v-longvideo/docs/longvideo-v216-preview.html)（全宽画布总览、改动与校验表）。
 
@@ -269,10 +269,10 @@ git clone https://github.com/IronManVincent/comfyui-minimax-h3-r2v-longvideo.git
 | 基片超分插帧 v1.20 | 基片 MP4 原路径 → 最终成片 MP4 | `VHS_LoadVideoPath` 原路径直读不复制；按基片帧数动态计算 SeedVR2 `ceil(帧数/81)` 与 RIFE `ceil(帧数/39)` 段数；末段自动收窄；自动按基片尺寸选择 ×2.0 / ×1.4167；`StartLoop` 开启 `cache_iterations=true` |
 | 全链路动作迁移 v1.20 | 同基片输入 → 基片预览 + 最终成片 | 基片段与后期段合并，供一步跑通及子工作流验收后能力汇总；发版时三套作为一套整体质检 |
 
-- **默认人物参考图**：长视频导演台（当前开发版 v2.16）与动作迁移 v1.20 的默认参考图统一为 `ComfyUI/input/奶猫桃桃.png`；旧名 `dance_catgirl_ref_look5b.png` 已直接重命名，不复制多份。
+- **参考图准备**：仓库不分发人物参考原图；使用前在 `LoadImage` 节点选择自己的 768×1344 竖版人像图。
 - **文件存储**：基片保存到 `output/action_transfer/base/`，全链路预览保存到 `output/action_transfer/preview/`，最终成片保存到 `output/action_transfer/final/`；后期工作流只读基片原路径。
-- **实测（RTX 5060 8GB，服务端耗时）**：基片超分插帧子工作流以 v7 基片原路径（311 帧）完整回归 **1473s（24m33s）**，输出 1088×1920 / 60fps / 765 帧 / 12.741s / H.264+AAC；与已验收 v7 成片对比 SSIM **0.9874**、原声相关系数 **0.9979**。48 帧短片段冒烟 225.27s。
-- **验证范围**：三套均通过 `tools/validate_workflow.py` 结构校验并在 ComfyUI 页面加载无缺失节点；按要求未重跑基片 H3 全流程，基片版与全链路版复用已验证主链节点。
+- **实测（RTX 5060 8GB，服务端耗时）**：基片超分插帧子工作流以 311 帧基片原路径完整回归 **1473s（24m33s）**，输出 1088×1920 / 60fps / 765 帧 / 12.741s / H.264+AAC；与已验收 311 帧参考成片对比 SSIM **0.9874**、原声相关系数 **0.9979**。48 帧短片段冒烟 225.27s。
+- **验证范围**：三套均通过 `tools/validate_workflow.py` 结构校验并在 ComfyUI 页面加载无缺失节点；本次发版未重跑基片 H3 全流程，基片版与全链路版复用已验证主链节点。
 - **详细说明**：[docs/action-transfer.md](docs/action-transfer.md)。
 - ▶ **在线预览**：[v1.20 三工作流拆分与后期回归成片](https://ironmanvincent.github.io/comfyui-minimax-h3-r2v-longvideo/docs/action-transfer-v1.20-preview.html)。
 

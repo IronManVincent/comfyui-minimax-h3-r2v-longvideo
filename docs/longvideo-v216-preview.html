@@ -38,15 +38,15 @@
     <header>
       <div>
         <h1>长视频导演台 v2.16.0 · 画布与节点治理</h1>
-        <p class="subtitle">全局提示词与分镜头列表拆成独立节点，修复重复输入槽红标与 <code>output_megapixels</code> 连线槽位；画布按 6 个功能分区分组重排，默认参考图统一为 <code>奶猫桃桃.png</code>。本版不改变生成算法与已有能力。</p>
+        <p class="subtitle">全局提示词与分镜头列表拆成独立节点，修复重复输入槽红标与 <code>output_megapixels</code> 连线槽位；画布按 6 个功能分区分组重排；参考图使用前在 <code>LoadImage</code> 节点自选。本版不改变生成算法与已有能力。</p>
       </div>
       <span class="badge">52 节点 · 72 连线 · 6 分组</span>
     </header>
 
     <section class="card">
-      <h2>v2.16.0 画布总览（ComfyUI 本地加载）</h2>
+      <h2>v2.16.0 画布总览（ComfyUI 页面加载）</h2>
       <img class="shot" src="../assets/examples/longvideo_v216_canvas.jpg" alt="长视频导演台 v2.16.0 画布分组总览">
-      <p class="caption">本地 ComfyUI 加载 <code>minimax_h3_r2v_longvideo_v2.16.0.json</code> 后以「适应视图」截取；6 个功能分区按颜色聚合成上下两排，用户参数节点外露、内部实现收进子图。</p>
+      <p class="caption">ComfyUI 加载 <code>minimax_h3_r2v_longvideo_v2.16.0.json</code> 后以「适应视图」截取；6 个功能分区按颜色聚合成上下两排，用户参数节点外露、内部实现收进子图。</p>
     </section>
 
     <div class="grid">
@@ -59,7 +59,7 @@
             <tr><td>分镜列表拆分</td><td>新增 <code>MiniMaxH3ShotList</code> 独立分镜列表节点，动态增删分镜与导演台采样解耦</td></tr>
             <tr><td>红标修复</td><td>清理导演台节点重复输入槽，解决打开时节点标红/输入槽冲突</td></tr>
             <tr><td>连线修复</td><td><code>link 767</code> 目标槽位由错误的 24 改为 15，并回写 <code>output_megapixels</code> 输入 link 字段</td></tr>
-            <tr><td>默认参考图</td><td><code>LoadImage #7</code> 默认值改为 <code>奶猫桃桃.png</code>（768×1344）</td></tr>
+            <tr><td>参考图节点</td><td><code>LoadImage #7</code> 使用前自选 768×1344 竖版人像图；仓库不分发参考原图</td></tr>
             <tr><td>画布布局</td><td>按模型加载 / 参考图与提示词 / 分镜与导演台 / 编码解码 / 高清与修复 / 输出归档 6 区分组重排</td></tr>
           </tbody>
         </table>
@@ -70,7 +70,7 @@
         <table>
           <thead><tr><th>检查</th><th>结果</th></tr></thead>
           <tbody>
-            <tr><td>UI 加载</td><td>ComfyUI 本地页面加载 v2.16.0，无缺失节点弹窗，默认参考图显示奶猫桃桃</td></tr>
+            <tr><td>UI 加载</td><td>ComfyUI 页面加载 v2.16.0，无缺失节点弹窗，参考图输入节点显示正常</td></tr>
             <tr><td>结构校验</td><td><code>validate_workflow.py</code> 检查 v2.14 / v2.15 / v2.16：链接一致性 FAIL = 0</td></tr>
             <tr><td>旧式序列化</td><td>15 项 WARN 为旧版节点 widgets 槽位差异，ComfyUI 加载时自动迁移，不影响运行</td></tr>
             <tr><td>同步修复</td><td>v2.14.0 / v2.15.0 / v2.16.0 三份工作流均修复 <code>link 767</code> 槽位</td></tr>
@@ -87,7 +87,7 @@
       <a class="btn" href="longvideo-v215-preview.html">v2.15.0 背景闪烁修复演示</a>
       <a class="btn" href="../README.md">返回项目主页</a>
     </div>
-    <footer>在线预览页 · 长视频导演台 v2.16.0 · 本地 ComfyUI 加载验证</footer>
+    <footer>在线预览页 · 长视频导演台 v2.16.0 · ComfyUI 页面加载验证</footer>
   </div>
 </body>
 </html>
