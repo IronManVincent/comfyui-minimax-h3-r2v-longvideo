@@ -14,6 +14,11 @@
 > ▶ **v2.15.0 实测演示**：[v2.15.0 背景闪烁修复演示](https://ironmanvincent.github.io/comfyui-minimax-h3-r2v-longvideo/docs/longvideo-v215-preview.html)（实测成片 + OFF/ON 受控对比 + 数据表）。
 > ▶ **早期稳定版在线预览**：[v2.13.0 远景修复与曝光对比演示](https://ironmanvincent.github.io/comfyui-minimax-h3-r2v-longvideo/docs/longvideo-v213-preview.html)（OFF / ON 实测成片 + 第19帧对比图）。对比图：[`assets/examples/longvideo_v213_face_fix_compare.jpg`](../assets/examples/longvideo_v213_face_fix_compare.jpg)。
 
+<p align="center">
+  <img src="../assets/examples/longvideo_v216_canvas.jpg" alt="长视频导演台 v2.16.0 节点拆分与画布布局总览" width="100%">
+</p>
+<p align="center"><sub>v2.16.0 画布总览：全局提示词 / 分镜列表独立节点，6 个功能分区分组重排，默认参考图奶猫桃桃。</sub></p>
+
 基于 ComfyUI 的 MiniMax-H3 参考生视频（Reference-to-Video）长视频工作流。项目提供两种实现方式：**导演台自定义节点**（动态增删分镜头，v2.0.0）与**多节点工作流**（固定 5 段标准人像写真，v2.1.0），集成 Larry Turbo 加速，在 RTX 5060 8GB 上可稳定生成带音频的长视频。
 
 - 工作流文件（v2.1.0 多节点版）：[`minimax_h3_r2v_longvideo_v2.1.0.json`](../minimax_h3_r2v_longvideo_v2.1.0.json)

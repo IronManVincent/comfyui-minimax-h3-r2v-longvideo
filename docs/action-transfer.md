@@ -1,6 +1,103 @@
+# 💃 MiniMax-H3 动作迁移工作流 v1.20（基片 / 超分插帧 / 全链路）
+
+> 返回项目主页：[README](../README.md) · 在线预览：[v1.20 三工作流拆分与后期回归成片](https://ironmanvincent.github.io/comfyui-minimax-h3-r2v-longvideo/docs/action-transfer-v1.20-preview.html) · 工作流文件：[基片](../workflows/minimax_h3_r2v_action_transfer_base_v1.20.json) · [超分插帧](../workflows/minimax_h3_r2v_action_transfer_post_v1.20.json) · [全链路](../workflows/minimax_h3_r2v_action_transfer_full_v1.20.json)
+
+**先把动作做对，再把画质拉满。** v1.20 把原来的动作迁移长链拆成三套工作流：先生成 24fps 基片抽卡验收，再只对选中的基片做 SeedVR2 超分与 RIFE 60fps；三套作为一个整体迭代、质检和发版。
+
+![动作迁移 v1.20 三工作流协作架构](../assets/examples/action_transfer_v120_architecture.png)
+
+## 🎬 先看成片：v7 基片超分插帧回归
+
+<p align="center">
+  <a href="../assets/examples/action_transfer_v120_demo.mp4"><img src="../assets/examples/action_transfer_v120_poster.jpg" alt="点击播放视频" width="300"></a>
+</p>
+
+- **输出**：1088×1920 · 60fps · 765 帧 · 12.741s · H.264 + AAC
+- **输入**：v7 基片（311 帧，原路径直读，不复制）
+- **对比已验收 v7 成片**：画面 SSIM **0.9874** · 原声相关系数 **0.9979**
+- **▶ 点击封面播放**：GitHub Markdown 不内嵌播放器；[直接打开 MP4](../assets/examples/action_transfer_v120_demo.mp4) 或到 [v1.20 在线预览页](https://ironmanvincent.github.io/comfyui-minimax-h3-r2v-longvideo/docs/action-transfer-v1.20-preview.html) 观看完整视频。
+
+![动作迁移 v1.20 成片 1fps 联系表](../assets/examples/action_transfer_v120_frames_wide.jpg)
+
+## 🧭 三套工作流怎么选
+
+| 工作流 | 输入 → 输出 | 什么时候用 | 文件 |
+|---|---|---|---|
+| **① 基片动作迁移** | 参考图 + 参考视频/白模 + 提示词 → 24fps 基片 MP4 | 日常第一步：抽卡验收手部动作、表情、镜头 | [base_v1.20](../workflows/minimax_h3_r2v_action_transfer_base_v1.20.json) |
+| **② 基片超分插帧** | 基片 MP4 绝对路径 → 最终成片 MP4 | 日常第二步：只给选中的基片做超分 + 60fps | [post_v1.20](../workflows/minimax_h3_r2v_action_transfer_post_v1.20.json) |
+| **③ 全链路动作迁移** | 同基片输入 → 基片预览 + 最终成片 | 需要一步跑通，或把两个子工作流验收结果合并 | [full_v1.20](../workflows/minimax_h3_r2v_action_transfer_full_v1.20.json) |
+
+**推荐两步走**
+
+1. **基片动作迁移** → 输出 `output/action_transfer/base/` → 抽帧验收动作、手部、表情与镜头；
+2. **基片超分插帧** → 把基片绝对路径粘贴到节点 `① 基片 MP4 路径` → 输出 `output/action_transfer/final/`。
+
+> 为什么不默认全链路：H3 基片通常需要多次抽卡；每次失败都跟着跑超分插帧会显著拉长迭代时间。先验收基片，再后期，迭代路径更短。
+
+## ⏱ 动态分段：311 帧基片怎么切
+
+![基片超分插帧 v1.20 动态分段时间轴](../assets/examples/action_transfer_v120_segmentation.png)
+
+- **SeedVR2**：`ceil(N / 81)` 段，每段 81 帧；311 帧 → 4 段（81 + 81 + 81 + 68），末段自动收窄。
+- **RIFE**：`ceil(N / 39)` 段，每段 39 源帧 ×5 插值 → 96 帧 @60fps；311 帧 → 8 段（末段 38→93 帧）。
+- **自动倍率**：基片宽或高 `> 1024` → ×1.4167（1088×1904）；否则 ×2.0（1088×1920）。
+- **原路径直读**：`VHS_LoadVideoPath` 读取基片原文件，不复制、不改名；`StartLoop` 开启 `cache_iterations=true`。
+
+## 📊 实测与质检
+
+| 项目 | 结果 |
+|---|---|
+| 三套结构校验 + UI 加载 | `validate_workflow.py` 0 问题；ComfyUI 加载无缺失节点 |
+| 48 帧短片段冒烟 | 225.27s → 1088×1920 / 60fps / 117 帧 / 1.947s |
+| **311 帧完整回归** | **1473s（24m33s）** → 1088×1920 / 60fps / 765 帧 / 12.741s / H.264 + AAC |
+| 画面一致性 | 与已验收 v7 成片 SSIM **0.9874** |
+| 音轨一致性 | 原声相关系数 **0.9979**；44.1kHz 立体声 |
+| 未重跑项 | 按要求不重跑 v7 基片 H3 全流程；基片版与全链路版复用已验证主链节点 |
+
+## 🎛 开关速查
+
+| 开关 | 默认 | 作用 | 所在工作流 |
+|---|---|---|---|
+| `SW_REF` | `true` | 启用参考视频/深度白模、原声与有参考提示词；`false` 走参考图 + 提示词直出 | 基片 / 全链路 |
+| `SW_AUD` | `true` | 有可用原声则沿用；否则使用 H3 生成音轨（`SW_REF=false` 时始终用生成音轨） | 基片 / 全链路 |
+| `SW_FACE_FIX` | `false` | 开启后先跑 39 帧质检小样，按脸宽自动选平衡档 / 1MP 档 | 基片 / 全链路 |
+| `SW_SUP` | `true` | SeedVR2 超分；关闭则基片直通 | 后期 / 全链路 |
+| `SW_INT` | `true` | RIFE ×5 → 60fps；关闭保持 24fps | 后期 / 全链路 |
+
+## 🔍 关键能力演示
+
+### v1.16 远景小脸修复（回退版能力）
+
+![动作迁移 v1.16 远景小脸糊脸修复前后对比](../assets/examples/action_transfer_v116_face_fix_compare.jpg)
+
+<p align="center">
+  <a href="../assets/examples/action_transfer_v116_far_demo.mp4"><img src="../assets/examples/action_transfer_v116_far_poster.jpg" alt="点击播放视频" width="300"></a>
+</p>
+
+### v1.13 参考图 → 自动深度白模 → 成片（归档）
+
+![人物参考图、自动深度白模、v1.13 成片三方对比](../assets/examples/action_transfer_v113_compare.jpg)
+
+<p align="center">
+  <a href="../assets/examples/action_transfer_v113_depth.mp4"><img src="../assets/examples/action_transfer_v113_depth_poster.jpg" alt="点击播放视频" width="300"></a>
+  <a href="../assets/examples/action_transfer_v113_demo.mp4"><img src="../assets/examples/action_transfer_v113_demo_poster.jpg" alt="点击播放视频" width="300"></a>
+</p>
+
+## ⚠️ 已知限制（先看这 4 条）
+
+1. **后期只提升画质与帧率**：不能修复严重手部穿帮或错误动作，基片阶段必须先验收。
+2. **最终帧数有小幅偏差**：311 帧基片输出 765 帧（理论约 777/778），属 RIFE 分段端点边界，已记录为已知限制。
+3. **后期按 24fps 基片设计**：输入非 24fps 会先按 `force_rate=24` 重采样。
+4. **基片动作质量取决于 H3 与提示词**：提示词沿用 v7 标准，逐帧分析动作动线、表情、妆容、镜头调度与特效；不添加原视频没有的手部贴图。
+
+---
+
+<details>
+<summary><b>📚 完整技术参考（原有章节原文保留 · 点击展开：适用性 / 流水线 / 参数 / 实测细表 / FAQ / 版本演进 / 演示素材与复现）</b></summary>
+
 # MiniMax-H3 动作迁移工作流 v1.20（三工作流拆分）
 
-> 返回项目主页：[README](../README.md) · 当前在线预览：[v1.20 三工作流拆分与后期回归成片](https://ironmanvincent.github.io/comfyui-minimax-h3-r2v-longvideo/docs/action-transfer-v1.20-preview.html) · 历史分支预览：[v1.17 原理与实测演示页](https://ironmanvincent.github.io/comfyui-minimax-h3-r2v-longvideo/docs/action-transfer-v117-preview.html)
+> 返回项目主页：[README](../README.md) · 当前在线预览：[v1.20 三工作流拆分与后期回归成片](https://ironmanvincent.github.io/comfyui-minimax-h3-r2v-longvideo/docs/action-transfer-v1.20-preview.html) · 历史分支归档：[v1.17 工作流](../workflows/archive/minimax_h3_r2v_action_transfer_v1.17.json)
 >
 > 当前工作流文件：
 > - 基片动作迁移：[`workflows/minimax_h3_r2v_action_transfer_base_v1.20.json`](../workflows/minimax_h3_r2v_action_transfer_base_v1.20.json)
@@ -50,9 +147,7 @@ v1.16 的核心变化是**远景小脸糊脸修复：人脸质检 + 自动分档
 ![动作迁移 v1.20 回归成片 6×2 联系表](../assets/examples/action_transfer_v120_frames_wide.jpg)
 
 <p align="center">
-  <video controls playsinline muted preload="metadata" poster="../assets/examples/action_transfer_v120_poster.jpg" width="300">
-    <source src="../assets/examples/action_transfer_v120_demo.mp4" type="video/mp4">
-  </video>
+  <a href="../assets/examples/action_transfer_v120_demo.mp4"><img src="../assets/examples/action_transfer_v120_poster.jpg" alt="点击播放视频" width="300"></a>
 </p>
 
 - 回归成片视频：[`../assets/examples/action_transfer_v120_demo.mp4`](../assets/examples/action_transfer_v120_demo.mp4)（1088×1920 / 60fps / 765 帧 / 12.741s / H.264 + AAC）
@@ -66,12 +161,8 @@ v1.16 的核心变化是**远景小脸糊脸修复：人脸质检 + 自动分档
 ![人物参考图、自动深度白模、v1.13 成片三方对比（8.0s）](../assets/examples/action_transfer_v113_compare.jpg)
 
 <p align="center">
-  <video controls playsinline muted preload="metadata" poster="../assets/examples/action_transfer_v113_depth_poster.jpg" width="300">
-    <source src="../assets/examples/action_transfer_v113_depth.mp4" type="video/mp4">
-  </video>
-  <video controls playsinline preload="metadata" poster="../assets/examples/action_transfer_v113_demo_poster.jpg" width="300">
-    <source src="../assets/examples/action_transfer_v113_demo.mp4" type="video/mp4">
-  </video>
+  <a href="../assets/examples/action_transfer_v113_depth.mp4"><img src="../assets/examples/action_transfer_v113_depth_poster.jpg" alt="点击播放视频" width="300"></a>
+  <a href="../assets/examples/action_transfer_v113_demo.mp4"><img src="../assets/examples/action_transfer_v113_demo_poster.jpg" alt="点击播放视频" width="300"></a>
 </p>
 
 - 自动深度白模视频（中间产物）：[`../assets/examples/action_transfer_v113_depth.mp4`](../assets/examples/action_transfer_v113_depth.mp4)（368×640 / 24fps / 10s / 无音轨，仅保留轮廓与动作深度）
@@ -93,9 +184,7 @@ v1.16 的核心变化是**远景小脸糊脸修复：人脸质检 + 自动分档
 > ▶ **在线预览**：[打开 v1.16 远景糊脸修复预览页](action-transfer-v116-far-preview.html)（含修复前后对比、10 秒测试 C2 成片、6 帧人脸放大与回归摘要）
 
 <p align="center">
-  <video controls playsinline preload="metadata" poster="../assets/examples/action_transfer_v116_far_poster.jpg" width="320">
-    <source src="../assets/examples/action_transfer_v116_far_demo.mp4" type="video/mp4">
-  </video>
+  <a href="../assets/examples/action_transfer_v116_far_demo.mp4"><img src="../assets/examples/action_transfer_v116_far_poster.jpg" alt="点击播放视频" width="300"></a>
 </p>
 
 ![测试 C2 远景人脸 6 帧放大质检](../assets/examples/action_transfer_v116_far_faces.jpg)
@@ -462,7 +551,7 @@ v1.13 在内部先把原始视频归一化为 24fps/243 帧，再由 DA3 生成�
 | v1.14 | 手动 `SW_1MP` 过渡版：true 时 768×1344 一采 + SeedVR2 ×1.4167 → 1088×1904；未单独发版，工作流归档 |
 | v1.15 | 新增 `MiniMaxH3FaceTierGate` 节点：39 帧小样质检 → 自动输出平衡档 / 1MP 档（内部迭代） |
 | v1.16 | 远景小脸糊脸修复正式版：新增 `SW_FACE_FIX` 总开关（默认 false，关闭时惰性绕过质检与 1MP 分支）；开启后按 39 帧人脸质检自动分档，C2 远景实测脸部清晰；D / C2 / E 回归通过，10 秒标准链路可用 |
-| v1.17 | 历史分支：三模式输入、动态时长、原声兜底；详见 [v1.17 在线预览](https://ironmanvincent.github.io/comfyui-minimax-h3-r2v-longvideo/docs/action-transfer-v117-preview.html) |
+| v1.17 | 历史分支：三模式输入、动态时长、原声兜底；详见 [v1.17 归档工作流](../workflows/archive/minimax_h3_r2v_action_transfer_v1.17.json) |
 | v1.18 | 本地过渡版（v1.17 三模式基础上的人脸/画布微调），未单独发版，已归档 |
 | v1.19 | v7 基片使用的直出动作迁移主链，含末帧补齐到 17n+5 与固定后期循环 |
 | **v1.20** | 拆分为基片动作迁移 / 基片超分插帧 / 全链路三套；后期自适应分段；默认参考图改名 `奶猫桃桃.png`；文档排版改为单列 / 一行一个工作流的图文布局 |
@@ -560,3 +649,5 @@ v1.13 在内部先把原始视频归一化为 24fps/243 帧，再由 DA3 生成�
 - 主文档和发版页的图片与视频不压进过小的多列网格；采用单列全宽，或一行一个工作流的左图右文布局。
 - 对比图保持同条件、同时间点并排，图片下方用短句说明对照条件。
 - 视频使用全宽内嵌或独立链接；手机端只发最终图片/视频，不发送工作流 JSON、脚本和长报告。
+
+</details>

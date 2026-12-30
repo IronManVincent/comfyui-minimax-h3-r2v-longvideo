@@ -27,7 +27,7 @@
 - **原路径直读**：`VHS_LoadVideoPath` 读取基片绝对路径，不复制、不改名、不产生中间副本；最终成片输出到 `output/action_transfer/final/`。
 - **循环缓存**：两个 `StartLoop` 开启 `cache_iterations=true`，迭代索引与切片仍按段变化，重复运行同一输入时可复用未变化节点结果。
 - **默认参考图统一为奶猫桃桃**：`ComfyUI/input/dance_catgirl_ref_look5b.png` 直接重命名为 `ComfyUI/input/奶猫桃桃.png`（不复制）；动作迁移 v1.20 `LoadImage #3` 与长视频开发版 `v2.16.0` `LoadImage #7` 默认值同步更新。
-- **文档排版**：README 功能卡片从六列一行改为两列三行大图，图片宽度 100%；重写动作迁移文档为 v1.20 三工作流说明，并补充文档排版约定。
+- **文档排版**：README 功能总览改为一行一个工作流（左图右文大图）并在顶部按「在线预览 / 工作流文件」分类表格化；动作迁移文档改为图文速览（成片、架构图、动态分段图、实测摘要、开关速查、关键演示）+ 折叠完整技术参考，原有固定章节保留；补充文档排版约定。
 - **校验器兼容**：`tools/validate_workflow.py` 适配当前 ComfyUI 动态输入、带空格节点名、原生子图 GUID 与 `widgets_values_named`，增加连线双向一致性校验。
 
 ### 本地实测（RTX 5060 8GB，服务端执行耗时）

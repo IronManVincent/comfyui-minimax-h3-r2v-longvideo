@@ -151,6 +151,18 @@
     </div>
 
     <section class="card full">
+      <h2>三套工作流怎么协作</h2>
+      <img class="shot" src="../assets/examples/action_transfer_v120_architecture.png" alt="动作迁移 v1.20 三工作流协作架构图">
+      <p class="caption">① 基片动作迁移只出 24fps 基片；② 基片超分插帧读取基片原路径做 SeedVR2 + RIFE；③ 全链路 = ① + ② 合并。</p>
+    </section>
+
+    <section class="card full">
+      <h2>动态分段：311 帧基片怎么切</h2>
+      <img class="shot" src="../assets/examples/action_transfer_v120_segmentation.png" alt="基片超分插帧 v1.20 动态分段时间轴：SeedVR2 4 段、RIFE 8 段">
+      <p class="caption">SeedVR2 <code>ceil(N/81)</code> 段，RIFE <code>ceil(N/39)</code> 段；末段自动收窄，无需手工改段数。</p>
+    </section>
+
+    <section class="card full">
       <h2>成片 1fps 联系表（12 帧）</h2>
       <img class="shot" src="../assets/examples/action_transfer_v120_frames.jpg" alt="动作迁移 v1.20 成片 1fps 联系表">
       <p class="caption">画面连续，无花屏、断帧或拼接重影；手部动作、表情与镜头衔接与已验收 v7 成片保持一致。</p>
