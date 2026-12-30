@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>长视频导演台 v2.0.0 · 早期示例在线预览</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0f1218;
+      --panel: #171c26;
+      --panel-2: #1e2532;
+      --line: rgba(255, 255, 255, 0.09);
+      --text: #eef2f8;
+      --muted: #9aa7ba;
+      --accent: #7dd3fc;
+      --good: #86efac;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(125, 211, 252, 0.12), transparent 32rem),
+        radial-gradient(circle at 88% 12%, rgba(196, 181, 253, 0.1), transparent 30rem),
+        var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.65;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { width: min(960px, calc(100% - 32px)); margin: 0 auto; padding: 36px 0 60px; }
+    header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
+    h1 { margin: 0; font-size: clamp(26px, 4vw, 40px); letter-spacing: -0.02em; }
+    .subtitle { margin: 8px 0 0; color: var(--muted); font-size: 15px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 999px;
+      border: 1px solid rgba(134, 239, 172, 0.35); background: rgba(134, 239, 172, 0.1); color: var(--good);
+      font-size: 13px; white-space: nowrap;
+    }
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.015)), var(--panel);
+      border: 1px solid var(--line); border-radius: 18px; padding: 18px; box-shadow: 0 16px 48px rgba(0,0,0,0.28);
+    }
+    .card h2 { margin: 0 0 12px; font-size: 17px; }
+    .card p { margin: 0 0 12px; color: var(--muted); font-size: 14px; }
+    .video-shell { border-radius: 14px; overflow: hidden; background: #000; border: 1px solid var(--line); display: flex; justify-content: center; }
+    video { display: block; max-height: 640px; width: auto; max-width: 100%; background: #000; }
+    .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .pill { padding: 5px 10px; border-radius: 999px; background: var(--panel-2); border: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+    .caption { color: var(--muted); font-size: 13px; margin: 10px 0 0; }
+    .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; padding: 10px 16px; border-radius: 10px;
+      border: 1px solid var(--line); background: var(--panel-2); color: var(--text); font-size: 14px;
+    }
+    .btn.primary { border-color: rgba(125, 211, 252, 0.45); background: rgba(125, 211, 252, 0.14); color: var(--accent); }
+    footer { margin-top: 28px; color: var(--muted); font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>长视频导演台 v2.0.0 · 早期示例预览</h1>
+        <p class="subtitle">MiniMax-H3 参考生视频长视频工作流的早期导演台示例：2 段分镜、5 步采样、纯乐器配乐。</p>
+      </div>
+      <span class="badge">RTX 5060 8GB · 早期示例</span>
+    </header>
+
+    <section class="card">
+      <h2>示例成片播放</h2>
+      <div class="video-shell">
+        <video controls playsinline preload="metadata" poster="../assets/examples/reference_input.png">
+          <source src="../assets/examples/demo_output.mp4" type="video/mp4">
+          您的浏览器不支持视频播放，请升级浏览器后重试。
+        </video>
+      </div>
+      <div class="meta">
+        <span class="pill">416×736</span>
+        <span class="pill">24fps</span>
+        <span class="pill">5.67s</span>
+        <span class="pill">H.264 + AAC</span>
+      </div>
+      <p class="caption">页面内嵌播放器直接播放仓库演示素材 <code>assets/examples/demo_output.mp4</code>；封面为同一示例的参考图。</p>
+    </section>
+
+    <section class="card" style="margin-top: 22px;">
+      <h2>工作流定位</h2>
+      <p>v2.0.0 为导演台早期版本：在 ComfyUI 中动态组织分镜，每段 3 秒，使用 MiniMax-H3 参考生视频与 5 步采样生成 9:16 竖版短片，音频为纯乐器配乐。</p>
+      <p>后续版本的分镜卡编辑、远景修复、背景闪烁修复与画布治理见下方详细文档及当前预览页。</p>
+    </section>
+
+    <div class="links">
+      <a class="btn primary" href="longvideo-v216-preview.html">当前 v2.16.0 在线预览</a>
+      <a class="btn" href="minimax-longvideo.md">长视频导演台详细文档</a>
+      <a class="btn" href="../README.md">返回项目主页</a>
+    </div>
+
+    <footer>在线预览页 · 长视频导演台 v2.0.0 早期示例</footer>
+  </div>
+</body>
+</html>

@@ -109,11 +109,11 @@
 ### 输出视频（2 段 × 3 秒 = 6 秒，0.3MP，9:16 竖屏，v2.0.0 5 步采样，bypass 模式）
 
 <p align="center">
-  <a href="https://ironmanvincent.github.io/comfyui-minimax-h3-r2v-longvideo/assets/examples/demo_output.mp4" target="_blank">
+  <a href="https://ironmanvincent.github.io/comfyui-minimax-h3-r2v-longvideo/docs/longvideo-v2-demo-preview.html" target="_blank">
     <img src="../assets/examples/reference_input.png" alt="点击播放演示视频" width="300" style="border-radius: 8px; border: 2px solid #e1e4e8;">
   </a>
   <br>
-  <i>点击图片在线播放演示视频（6 秒，纯乐器配乐，2 段分镜头，5 步采样）</i>
+  <i>点击图片进入在线预览页播放演示视频（6 秒，纯乐器配乐，2 段分镜头，5 步采样）</i>
 </p>
 
 **测试参数**
@@ -346,7 +346,7 @@ flowchart LR
 | 总耗时（含模型加载） | 366.09s（冷启动） | **273.56s**（热启动/缓存命中） | — |
 
 - 对比图：[`assets/examples/longvideo_v215_deflicker_compare.jpg`](../assets/examples/longvideo_v215_deflicker_compare.jpg)（v2.14 同一底片 OFF/ON 窗区条带）。
-- 实测成片：[`assets/examples/longvideo_v215_deflicker_demo.mp4`](../assets/examples/longvideo_v215_deflicker_demo.mp4)（含 AAC 32kHz stereo 对白与配乐，峰值 -2.52 dBFS、RMS -13.8 dBFS）；封面：[`longvideo_v215_deflicker_poster.jpg`](../assets/examples/longvideo_v215_deflicker_poster.jpg)。
+- 实测成片：[v2.15.0 在线预览页](https://ironmanvincent.github.io/comfyui-minimax-h3-r2v-longvideo/docs/longvideo-v215-preview.html) 内播放（`assets/examples/longvideo_v215_deflicker_demo.mp4`，含 AAC 32kHz stereo 对白与配乐，峰值 -2.52 dBFS、RMS -13.8 dBFS）；封面：[`longvideo_v215_deflicker_poster.jpg`](../assets/examples/longvideo_v215_deflicker_poster.jpg)。
 - ▶ **在线预览**：[v2.15.0 背景闪烁修复演示页](https://ironmanvincent.github.io/comfyui-minimax-h3-r2v-longvideo/docs/longvideo-v215-preview.html)。
 - **验证边界**：覆盖默认 0.4MP 单镜直出路径与 `deflicker` 默认开启；未重跑多镜长链、`SW_FACE_FIX=true` 的 1MP + SeedVR2 分支；大幅移动/遮挡背景场景尚未单独验证。
 
@@ -407,7 +407,7 @@ flowchart LR
 | ON 远景 | `SW_FACE_FIX=true` | 489.79s | 代理脸 66.4px <80px，强制 1MP + SeedVR2 / 1088×1904 | 亮度 p95 0.825；高光裁切 0.01%；脸宽 163px，五官清晰 |
 
 - 对比图：[`assets/examples/longvideo_v213_face_fix_compare.jpg`](../assets/examples/longvideo_v213_face_fix_compare.jpg)。
-- 实测成片：[`assets/examples/longvideo_v213_off_demo.mp4`](../assets/examples/longvideo_v213_off_demo.mp4)、[`assets/examples/longvideo_v213_face_fix_demo.mp4`](../assets/examples/longvideo_v213_face_fix_demo.mp4)。
+- 实测成片：[v2.13.0 在线预览页对比播放](https://ironmanvincent.github.io/comfyui-minimax-h3-r2v-longvideo/docs/longvideo-v213-preview.html)（`assets/examples/longvideo_v213_off_demo.mp4` / `longvideo_v213_face_fix_demo.mp4`）。
 
 ### 导演节点内部流程
 

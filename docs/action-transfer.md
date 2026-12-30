@@ -9,13 +9,13 @@
 ## 🎬 先看成片：311 帧基片超分插帧回归
 
 <p align="center">
-  <a href="../assets/examples/action_transfer_v120_demo.mp4"><img src="../assets/examples/action_transfer_v120_poster.jpg" alt="点击播放视频" width="300"></a>
+  <a href="https://ironmanvincent.github.io/comfyui-minimax-h3-r2v-longvideo/docs/action-transfer-v1.20-preview.html"><img src="../assets/examples/action_transfer_v120_poster.jpg" alt="点击播放视频" width="300"></a>
 </p>
 
 - **输出**：1088×1920 · 60fps · 765 帧 · 12.741s · H.264 + AAC
 - **输入**：311 帧基片（原路径直读，不复制）
 - **对比已验收 311 帧成片**：画面 SSIM **0.9874** · 原声相关系数 **0.9979**
-- **▶ 点击封面播放**：GitHub Markdown 不内嵌播放器；[直接打开 MP4](../assets/examples/action_transfer_v120_demo.mp4) 或到 [v1.20 在线预览页](https://ironmanvincent.github.io/comfyui-minimax-h3-r2v-longvideo/docs/action-transfer-v1.20-preview.html) 观看完整视频。
+- **▶ 点击封面播放**：GitHub Markdown 不内嵌播放器；点击封面会打开 [v1.20 在线预览页](https://ironmanvincent.github.io/comfyui-minimax-h3-r2v-longvideo/docs/action-transfer-v1.20-preview.html)，在页面内播放完整视频。
 
 ![动作迁移 v1.20 成片 1fps 联系表](../assets/examples/action_transfer_v120_frames_wide.jpg)
 
@@ -71,7 +71,7 @@
 ![动作迁移 v1.16 远景小脸糊脸修复前后对比](../assets/examples/action_transfer_v116_face_fix_compare.jpg)
 
 <p align="center">
-  <a href="../assets/examples/action_transfer_v116_far_demo.mp4"><img src="../assets/examples/action_transfer_v116_far_poster.jpg" alt="点击播放视频" width="300"></a>
+  <a href="https://ironmanvincent.github.io/comfyui-minimax-h3-r2v-longvideo/docs/action-transfer-v116-far-preview.html"><img src="../assets/examples/action_transfer_v116_far_poster.jpg" alt="点击播放视频" width="300"></a>
 </p>
 
 ### v1.13 参考图 → 自动深度白模 → 成片（归档）
@@ -79,8 +79,8 @@
 ![人物参考图、自动深度白模、v1.13 成片三方对比](../assets/examples/action_transfer_v113_compare.jpg)
 
 <p align="center">
-  <a href="../assets/examples/action_transfer_v113_depth.mp4"><img src="../assets/examples/action_transfer_v113_depth_poster.jpg" alt="点击播放视频" width="300"></a>
-  <a href="../assets/examples/action_transfer_v113_demo.mp4"><img src="../assets/examples/action_transfer_v113_demo_poster.jpg" alt="点击播放视频" width="300"></a>
+  <a href="https://ironmanvincent.github.io/comfyui-minimax-h3-r2v-longvideo/docs/action-transfer-preview.html"><img src="../assets/examples/action_transfer_v113_depth_poster.jpg" alt="点击播放视频" width="300"></a>
+  <a href="https://ironmanvincent.github.io/comfyui-minimax-h3-r2v-longvideo/docs/action-transfer-preview.html"><img src="../assets/examples/action_transfer_v113_demo_poster.jpg" alt="点击播放视频" width="300"></a>
 </p>
 
 ## ⚠️ 已知限制（先看这 4 条）
@@ -147,10 +147,10 @@ v1.16 的核心变化是**远景小脸糊脸修复：人脸质检 + 自动分档
 ![动作迁移 v1.20 回归成片 6×2 联系表](../assets/examples/action_transfer_v120_frames_wide.jpg)
 
 <p align="center">
-  <a href="../assets/examples/action_transfer_v120_demo.mp4"><img src="../assets/examples/action_transfer_v120_poster.jpg" alt="点击播放视频" width="300"></a>
+  <a href="https://ironmanvincent.github.io/comfyui-minimax-h3-r2v-longvideo/docs/action-transfer-v1.20-preview.html"><img src="../assets/examples/action_transfer_v120_poster.jpg" alt="点击播放视频" width="300"></a>
 </p>
 
-- 回归成片视频：[`../assets/examples/action_transfer_v120_demo.mp4`](../assets/examples/action_transfer_v120_demo.mp4)（1088×1920 / 60fps / 765 帧 / 12.741s / H.264 + AAC）
+- 回归成片视频：[v1.20 在线预览页](https://ironmanvincent.github.io/comfyui-minimax-h3-r2v-longvideo/docs/action-transfer-v1.20-preview.html) 内播放（`../assets/examples/action_transfer_v120_demo.mp4` · 1088×1920 / 60fps / 765 帧 / 12.741s / H.264 + AAC）
 - 海报：[`../assets/examples/action_transfer_v120_poster.jpg`](../assets/examples/action_transfer_v120_poster.jpg)（12.55s 关键帧）
 - 联系表：[`../assets/examples/action_transfer_v120_frames_wide.jpg`](../assets/examples/action_transfer_v120_frames_wide.jpg)（6×2 共 12 格，1fps）· [`../assets/examples/action_transfer_v120_frames.jpg`](../assets/examples/action_transfer_v120_frames.jpg)（4×3 共 12 格）
 
@@ -161,12 +161,12 @@ v1.16 的核心变化是**远景小脸糊脸修复：人脸质检 + 自动分档
 ![人物参考图、自动深度白模、v1.13 成片三方对比（8.0s）](../assets/examples/action_transfer_v113_compare.jpg)
 
 <p align="center">
-  <a href="../assets/examples/action_transfer_v113_depth.mp4"><img src="../assets/examples/action_transfer_v113_depth_poster.jpg" alt="点击播放视频" width="300"></a>
-  <a href="../assets/examples/action_transfer_v113_demo.mp4"><img src="../assets/examples/action_transfer_v113_demo_poster.jpg" alt="点击播放视频" width="300"></a>
+  <a href="https://ironmanvincent.github.io/comfyui-minimax-h3-r2v-longvideo/docs/action-transfer-preview.html"><img src="../assets/examples/action_transfer_v113_depth_poster.jpg" alt="点击播放视频" width="300"></a>
+  <a href="https://ironmanvincent.github.io/comfyui-minimax-h3-r2v-longvideo/docs/action-transfer-preview.html"><img src="../assets/examples/action_transfer_v113_demo_poster.jpg" alt="点击播放视频" width="300"></a>
 </p>
 
-- 自动深度白模视频（中间产物）：[`../assets/examples/action_transfer_v113_depth.mp4`](../assets/examples/action_transfer_v113_depth.mp4)（368×640 / 24fps / 10s / 无音轨，仅保留轮廓与动作深度）
-- v1.13 成片视频：[`../assets/examples/action_transfer_v113_demo.mp4`](../assets/examples/action_transfer_v113_demo.mp4)（1088×1920 / 60fps / 594 帧 / 9.89s）
+- 自动深度白模视频（中间产物）：[v1.13 在线预览页同步播放](https://ironmanvincent.github.io/comfyui-minimax-h3-r2v-longvideo/docs/action-transfer-preview.html)（`../assets/examples/action_transfer_v113_depth.mp4` · 368×640 / 24fps / 10s / 无音轨，仅保留轮廓与动作深度）
+- v1.13 成片视频：[v1.13 在线预览页同步播放](https://ironmanvincent.github.io/comfyui-minimax-h3-r2v-longvideo/docs/action-transfer-preview.html)（`../assets/examples/action_transfer_v113_demo.mp4` · 1088×1920 / 60fps / 594 帧 / 9.89s）
 - 人物参考图：[`../assets/examples/action_transfer_v113_reference.jpg`](../assets/examples/action_transfer_v113_reference.jpg)（720×1280）
 
 > 出于隐私保护，仓库**不提供原始动作参考视频与原始音轨**；公开素材只包含参考图、去除人物细节的深度白模，以及最终成片。
@@ -184,12 +184,12 @@ v1.16 的核心变化是**远景小脸糊脸修复：人脸质检 + 自动分档
 > ▶ **在线预览**：[打开 v1.16 远景糊脸修复预览页](action-transfer-v116-far-preview.html)（含修复前后对比、10 秒测试 C2 成片、6 帧人脸放大与回归摘要）
 
 <p align="center">
-  <a href="../assets/examples/action_transfer_v116_far_demo.mp4"><img src="../assets/examples/action_transfer_v116_far_poster.jpg" alt="点击播放视频" width="300"></a>
+  <a href="https://ironmanvincent.github.io/comfyui-minimax-h3-r2v-longvideo/docs/action-transfer-v116-far-preview.html"><img src="../assets/examples/action_transfer_v116_far_poster.jpg" alt="点击播放视频" width="300"></a>
 </p>
 
 ![测试 C2 远景人脸 6 帧放大质检](../assets/examples/action_transfer_v116_far_faces.jpg)
 
-- 测试 C2 成片：[`../assets/examples/action_transfer_v116_far_demo.mp4`](../assets/examples/action_transfer_v116_far_demo.mp4)（1088×1904 / 24fps / 243 帧 / 10.12s；`SW_FACE_FIX=true`、提示词直出、关闭插帧）
+- 测试 C2 成片：[v1.16 在线预览页](https://ironmanvincent.github.io/comfyui-minimax-h3-r2v-longvideo/docs/action-transfer-v116-far-preview.html) 内播放（`../assets/examples/action_transfer_v116_far_demo.mp4` · 1088×1904 / 24fps / 243 帧 / 10.12s；`SW_FACE_FIX=true`、提示词直出、关闭插帧）
 - 远景人脸放大图：[`../assets/examples/action_transfer_v116_far_faces.jpg`](../assets/examples/action_transfer_v116_far_faces.jpg)（6 帧，实测脸宽 140.4–145.9px）
 - 近中景平衡档质检图：[`../assets/examples/action_transfer_v116_balance_faces.jpg`](../assets/examples/action_transfer_v116_balance_faces.jpg)（测试 E 6 帧，实测脸宽 311.8–363.2px）
 
