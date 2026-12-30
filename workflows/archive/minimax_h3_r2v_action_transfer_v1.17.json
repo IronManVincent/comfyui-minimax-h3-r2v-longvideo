@@ -1,0 +1,8431 @@
+{
+  "id": "minimax_h3_r2v_action_transfer_v1.16",
+  "revision": 0,
+  "last_node_id": 1912,
+  "last_link_id": 173,
+  "nodes": [
+    {
+      "id": 3,
+      "type": "LoadImage",
+      "pos": [
+        40,
+        1000
+      ],
+      "size": [
+        480,
+        360
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            7,
+            119,
+            140
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "campus_girl_new_outfit_v117.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "campus_girl_new_outfit_v117.png",
+        "upload": "image"
+      },
+      "color": "#2b5a52",
+      "bgcolor": "#1e403a",
+      "title": "人物参考图 <Picture 1>（双马尾女孩新服饰参考图）"
+    },
+    {
+      "id": 4,
+      "type": "PrimitiveStringMultiline",
+      "pos": [
+        40,
+        2600
+      ],
+      "size": [
+        460,
+        520
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            82
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PrimitiveStringMultiline"
+      },
+      "widgets_values": [
+        "主体定义（subject_definitions）：\n<Subject 1> 是 <Picture 1> 中的成年东亚少女，面部五官、脸型、清纯灵动的眼神、黑色双马尾与白色蝴蝶结发饰、冷白肤色、身材比例全部严格 1:1 锁定 <Picture 1>；皮肤在 <Picture 1> 基础上去黄提亮半个色阶，呈现冷粉白、半哑光、通透瓷感肌，保留真实毛孔与细绒毛，不油腻、不塑料、不蜡黄。全片仅此一人，不新增、不替换、不换脸。\n<Picture 1> 是 <Subject 1> 身份、面部、发型、体态、服饰配饰、场景光线与整体色调的唯一视觉基准：她穿浅雾蓝色挂脖短款针织运动背心、外搭轻薄白色短款防晒开衫、白色高腰百褶网球短裙、白色短袜与白色厚底运动鞋，佩戴黑色颈链与蝴蝶结发饰；服装款式、配色、材质与配饰不增不减，场景为深灰蓝至浅灰渐变的干净摄影棚，柔和顶光配淡淡侧逆光。\n<Subject 2> 是 <Video 1> 中白色3D人偶的全身舞蹈动作、重心变化、手臂动线、腰胯摆动、腿部踢摆与身体柔韧律动；仅提取动作骨架、节奏与发力方式，不保留白色人偶外观、材质与灰白模型质感。\n<Video 1> 是外部白模视频，提供 0.0–8.0s 的镜头顺序、景别切换、人物站位、剪辑节奏与舞蹈动作参考；成片动作幅度、节拍、镜头切换点与机位跟随 <Video 1>，不新增白模没有的走位与手势。\n<Audio 1> 是 <Video 1> 的同步原声轨，包含完整音乐、鼓点与现场声音，作为成片完整音轨 1:1 复用。\n\n概述（summary）：\n[reference generation + audio reuse] <Subject 1> 的 8 秒横版 16:9 单人舞蹈短片，真实摄影棚实拍质感，35mm 与 50mm 电影镜头，浅景深、细腻胶片颗粒；<Subject 1> 在深灰蓝渐变摄影棚中完整复现 <Video 1> 白模人偶的神之八秒舞蹈：0.0–0.7s 半身近景手臂前伸，0.7–1.6s 双手向镜头推近的广角透视，1.6–2.5s 全身侧踢腿，2.5–4.5s 腰胯波浪摆动，4.5–8.0s 连续转身、双手上举与收尾定格。她穿 <Picture 1> 的浅雾蓝背心、白色薄纱开衫与白色百褶网球短裙，开衫衣摆与百褶裙随舞步飘动；大幅动作中胸部、臀腿与大腿内侧软组织自然软弹跟随，发丝与配饰延迟摆动。成片完整复用 <Audio 1> 的原声，不生成对白与旁白。\n\n保留分析（retention_analysis）：\n<Subject 1>（身份、脸部、发型、体态、服饰配饰）：fully_preserved - 五官、脸型、眼睛、黑色双马尾、白色蝴蝶结、黑色颈链、浅雾蓝挂脖背心、白色薄纱开衫、白色高腰百褶网球短裙、白色短袜与白色厚底运动鞋全程 1:1 锁定 <Picture 1>，不漂移、不变脸、不换装、不增减配饰。\n<Picture 1>（场景、光向、色调）：fully_preserved - 深灰蓝至浅灰渐变摄影棚、柔和顶光与淡淡侧逆光延续，背景可加入与 <Video 1> 一致的淡粉银白流动光带，但不遮挡人物。\n<Subject 2>（白模舞蹈动作）：attribute_transfer - 白模的全身动作、重心转移、手臂动线、腰胯摆动、踢腿与收尾姿势完整转移到 <Subject 1>，不保留白色人偶外观与模型材质。\n<Video 1>（镜头、景别、剪辑节奏）：partially_preserved - 镜头顺序、景别切换点、人物位置、动作节拍与剪辑节奏跟随 <Video 1>；背景按 <Picture 1> 重新设计为深灰蓝摄影棚。\n<Audio 1>：fully_copy - <Audio 1> 原声 1:1 复用为成片完整音轨，保留音乐、鼓点与全部声音，不替换、不变速、不添加旁白。\n\n详细描述（detailed_description）：\n真实摄影棚实拍舞蹈视频，电影级写实摄影，35mm 与 50mm 镜头交替，f/2.8 浅景深，细腻胶片颗粒与自然传感器噪点；主光中性偏冷、去黄提亮，轮廓光只勾发丝、肩线与腰臀曲线；深灰蓝至浅灰渐变无缝摄影棚，背景有淡粉与银白抽象光带缓慢流动，地面干净有柔和接触阴影。全片真实皮肤质感，低磨皮不假面，冷白瓷感肌：脸颊、鼻梁、锁骨与肩头保留小面积克制柔光，T 区与面颊干爽柔雾，保留细小毛孔、细软绒毛、唇纹与自然肤色不均，脸、颈、肩、胸、手、腿肤色统一，拒绝塑料、蜡像、3D渲染与油画感。\n全局动作物理：每次转头、抬臂、踢腿、扭腰与重心落地都有预备、发力、惯性跟随、过冲回弹与阻尼收势；腰胯或胸腔先动，胸部、臀肉与大腿内侧软组织滞后半拍跟随，落底轻过冲后柔和回弹 2–3 次并逐次衰减停稳；发丝、蝴蝶结与白色薄纱开衫衣摆延迟跟随，幅度真实有重量，不僵硬、不橡皮、不高频抖动。全片无对白、无旁白、无歌词、无口型说话，<Subject 1> 始终闭唇或以自然笑意呼吸，<Audio 1> 为唯一声音。\n[Shot 1] 50mm 半身中近景，取景从腰线以上到头顶，头顶留白约 1/8，双肩外各留约 1/6，完整保留双马尾与蝴蝶结，不裁切头顶、不推近成大头特写；<Subject 1> 位于画面中央正对镜头，右臂向画面右前方伸展、左臂屈肘收在胸前，肩先发力、胸腔与腰侧随后转动，胸部软组织滞后半拍轻晃一次；她眼神明亮看向镜头，嘴角带自然浅笑；白色薄纱开衫衣摆与发丝随手臂方向轻飘；镜头轻微跟手横移，背景光带缓缓流动，<Audio 1> 音乐起拍同步。\n[Shot 2] At 00:00.700，切至 24mm 广角近景，镜头位于人物正前方略低角度，<Subject 1> 双手掌心张开向镜头推近，十指自然舒展、指节清晰，双臂形成画框把脸与上半身框在中间；她上身前倾再回弹，双肩带动胸部轻晃，白色开衫袖子随推手鼓起又落下；脸部保持清晰不畸变，眼睛看向镜头、笑容更开；镜头随双手推近轻微后拉再回正，背景光带从两侧掠过；全程无说话口型。\n[Shot 3] At 00:01.600，切至 28mm 全身广角，头顶到白色厚底运动鞋完整入画，头顶与脚底各留适当空白，不裁切四肢；<Subject 1> 单脚站稳、右腿向侧方踢起并轻点收回，双臂向两侧张开保持平衡；腰胯先向支撑腿偏移，白色百褶网球短裙随踢腿向外扬起再回落，薄纱开衫下摆与双马尾滞后半拍甩动；胸部与臀腿软组织随落地轻过冲、柔和回弹 2–3 次停稳；脚底与地面接触阴影自然，眼神看向镜头，嘴角上扬。\n[Shot 4] At 00:02.500，切至 35mm 中全身镜头，取景从头顶到大腿中下，头顶留白约 1/8；<Subject 1> 做连续腰胯波浪：胸腔先提、腰侧向右推胯再向左回摆，双膝微屈随重心起伏，右手抬到肩侧轻转手腕，左手沿身侧自然下压；胸部与臀肉滞后半拍跟随摆动，白色百褶裙褶随胯部左右滑动，薄纱开衫衣摆轻飘；她保持眼神交流，笑容轻松，发丝随头部小幅摆动；镜头稳定，背景光带缓慢流动。\n[Shot 5] At 00:04.500，切回 28mm 全身广角，完整展示头顶到鞋底；<Subject 1> 连续完成左右换重心与小步转身，双臂先向两侧打开，再向上举过头顶，手腕轻转、五指舒展，随后双手落到脸颊两侧再向斜上方打开；最后 7.2–8.0s 侧身定格，一手抬在肩上方、一手自然垂在身侧，腰胯轻摆收势，白色百褶裙与薄纱开衫余摆慢慢平息，双马尾自然回落；落地时胸部与臀腿软组织轻过冲后柔和回弹 2–3 次停稳；她看向镜头露出明亮甜笑，保持自然呼吸，镜头不推近、不裁切头顶与四肢。\n[Shot 6] At 00:07.200，延续上一镜不切镜，<Subject 1> 保持侧身收尾姿势，眼神从镜头一侧回到镜头，嘴角保持上扬，胸腔随呼吸轻微起伏，发丝与衣摆最后轻晃一次停稳；画面停在完整全身构图，背景光带柔和收束，<Audio 1> 原声继续到最后一帧。\n\n整体音景（overall_soundscape）：\n<Audio 1> 作为成片完整音轨 1:1 复用，原视频中的音乐、鼓点、节奏与现场声音全部保留，不额外添加或替换任何声音；全片无对白、无旁白、无歌词、无念白。\n\n非剧情音乐（non_diegetic_music）：\n<Audio 1> 中自带的音乐直接作为成片全部配乐 1:1 复用，保持原有速度、节拍、乐器与动态，不另编新曲、不叠加人声或歌词。"
+      ],
+      "widgets_values_named": {
+        "value": "主体定义（subject_definitions）：\n<Subject 1> 是 <Picture 1> 中的成年东亚少女，面部五官、脸型、清纯灵动的眼神、黑色双马尾与白色蝴蝶结发饰、冷白肤色、身材比例全部严格 1:1 锁定 <Picture 1>；皮肤在 <Picture 1> 基础上去黄提亮半个色阶，呈现冷粉白、半哑光、通透瓷感肌，保留真实毛孔与细绒毛，不油腻、不塑料、不蜡黄。全片仅此一人，不新增、不替换、不换脸。\n<Picture 1> 是 <Subject 1> 身份、面部、发型、体态、服饰配饰、场景光线与整体色调的唯一视觉基准：她穿浅雾蓝色挂脖短款针织运动背心、外搭轻薄白色短款防晒开衫、白色高腰百褶网球短裙、白色短袜与白色厚底运动鞋，佩戴黑色颈链与蝴蝶结发饰；服装款式、配色、材质与配饰不增不减，场景为深灰蓝至浅灰渐变的干净摄影棚，柔和顶光配淡淡侧逆光。\n<Subject 2> 是 <Video 1> 中白色3D人偶的全身舞蹈动作、重心变化、手臂动线、腰胯摆动、腿部踢摆与身体柔韧律动；仅提取动作骨架、节奏与发力方式，不保留白色人偶外观、材质与灰白模型质感。\n<Video 1> 是外部白模视频，提供 0.0–8.0s 的镜头顺序、景别切换、人物站位、剪辑节奏与舞蹈动作参考；成片动作幅度、节拍、镜头切换点与机位跟随 <Video 1>，不新增白模没有的走位与手势。\n<Audio 1> 是 <Video 1> 的同步原声轨，包含完整音乐、鼓点与现场声音，作为成片完整音轨 1:1 复用。\n\n概述（summary）：\n[reference generation + audio reuse] <Subject 1> 的 8 秒横版 16:9 单人舞蹈短片，真实摄影棚实拍质感，35mm 与 50mm 电影镜头，浅景深、细腻胶片颗粒；<Subject 1> 在深灰蓝渐变摄影棚中完整复现 <Video 1> 白模人偶的神之八秒舞蹈：0.0–0.7s 半身近景手臂前伸，0.7–1.6s 双手向镜头推近的广角透视，1.6–2.5s 全身侧踢腿，2.5–4.5s 腰胯波浪摆动，4.5–8.0s 连续转身、双手上举与收尾定格。她穿 <Picture 1> 的浅雾蓝背心、白色薄纱开衫与白色百褶网球短裙，开衫衣摆与百褶裙随舞步飘动；大幅动作中胸部、臀腿与大腿内侧软组织自然软弹跟随，发丝与配饰延迟摆动。成片完整复用 <Audio 1> 的原声，不生成对白与旁白。\n\n保留分析（retention_analysis）：\n<Subject 1>（身份、脸部、发型、体态、服饰配饰）：fully_preserved - 五官、脸型、眼睛、黑色双马尾、白色蝴蝶结、黑色颈链、浅雾蓝挂脖背心、白色薄纱开衫、白色高腰百褶网球短裙、白色短袜与白色厚底运动鞋全程 1:1 锁定 <Picture 1>，不漂移、不变脸、不换装、不增减配饰。\n<Picture 1>（场景、光向、色调）：fully_preserved - 深灰蓝至浅灰渐变摄影棚、柔和顶光与淡淡侧逆光延续，背景可加入与 <Video 1> 一致的淡粉银白流动光带，但不遮挡人物。\n<Subject 2>（白模舞蹈动作）：attribute_transfer - 白模的全身动作、重心转移、手臂动线、腰胯摆动、踢腿与收尾姿势完整转移到 <Subject 1>，不保留白色人偶外观与模型材质。\n<Video 1>（镜头、景别、剪辑节奏）：partially_preserved - 镜头顺序、景别切换点、人物位置、动作节拍与剪辑节奏跟随 <Video 1>；背景按 <Picture 1> 重新设计为深灰蓝摄影棚。\n<Audio 1>：fully_copy - <Audio 1> 原声 1:1 复用为成片完整音轨，保留音乐、鼓点与全部声音，不替换、不变速、不添加旁白。\n\n详细描述（detailed_description）：\n真实摄影棚实拍舞蹈视频，电影级写实摄影，35mm 与 50mm 镜头交替，f/2.8 浅景深，细腻胶片颗粒与自然传感器噪点；主光中性偏冷、去黄提亮，轮廓光只勾发丝、肩线与腰臀曲线；深灰蓝至浅灰渐变无缝摄影棚，背景有淡粉与银白抽象光带缓慢流动，地面干净有柔和接触阴影。全片真实皮肤质感，低磨皮不假面，冷白瓷感肌：脸颊、鼻梁、锁骨与肩头保留小面积克制柔光，T 区与面颊干爽柔雾，保留细小毛孔、细软绒毛、唇纹与自然肤色不均，脸、颈、肩、胸、手、腿肤色统一，拒绝塑料、蜡像、3D渲染与油画感。\n全局动作物理：每次转头、抬臂、踢腿、扭腰与重心落地都有预备、发力、惯性跟随、过冲回弹与阻尼收势；腰胯或胸腔先动，胸部、臀肉与大腿内侧软组织滞后半拍跟随，落底轻过冲后柔和回弹 2–3 次并逐次衰减停稳；发丝、蝴蝶结与白色薄纱开衫衣摆延迟跟随，幅度真实有重量，不僵硬、不橡皮、不高频抖动。全片无对白、无旁白、无歌词、无口型说话，<Subject 1> 始终闭唇或以自然笑意呼吸，<Audio 1> 为唯一声音。\n[Shot 1] 50mm 半身中近景，取景从腰线以上到头顶，头顶留白约 1/8，双肩外各留约 1/6，完整保留双马尾与蝴蝶结，不裁切头顶、不推近成大头特写；<Subject 1> 位于画面中央正对镜头，右臂向画面右前方伸展、左臂屈肘收在胸前，肩先发力、胸腔与腰侧随后转动，胸部软组织滞后半拍轻晃一次；她眼神明亮看向镜头，嘴角带自然浅笑；白色薄纱开衫衣摆与发丝随手臂方向轻飘；镜头轻微跟手横移，背景光带缓缓流动，<Audio 1> 音乐起拍同步。\n[Shot 2] At 00:00.700，切至 24mm 广角近景，镜头位于人物正前方略低角度，<Subject 1> 双手掌心张开向镜头推近，十指自然舒展、指节清晰，双臂形成画框把脸与上半身框在中间；她上身前倾再回弹，双肩带动胸部轻晃，白色开衫袖子随推手鼓起又落下；脸部保持清晰不畸变，眼睛看向镜头、笑容更开；镜头随双手推近轻微后拉再回正，背景光带从两侧掠过；全程无说话口型。\n[Shot 3] At 00:01.600，切至 28mm 全身广角，头顶到白色厚底运动鞋完整入画，头顶与脚底各留适当空白，不裁切四肢；<Subject 1> 单脚站稳、右腿向侧方踢起并轻点收回，双臂向两侧张开保持平衡；腰胯先向支撑腿偏移，白色百褶网球短裙随踢腿向外扬起再回落，薄纱开衫下摆与双马尾滞后半拍甩动；胸部与臀腿软组织随落地轻过冲、柔和回弹 2–3 次停稳；脚底与地面接触阴影自然，眼神看向镜头，嘴角上扬。\n[Shot 4] At 00:02.500，切至 35mm 中全身镜头，取景从头顶到大腿中下，头顶留白约 1/8；<Subject 1> 做连续腰胯波浪：胸腔先提、腰侧向右推胯再向左回摆，双膝微屈随重心起伏，右手抬到肩侧轻转手腕，左手沿身侧自然下压；胸部与臀肉滞后半拍跟随摆动，白色百褶裙褶随胯部左右滑动，薄纱开衫衣摆轻飘；她保持眼神交流，笑容轻松，发丝随头部小幅摆动；镜头稳定，背景光带缓慢流动。\n[Shot 5] At 00:04.500，切回 28mm 全身广角，完整展示头顶到鞋底；<Subject 1> 连续完成左右换重心与小步转身，双臂先向两侧打开，再向上举过头顶，手腕轻转、五指舒展，随后双手落到脸颊两侧再向斜上方打开；最后 7.2–8.0s 侧身定格，一手抬在肩上方、一手自然垂在身侧，腰胯轻摆收势，白色百褶裙与薄纱开衫余摆慢慢平息，双马尾自然回落；落地时胸部与臀腿软组织轻过冲后柔和回弹 2–3 次停稳；她看向镜头露出明亮甜笑，保持自然呼吸，镜头不推近、不裁切头顶与四肢。\n[Shot 6] At 00:07.200，延续上一镜不切镜，<Subject 1> 保持侧身收尾姿势，眼神从镜头一侧回到镜头，嘴角保持上扬，胸腔随呼吸轻微起伏，发丝与衣摆最后轻晃一次停稳；画面停在完整全身构图，背景光带柔和收束，<Audio 1> 原声继续到最后一帧。\n\n整体音景（overall_soundscape）：\n<Audio 1> 作为成片完整音轨 1:1 复用，原视频中的音乐、鼓点、节奏与现场声音全部保留，不额外添加或替换任何声音；全片无对白、无旁白、无歌词、无念白。\n\n非剧情音乐（non_diegetic_music）：\n<Audio 1> 中自带的音乐直接作为成片全部配乐 1:1 复用，保持原有速度、节拍、乐器与动态，不另编新曲、不叠加人声或歌词。"
+      },
+      "color": "#2a3b4d",
+      "bgcolor": "#1d2a38",
+      "title": "有参考视频提示词（v1.17 神之八秒 · 双马尾女孩 · <Picture 1>/<Video 1>/<Audio 1>）"
+    },
+    {
+      "id": 5,
+      "type": "PrimitiveFloat",
+      "pos": [
+        1100,
+        2160
+      ],
+      "size": [
+        260,
+        80
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "FLOAT",
+          "type": "FLOAT",
+          "links": [
+            182
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PrimitiveFloat"
+      },
+      "widgets_values": [
+        10.0
+      ],
+      "widgets_values_named": {
+        "value": 10.0
+      },
+      "color": "#2a3b4d",
+      "bgcolor": "#1d2a38",
+      "title": "无参考视频时的回退时长(秒)（仅提示词直出使用）"
+    },
+    {
+      "id": 7,
+      "type": "ResolutionSelector",
+      "pos": [
+        1100,
+        2320
+      ],
+      "size": [
+        320,
+        160
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "width",
+          "type": "INT",
+          "links": [
+            196
+          ]
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "links": [
+            198
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ResolutionSelector"
+      },
+      "widgets_values": [
+        "9:16 (Portrait Widescreen)",
+        0.5,
+        32
+      ],
+      "widgets_values_named": {
+        "aspect_ratio": "9:16 (Portrait Widescreen)",
+        "megapixels": 0.5,
+        "multiple": 32
+      },
+      "color": "#2a3b4d",
+      "bgcolor": "#1d2a38"
+    },
+    {
+      "id": 8,
+      "type": "UNETLoader",
+      "pos": [
+        1780,
+        1640
+      ],
+      "size": [
+        340,
+        80
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            3
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "UNETLoader"
+      },
+      "widgets_values": [
+        "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+        "default"
+      ],
+      "widgets_values_named": {
+        "unet_name": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+        "weight_dtype": "default"
+      },
+      "color": "#2a3b4d",
+      "bgcolor": "#1d2a38"
+    },
+    {
+      "id": 9,
+      "type": "MiniMaxH3TurboLoRA",
+      "pos": [
+        1780,
+        1760
+      ],
+      "size": [
+        440,
+        160
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "model",
+          "name": "model",
+          "type": "MODEL",
+          "link": 3
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            67
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MiniMaxH3TurboLoRA"
+      },
+      "widgets_values": [
+        "minimax_h3_turbo_v4_step600_ema.safetensors",
+        1.0,
+        true
+      ],
+      "widgets_values_named": {
+        "lora_name": "minimax_h3_turbo_v4_step600_ema.safetensors",
+        "strength": 1.0,
+        "low_vram": true
+      },
+      "color": "#2a3b4d",
+      "bgcolor": "#1d2a38"
+    },
+    {
+      "id": 10,
+      "type": "CLIPLoader",
+      "pos": [
+        2300,
+        1640
+      ],
+      "size": [
+        420,
+        120
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            4,
+            116,
+            137
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPLoader"
+      },
+      "widgets_values": [
+        "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+        "minimax",
+        "default"
+      ],
+      "widgets_values_named": {
+        "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+        "type": "minimax",
+        "device": "default"
+      },
+      "color": "#2a3b4d",
+      "bgcolor": "#1d2a38"
+    },
+    {
+      "id": 11,
+      "type": "VAELoader",
+      "pos": [
+        2300,
+        1800
+      ],
+      "size": [
+        340,
+        80
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            5,
+            23,
+            117,
+            134,
+            138,
+            155
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAELoader"
+      },
+      "widgets_values": [
+        "minimax_h3_video_vae_fp16.safetensors"
+      ],
+      "widgets_values_named": {
+        "vae_name": "minimax_h3_video_vae_fp16.safetensors"
+      },
+      "color": "#2a3b4d",
+      "bgcolor": "#1d2a38"
+    },
+    {
+      "id": 12,
+      "type": "VAELoader",
+      "pos": [
+        2300,
+        1920
+      ],
+      "size": [
+        340,
+        80
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            6,
+            25,
+            118,
+            136,
+            139
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAELoader"
+      },
+      "widgets_values": [
+        "minimax_h3_audio_vae_fp32.safetensors"
+      ],
+      "widgets_values_named": {
+        "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+      },
+      "color": "#2a3b4d",
+      "bgcolor": "#1d2a38"
+    },
+    {
+      "id": 13,
+      "type": "MiniMaxH3ReferenceToVideo",
+      "pos": [
+        2780,
+        1940
+      ],
+      "size": [
+        480,
+        480
+      ],
+      "flags": {},
+      "order": 34,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "clip",
+          "name": "clip",
+          "type": "CLIP",
+          "link": 4
+        },
+        {
+          "localized_name": "vae",
+          "name": "vae",
+          "type": "VAE",
+          "link": 5,
+          "shape": 7
+        },
+        {
+          "localized_name": "audio_vae",
+          "name": "audio_vae",
+          "type": "VAE",
+          "link": 6,
+          "shape": 7
+        },
+        {
+          "localized_name": "ref_images.ref_image_0",
+          "name": "ref_images.ref_image_0",
+          "type": "IMAGE",
+          "link": 7,
+          "shape": 7
+        },
+        {
+          "localized_name": "ref_videos.ref_video_0",
+          "name": "ref_videos.ref_video_0",
+          "type": "IMAGE",
+          "link": 8,
+          "shape": 7
+        },
+        {
+          "localized_name": "ref_audios.ref_audio_0",
+          "name": "ref_audios.ref_audio_0",
+          "type": "AUDIO",
+          "link": 220,
+          "shape": 7
+        },
+        {
+          "localized_name": "prompt",
+          "name": "prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "prompt"
+          },
+          "link": 10
+        },
+        {
+          "localized_name": "width",
+          "name": "width",
+          "type": "INT",
+          "widget": {
+            "name": "width"
+          },
+          "link": 200
+        },
+        {
+          "localized_name": "height",
+          "name": "height",
+          "type": "INT",
+          "widget": {
+            "name": "height"
+          },
+          "link": 201
+        },
+        {
+          "localized_name": "length",
+          "name": "length",
+          "type": "INT",
+          "widget": {
+            "name": "length"
+          },
+          "link": 185
+        }
+      ],
+      "outputs": [
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "links": [
+            15
+          ]
+        },
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            21
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MiniMaxH3ReferenceToVideo"
+      },
+      "widgets_values": [
+        "",
+        544,
+        960,
+        243,
+        "match"
+      ],
+      "widgets_values_named": {
+        "prompt": "",
+        "width": 544,
+        "height": 960,
+        "length": 243,
+        "ref_image_size": "match"
+      },
+      "color": "#2a3b4d",
+      "bgcolor": "#1d2a38",
+      "title": "平衡档 H3 R2V（544×960 · 243帧 · 日常）"
+    },
+    {
+      "id": 14,
+      "type": "BasicGuider",
+      "pos": [
+        3320,
+        1860
+      ],
+      "size": [
+        260,
+        80
+      ],
+      "flags": {},
+      "order": 35,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "model",
+          "name": "model",
+          "type": "MODEL",
+          "link": 14
+        },
+        {
+          "localized_name": "conditioning",
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 15
+        }
+      ],
+      "outputs": [
+        {
+          "name": "GUIDER",
+          "type": "GUIDER",
+          "links": [
+            18
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "BasicGuider"
+      },
+      "widgets_values": null,
+      "color": "#2a3b4d",
+      "bgcolor": "#1d2a38"
+    },
+    {
+      "id": 15,
+      "type": "BasicScheduler",
+      "pos": [
+        3320,
+        1980
+      ],
+      "size": [
+        300,
+        120
+      ],
+      "flags": {},
+      "order": 25,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "model",
+          "name": "model",
+          "type": "MODEL",
+          "link": 16
+        }
+      ],
+      "outputs": [
+        {
+          "name": "SIGMAS",
+          "type": "SIGMAS",
+          "links": [
+            20,
+            131,
+            152
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "BasicScheduler"
+      },
+      "widgets_values": [
+        "simple",
+        8,
+        1.0
+      ],
+      "widgets_values_named": {
+        "scheduler": "simple",
+        "steps": 8,
+        "denoise": 1.0
+      },
+      "color": "#2a3b4d",
+      "bgcolor": "#1d2a38"
+    },
+    {
+      "id": 16,
+      "type": "MiniMaxH3TurboSampler",
+      "pos": [
+        3320,
+        2140
+      ],
+      "size": [
+        300,
+        80
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "SAMPLER",
+          "type": "SAMPLER",
+          "links": [
+            19,
+            130,
+            151
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MiniMaxH3TurboSampler"
+      },
+      "widgets_values": null,
+      "color": "#2a3b4d",
+      "bgcolor": "#1d2a38"
+    },
+    {
+      "id": 17,
+      "type": "RandomNoise",
+      "pos": [
+        3320,
+        2260
+      ],
+      "size": [
+        300,
+        80
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "NOISE",
+          "type": "NOISE",
+          "links": [
+            17,
+            128,
+            149
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "RandomNoise"
+      },
+      "widgets_values": [
+        425848985176389,
+        "randomize"
+      ],
+      "widgets_values_named": {
+        "noise_seed": 425848985176389,
+        "control_after_generate": "randomize"
+      },
+      "color": "#2a3b4d",
+      "bgcolor": "#1d2a38"
+    },
+    {
+      "id": 18,
+      "type": "SamplerCustomAdvanced",
+      "pos": [
+        3700,
+        2000
+      ],
+      "size": [
+        300,
+        160
+      ],
+      "flags": {},
+      "order": 36,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "noise",
+          "name": "noise",
+          "type": "NOISE",
+          "link": 17
+        },
+        {
+          "localized_name": "guider",
+          "name": "guider",
+          "type": "GUIDER",
+          "link": 18
+        },
+        {
+          "localized_name": "sampler",
+          "name": "sampler",
+          "type": "SAMPLER",
+          "link": 19
+        },
+        {
+          "localized_name": "sigmas",
+          "name": "sigmas",
+          "type": "SIGMAS",
+          "link": 20
+        },
+        {
+          "localized_name": "latent_image",
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 21
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "LATENT",
+          "links": [
+            22,
+            24
+          ]
+        },
+        {
+          "name": "denoised_output",
+          "type": "LATENT",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SamplerCustomAdvanced"
+      },
+      "widgets_values": null,
+      "color": "#2a3b4d",
+      "bgcolor": "#1d2a38"
+    },
+    {
+      "id": 19,
+      "type": "VAEDecode",
+      "pos": [
+        4080,
+        1900
+      ],
+      "size": [
+        260,
+        80
+      ],
+      "flags": {},
+      "order": 37,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "samples",
+          "name": "samples",
+          "type": "LATENT",
+          "link": 22
+        },
+        {
+          "localized_name": "vae",
+          "name": "vae",
+          "type": "VAE",
+          "link": 23,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            158
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEDecode"
+      },
+      "widgets_values": null,
+      "color": "#2a3b4d",
+      "bgcolor": "#1d2a38",
+      "title": "平衡档 VAEDecode（544×960）"
+    },
+    {
+      "id": 20,
+      "type": "VAEDecodeAudio",
+      "pos": [
+        4080,
+        2040
+      ],
+      "size": [
+        260,
+        80
+      ],
+      "flags": {},
+      "order": 38,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "samples",
+          "name": "samples",
+          "type": "LATENT",
+          "link": 24
+        },
+        {
+          "localized_name": "vae",
+          "name": "vae",
+          "type": "VAE",
+          "link": 25,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "links": [
+            161
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEDecodeAudio"
+      },
+      "widgets_values": null,
+      "color": "#2a3b4d",
+      "bgcolor": "#1d2a38",
+      "title": "平衡档 VAEDecodeAudio"
+    },
+    {
+      "id": 21,
+      "type": "CreateVideo",
+      "pos": [
+        4080,
+        2200
+      ],
+      "size": [
+        280,
+        200
+      ],
+      "flags": {},
+      "order": 39,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "link": 164
+        },
+        {
+          "localized_name": "audio",
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 165
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [
+            28,
+            71
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CreateVideo"
+      },
+      "widgets_values": [
+        24.0,
+        "auto",
+        "sRGB",
+        "auto",
+        "none"
+      ],
+      "widgets_values_named": {
+        "fps": 24.0,
+        "bit_depth": "auto",
+        "color_space": "sRGB",
+        "chroma_subsampling": "auto",
+        "codec": "none"
+      },
+      "color": "#2a3b4d",
+      "bgcolor": "#1d2a38",
+      "title": "CreateVideo（质检自动档位输出）"
+    },
+    {
+      "id": 25,
+      "type": "ConcatenateVideo",
+      "pos": [
+        4420,
+        2220
+      ],
+      "size": [
+        280,
+        160
+      ],
+      "flags": {},
+      "order": 40,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "videos.video0",
+          "name": "videos.video0",
+          "type": "VIDEO",
+          "link": 28,
+          "shape": 7
+        },
+        {
+          "localized_name": "complete_audio",
+          "name": "complete_audio",
+          "type": "AUDIO",
+          "link": null,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [
+            30
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ConcatenateVideo"
+      },
+      "widgets_values": [
+        "auto"
+      ],
+      "widgets_values_named": {
+        "codec": "auto"
+      },
+      "color": "#2a3b4d",
+      "bgcolor": "#1d2a38",
+      "title": "转 VideoFromList（可安全切片）"
+    },
+    {
+      "id": 30,
+      "type": "StartLoop",
+      "pos": [
+        40,
+        4260
+      ],
+      "size": [
+        360,
+        240
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "parent_iteration",
+          "name": "parent_iteration",
+          "type": "INT",
+          "link": null
+        },
+        {
+          "localized_name": "initial_iteration_value",
+          "name": "initial_iteration_value",
+          "type": "*",
+          "link": null
+        },
+        {
+          "name": "mode.max_iteration",
+          "localized_name": "mode.max_iteration",
+          "type": "INT",
+          "link": 187
+        }
+      ],
+      "outputs": [
+        {
+          "name": "iteration_index",
+          "type": "INT",
+          "links": [
+            29
+          ]
+        },
+        {
+          "name": "is_first",
+          "type": "BOOLEAN",
+          "links": []
+        },
+        {
+          "name": "is_last",
+          "type": "BOOLEAN",
+          "links": []
+        },
+        {
+          "name": "list_item",
+          "type": "*",
+          "links": []
+        },
+        {
+          "name": "current_iteration_value",
+          "type": "*",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "StartLoop"
+      },
+      "widgets_values": [
+        "For",
+        0,
+        3,
+        1,
+        false
+      ],
+      "widgets_values_named": {
+        "mode": "For",
+        "mode.start_iteration_index": 0,
+        "mode.max_iteration": 3,
+        "mode.step": 1,
+        "cache_iterations": false
+      },
+      "color": "#3d2f1f",
+      "bgcolor": "#5a4626",
+      "title": "② SeedVR2循环 起点（动态段数 = ceil(帧数/81)）"
+    },
+    {
+      "id": 31,
+      "type": "easy simpleMath",
+      "pos": [
+        440,
+        4320
+      ],
+      "size": [
+        240,
+        120
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "a",
+          "name": "a",
+          "type": "*",
+          "link": 29
+        }
+      ],
+      "outputs": [
+        {
+          "name": "int",
+          "type": "INT",
+          "links": []
+        },
+        {
+          "name": "float",
+          "type": "FLOAT",
+          "links": [
+            31
+          ]
+        },
+        {
+          "name": "boolean",
+          "type": "BOOLEAN",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "easy simpleMath"
+      },
+      "widgets_values": [
+        "a * 3.375"
+      ],
+      "widgets_values_named": {
+        "value": "a * 3.375"
+      },
+      "color": "#3d2f1f",
+      "bgcolor": "#5a4626",
+      "title": "start = i×81/24 s"
+    },
+    {
+      "id": 32,
+      "type": "Video Slice",
+      "pos": [
+        720,
+        4300
+      ],
+      "size": [
+        280,
+        160
+      ],
+      "flags": {},
+      "order": 41,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "video",
+          "name": "video",
+          "type": "VIDEO",
+          "link": 30
+        },
+        {
+          "localized_name": "start_time",
+          "name": "start_time",
+          "type": "FLOAT",
+          "widget": {
+            "name": "start_time"
+          },
+          "link": 31
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [
+            32
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "Video Slice"
+      },
+      "widgets_values": [
+        0.0,
+        3.3541667,
+        false
+      ],
+      "widgets_values_named": {
+        "start_time": 0.0,
+        "duration": 3.3541667,
+        "strict_duration": false
+      },
+      "color": "#3d2f1f",
+      "bgcolor": "#5a4626",
+      "title": "切一组 81 帧"
+    },
+    {
+      "id": 33,
+      "type": "GetVideoComponents",
+      "pos": [
+        1040,
+        4300
+      ],
+      "size": [
+        280,
+        160
+      ],
+      "flags": {},
+      "order": 42,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "video",
+          "name": "video",
+          "type": "VIDEO",
+          "link": 32
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": [
+            33,
+            113
+          ]
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "links": []
+        },
+        {
+          "name": "fps",
+          "type": "FLOAT",
+          "links": [
+            51
+          ]
+        },
+        {
+          "name": "bit_depth",
+          "type": "COMBO",
+          "links": []
+        },
+        {
+          "name": "color_space",
+          "type": "COMBO",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "GetVideoComponents"
+      },
+      "widgets_values": null,
+      "color": "#3d2f1f",
+      "bgcolor": "#5a4626"
+    },
+    {
+      "id": 34,
+      "type": "ResizeImageMaskNode",
+      "pos": [
+        1360,
+        4300
+      ],
+      "size": [
+        320,
+        160
+      ],
+      "flags": {},
+      "order": 43,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "input",
+          "name": "input",
+          "type": "COMFY_MATCHTYPE_V3",
+          "link": 33
+        }
+      ],
+      "outputs": [
+        {
+          "name": "resized",
+          "type": "*",
+          "links": [
+            108
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ResizeImageMaskNode"
+      },
+      "widgets_values": [
+        "scale by multiplier",
+        2,
+        "lanczos"
+      ],
+      "widgets_values_named": {
+        "resize_type": "scale by multiplier",
+        "resize_type.multiplier": 2,
+        "scale_method": "lanczos"
+      },
+      "color": "#3d2f1f",
+      "bgcolor": "#5a4626",
+      "title": "×2 放大 1088×1920"
+    },
+    {
+      "id": 35,
+      "type": "SeedVR2Preprocess",
+      "pos": [
+        1720,
+        4340
+      ],
+      "size": [
+        260,
+        80
+      ],
+      "flags": {},
+      "order": 44,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "resized_images",
+          "name": "resized_images",
+          "type": "IMAGE",
+          "link": 111
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": [
+            35
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SeedVR2Preprocess"
+      },
+      "widgets_values": null,
+      "color": "#3d2f1f",
+      "bgcolor": "#5a4626"
+    },
+    {
+      "id": 36,
+      "type": "VAELoader",
+      "pos": [
+        2020,
+        4220
+      ],
+      "size": [
+        300,
+        80
+      ],
+      "flags": {},
+      "order": 16,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            36,
+            47
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAELoader"
+      },
+      "widgets_values": [
+        "seedvr2_ema_vae_fp16.safetensors"
+      ],
+      "widgets_values_named": {
+        "vae_name": "seedvr2_ema_vae_fp16.safetensors"
+      },
+      "color": "#3d2f1f",
+      "bgcolor": "#5a4626",
+      "title": "SeedVR2 VAE（悬于 37 上方）"
+    },
+    {
+      "id": 37,
+      "type": "VAEEncodeTiled",
+      "pos": [
+        2020,
+        4340
+      ],
+      "size": [
+        320,
+        240
+      ],
+      "flags": {},
+      "order": 45,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "pixels",
+          "name": "pixels",
+          "type": "IMAGE",
+          "link": 35
+        },
+        {
+          "localized_name": "vae",
+          "name": "vae",
+          "type": "VAE",
+          "link": 36,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            37
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEEncodeTiled"
+      },
+      "widgets_values": [
+        512,
+        128,
+        64,
+        8
+      ],
+      "widgets_values_named": {
+        "tile_size": 512,
+        "overlap": 128,
+        "temporal_size": 64,
+        "temporal_overlap": 8
+      },
+      "color": "#3d2f1f",
+      "bgcolor": "#5a4626"
+    },
+    {
+      "id": 38,
+      "type": "UNETLoader",
+      "pos": [
+        2730,
+        4220
+      ],
+      "size": [
+        340,
+        120
+      ],
+      "flags": {},
+      "order": 17,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            38,
+            40
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "UNETLoader"
+      },
+      "widgets_values": [
+        "seedvr2_3b_int8_convrot.safetensors",
+        "default"
+      ],
+      "widgets_values_named": {
+        "unet_name": "seedvr2_3b_int8_convrot.safetensors",
+        "weight_dtype": "default"
+      },
+      "color": "#3d2f1f",
+      "bgcolor": "#5a4626",
+      "title": "SeedVR2 UNet（悬于 40 上方）"
+    },
+    {
+      "id": 39,
+      "type": "SeedVR2TemporalChunk",
+      "pos": [
+        2380,
+        4340
+      ],
+      "size": [
+        320,
+        160
+      ],
+      "flags": {},
+      "order": 46,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "latent",
+          "name": "latent",
+          "type": "LATENT",
+          "link": 37
+        }
+      ],
+      "outputs": [
+        {
+          "name": "latents",
+          "type": "LATENT",
+          "links": [
+            39,
+            43
+          ]
+        },
+        {
+          "name": "temporal_overlap",
+          "type": "INT",
+          "links": [
+            45
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SeedVR2TemporalChunk"
+      },
+      "widgets_values": [
+        1,
+        "manual",
+        25
+      ],
+      "widgets_values_named": {
+        "temporal_overlap": 1,
+        "chunking_mode": "manual",
+        "chunking_mode.frames_per_chunk": 25
+      },
+      "color": "#3d2f1f",
+      "bgcolor": "#5a4626",
+      "title": "时间分块 25帧"
+    },
+    {
+      "id": 40,
+      "type": "SeedVR2Conditioning",
+      "pos": [
+        2760,
+        4380
+      ],
+      "size": [
+        280,
+        120
+      ],
+      "flags": {},
+      "order": 47,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "model",
+          "name": "model",
+          "type": "MODEL",
+          "link": 38
+        },
+        {
+          "localized_name": "vae_conditioning",
+          "name": "vae_conditioning",
+          "type": "LATENT",
+          "link": 39
+        }
+      ],
+      "outputs": [
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "links": [
+            41
+          ]
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "links": [
+            42
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SeedVR2Conditioning"
+      },
+      "widgets_values": null,
+      "color": "#3d2f1f",
+      "bgcolor": "#5a4626"
+    },
+    {
+      "id": 41,
+      "type": "KSampler",
+      "pos": [
+        3100,
+        4320
+      ],
+      "size": [
+        320,
+        280
+      ],
+      "flags": {},
+      "order": 48,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "model",
+          "name": "model",
+          "type": "MODEL",
+          "link": 40
+        },
+        {
+          "localized_name": "positive",
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 41
+        },
+        {
+          "localized_name": "negative",
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 42
+        },
+        {
+          "localized_name": "latent_image",
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 43
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            44
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "KSampler"
+      },
+      "widgets_values": [
+        959948902156062,
+        "fixed",
+        1,
+        1.0,
+        "euler",
+        "simple",
+        0.25
+      ],
+      "widgets_values_named": {
+        "seed": 959948902156062,
+        "control_after_generate": "fixed",
+        "steps": 1,
+        "cfg": 1.0,
+        "sampler_name": "euler",
+        "scheduler": "simple",
+        "denoise": 0.25
+      },
+      "color": "#3d2f1f",
+      "bgcolor": "#5a4626",
+      "title": "SeedVR2 采样 1步 d0.25"
+    },
+    {
+      "id": 42,
+      "type": "SeedVR2TemporalMerge",
+      "pos": [
+        3460,
+        4360
+      ],
+      "size": [
+        260,
+        120
+      ],
+      "flags": {},
+      "order": 49,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "latents",
+          "name": "latents",
+          "type": "LATENT",
+          "link": 44
+        },
+        {
+          "localized_name": "temporal_overlap",
+          "name": "temporal_overlap",
+          "type": "INT",
+          "link": 45
+        }
+      ],
+      "outputs": [
+        {
+          "name": "latent",
+          "type": "LATENT",
+          "links": [
+            46
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SeedVR2TemporalMerge"
+      },
+      "widgets_values": null,
+      "color": "#3d2f1f",
+      "bgcolor": "#5a4626"
+    },
+    {
+      "id": 43,
+      "type": "VAEDecodeTiled",
+      "pos": [
+        3780,
+        4320
+      ],
+      "size": [
+        320,
+        240
+      ],
+      "flags": {},
+      "order": 50,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "samples",
+          "name": "samples",
+          "type": "LATENT",
+          "link": 46
+        },
+        {
+          "localized_name": "vae",
+          "name": "vae",
+          "type": "VAE",
+          "link": 47,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            48
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEDecodeTiled"
+      },
+      "widgets_values": [
+        512,
+        128,
+        64,
+        8
+      ],
+      "widgets_values_named": {
+        "tile_size": 512,
+        "overlap": 128,
+        "temporal_size": 64,
+        "temporal_overlap": 8
+      },
+      "color": "#3d2f1f",
+      "bgcolor": "#5a4626"
+    },
+    {
+      "id": 44,
+      "type": "SeedVR2PostProcessing",
+      "pos": [
+        4160,
+        4360
+      ],
+      "size": [
+        320,
+        120
+      ],
+      "flags": {},
+      "order": 51,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "link": 48
+        },
+        {
+          "localized_name": "original_resized_images",
+          "name": "original_resized_images",
+          "type": "IMAGE",
+          "link": 112
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": [
+            50
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SeedVR2PostProcessing"
+      },
+      "widgets_values": [
+        "adain"
+      ],
+      "widgets_values_named": {
+        "color_correction_method": "adain"
+      },
+      "color": "#3d2f1f",
+      "bgcolor": "#5a4626"
+    },
+    {
+      "id": 45,
+      "type": "CreateVideo",
+      "pos": [
+        4520,
+        4320
+      ],
+      "size": [
+        280,
+        200
+      ],
+      "flags": {},
+      "order": 52,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "link": 50
+        },
+        {
+          "localized_name": "audio",
+          "name": "audio",
+          "type": "AUDIO",
+          "link": null
+        },
+        {
+          "localized_name": "fps",
+          "name": "fps",
+          "type": "FLOAT",
+          "widget": {
+            "name": "fps"
+          },
+          "link": 51
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [
+            52
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CreateVideo"
+      },
+      "widgets_values": [
+        24,
+        "auto",
+        "sRGB",
+        "auto",
+        "auto"
+      ],
+      "widgets_values_named": {
+        "fps": 24,
+        "bit_depth": "auto",
+        "color_space": "sRGB",
+        "chroma_subsampling": "auto",
+        "codec": "auto"
+      },
+      "color": "#3d2f1f",
+      "bgcolor": "#5a4626"
+    },
+    {
+      "id": 46,
+      "type": "EndLoop",
+      "pos": [
+        4840,
+        4340
+      ],
+      "size": [
+        280,
+        160
+      ],
+      "flags": {},
+      "order": 53,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "output_value",
+          "name": "output_value",
+          "type": "*",
+          "link": 52
+        },
+        {
+          "localized_name": "next_iteration_value",
+          "name": "next_iteration_value",
+          "type": "*",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "outputs",
+          "type": "*",
+          "links": [
+            53
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "EndLoop"
+      },
+      "widgets_values": [
+        true
+      ],
+      "widgets_values_named": {
+        "accumulate": true
+      },
+      "color": "#3d2f1f",
+      "bgcolor": "#5a4626",
+      "title": "② 循环终点 累加"
+    },
+    {
+      "id": 47,
+      "type": "ConcatenateVideo",
+      "pos": [
+        5160,
+        4340
+      ],
+      "size": [
+        280,
+        160
+      ],
+      "flags": {},
+      "order": 54,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "videos.video0",
+          "name": "videos.video0",
+          "type": "VIDEO",
+          "link": 53,
+          "shape": 7
+        },
+        {
+          "localized_name": "complete_audio",
+          "name": "complete_audio",
+          "type": "AUDIO",
+          "link": null,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [
+            72
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ConcatenateVideo"
+      },
+      "widgets_values": [
+        "auto"
+      ],
+      "widgets_values_named": {
+        "codec": "auto"
+      },
+      "color": "#3d2f1f",
+      "bgcolor": "#5a4626",
+      "title": "② 拼接 1088×1920"
+    },
+    {
+      "id": 50,
+      "type": "StartLoop",
+      "pos": [
+        440,
+        5100
+      ],
+      "size": [
+        360,
+        240
+      ],
+      "flags": {},
+      "order": 18,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "parent_iteration",
+          "name": "parent_iteration",
+          "type": "INT",
+          "link": null
+        },
+        {
+          "localized_name": "initial_iteration_value",
+          "name": "initial_iteration_value",
+          "type": "*",
+          "link": null
+        },
+        {
+          "name": "mode.max_iteration",
+          "localized_name": "mode.max_iteration",
+          "type": "INT",
+          "link": 188
+        }
+      ],
+      "outputs": [
+        {
+          "name": "iteration_index",
+          "type": "INT",
+          "links": [
+            54
+          ]
+        },
+        {
+          "name": "is_first",
+          "type": "BOOLEAN",
+          "links": []
+        },
+        {
+          "name": "is_last",
+          "type": "BOOLEAN",
+          "links": []
+        },
+        {
+          "name": "list_item",
+          "type": "*",
+          "links": []
+        },
+        {
+          "name": "current_iteration_value",
+          "type": "*",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "StartLoop"
+      },
+      "widgets_values": [
+        "For",
+        0,
+        9,
+        1,
+        false
+      ],
+      "widgets_values_named": {
+        "mode": "For",
+        "mode.start_iteration_index": 0,
+        "mode.max_iteration": 9,
+        "mode.step": 1,
+        "cache_iterations": false
+      },
+      "color": "#253d33",
+      "bgcolor": "#1f5a40",
+      "title": "③ RIFE循环 起点（动态段数 = ceil(60fps总帧/66)）"
+    },
+    {
+      "id": 51,
+      "type": "easy simpleMath",
+      "pos": [
+        840,
+        5160
+      ],
+      "size": [
+        240,
+        120
+      ],
+      "flags": {},
+      "order": 19,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "a",
+          "name": "a",
+          "type": "*",
+          "link": 54
+        }
+      ],
+      "outputs": [
+        {
+          "name": "int",
+          "type": "INT",
+          "links": []
+        },
+        {
+          "name": "float",
+          "type": "FLOAT",
+          "links": [
+            56
+          ]
+        },
+        {
+          "name": "boolean",
+          "type": "BOOLEAN",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "easy simpleMath"
+      },
+      "widgets_values": [
+        "a * 1.1"
+      ],
+      "widgets_values_named": {
+        "value": "a * 1.1"
+      },
+      "color": "#253d33",
+      "bgcolor": "#1f5a40",
+      "title": "RIFE 段起点 = i × 1.1s（66 帧@60fps）"
+    },
+    {
+      "id": 52,
+      "type": "Video Slice",
+      "pos": [
+        1120,
+        5140
+      ],
+      "size": [
+        280,
+        160
+      ],
+      "flags": {},
+      "order": 56,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "video",
+          "name": "video",
+          "type": "VIDEO",
+          "link": 97
+        },
+        {
+          "localized_name": "start_time",
+          "name": "start_time",
+          "type": "FLOAT",
+          "widget": {
+            "name": "start_time"
+          },
+          "link": 56
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [
+            57
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "Video Slice"
+      },
+      "widgets_values": [
+        0.0,
+        1.125,
+        false
+      ],
+      "widgets_values_named": {
+        "start_time": 0.0,
+        "duration": 1.125,
+        "strict_duration": false
+      },
+      "color": "#253d33",
+      "bgcolor": "#1f5a40",
+      "title": "切 27 源帧（24fps × 1.125s）"
+    },
+    {
+      "id": 53,
+      "type": "GetVideoComponents",
+      "pos": [
+        1460,
+        5140
+      ],
+      "size": [
+        280,
+        160
+      ],
+      "flags": {},
+      "order": 57,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "video",
+          "name": "video",
+          "type": "VIDEO",
+          "link": 57
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": [
+            59
+          ]
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "links": []
+        },
+        {
+          "name": "fps",
+          "type": "FLOAT",
+          "links": []
+        },
+        {
+          "name": "bit_depth",
+          "type": "COMBO",
+          "links": []
+        },
+        {
+          "name": "color_space",
+          "type": "COMBO",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "GetVideoComponents"
+      },
+      "widgets_values": null,
+      "color": "#253d33",
+      "bgcolor": "#1f5a40"
+    },
+    {
+      "id": 54,
+      "type": "FrameInterpolationModelLoader",
+      "pos": [
+        1800,
+        5020
+      ],
+      "size": [
+        340,
+        120
+      ],
+      "flags": {},
+      "order": 20,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "INTERP_MODEL",
+          "type": "INTERP_MODEL",
+          "links": [
+            58
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "FrameInterpolationModelLoader"
+      },
+      "widgets_values": [
+        "rife_v4.26_heavy.safetensors"
+      ],
+      "widgets_values_named": {
+        "model_name": "rife_v4.26_heavy.safetensors"
+      },
+      "color": "#253d33",
+      "bgcolor": "#1f5a40",
+      "title": "RIFE 模型（悬于 55 上方）"
+    },
+    {
+      "id": 55,
+      "type": "FrameInterpolate",
+      "pos": [
+        1800,
+        5180
+      ],
+      "size": [
+        280,
+        120
+      ],
+      "flags": {},
+      "order": 58,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "interp_model",
+          "name": "interp_model",
+          "type": "INTERP_MODEL",
+          "link": 58
+        },
+        {
+          "localized_name": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "link": 59
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            60
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "FrameInterpolate"
+      },
+      "widgets_values": [
+        5
+      ],
+      "widgets_values_named": {
+        "multiplier": 5
+      },
+      "color": "#253d33",
+      "bgcolor": "#1f5a40",
+      "title": "RIFE ×5"
+    },
+    {
+      "id": 56,
+      "type": "VHS_SelectEveryNthImage",
+      "pos": [
+        2140,
+        5180
+      ],
+      "size": [
+        300,
+        120
+      ],
+      "flags": {},
+      "order": 59,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "link": 60
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            61
+          ]
+        },
+        {
+          "name": "count",
+          "type": "INT",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VHS_SelectEveryNthImage"
+      },
+      "widgets_values": [
+        2,
+        0
+      ],
+      "widgets_values_named": {
+        "select_every_nth": 2,
+        "skip_first_images": 0
+      },
+      "color": "#253d33",
+      "bgcolor": "#1f5a40",
+      "title": "每2帧取1"
+    },
+    {
+      "id": 57,
+      "type": "ImageFromBatch",
+      "pos": [
+        2500,
+        5180
+      ],
+      "size": [
+        280,
+        120
+      ],
+      "flags": {},
+      "order": 60,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "image",
+          "name": "image",
+          "type": "IMAGE",
+          "link": 61
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            62
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageFromBatch"
+      },
+      "widgets_values": [
+        0,
+        66
+      ],
+      "widgets_values_named": {
+        "batch_index": 0,
+        "length": 66
+      },
+      "color": "#253d33",
+      "bgcolor": "#1f5a40",
+      "title": "裁前 66 帧（每段 66 帧@60fps）"
+    },
+    {
+      "id": 58,
+      "type": "CreateVideo",
+      "pos": [
+        2840,
+        5120
+      ],
+      "size": [
+        280,
+        200
+      ],
+      "flags": {},
+      "order": 61,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "link": 62
+        },
+        {
+          "localized_name": "audio",
+          "name": "audio",
+          "type": "AUDIO",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [
+            63
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CreateVideo"
+      },
+      "widgets_values": [
+        60.0,
+        "auto",
+        "sRGB",
+        "auto",
+        "auto"
+      ],
+      "widgets_values_named": {
+        "fps": 60.0,
+        "bit_depth": "auto",
+        "color_space": "sRGB",
+        "chroma_subsampling": "auto",
+        "codec": "auto"
+      },
+      "color": "#253d33",
+      "bgcolor": "#1f5a40"
+    },
+    {
+      "id": 59,
+      "type": "EndLoop",
+      "pos": [
+        3180,
+        5140
+      ],
+      "size": [
+        280,
+        160
+      ],
+      "flags": {},
+      "order": 62,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "output_value",
+          "name": "output_value",
+          "type": "*",
+          "link": 63
+        },
+        {
+          "localized_name": "next_iteration_value",
+          "name": "next_iteration_value",
+          "type": "*",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "outputs",
+          "type": "*",
+          "links": [
+            76
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "EndLoop"
+      },
+      "widgets_values": [
+        true
+      ],
+      "widgets_values_named": {
+        "accumulate": true
+      },
+      "color": "#253d33",
+      "bgcolor": "#1f5a40",
+      "title": "③ 循环终点 累加"
+    },
+    {
+      "id": 61,
+      "type": "ConcatenateVideo",
+      "pos": [
+        40,
+        5810
+      ],
+      "size": [
+        340,
+        140
+      ],
+      "flags": {},
+      "order": 67,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "videos.video0",
+          "name": "videos.video0",
+          "type": "VIDEO",
+          "link": 64,
+          "shape": 7
+        },
+        {
+          "localized_name": "complete_audio",
+          "name": "complete_audio",
+          "type": "AUDIO",
+          "link": 65,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [
+            66
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ConcatenateVideo"
+      },
+      "widgets_values": [
+        "auto"
+      ],
+      "widgets_values_named": {
+        "codec": "auto"
+      },
+      "color": "#3a2a3f",
+      "bgcolor": "#4d3a5a",
+      "title": "④ 拼接 + 覆盖音轨（音频取自有效音频开关）"
+    },
+    {
+      "id": 70,
+      "type": "SaveVideo",
+      "pos": [
+        480,
+        5810
+      ],
+      "size": [
+        400,
+        140
+      ],
+      "flags": {},
+      "order": 68,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "video",
+          "name": "video",
+          "type": "VIDEO",
+          "link": 66
+        }
+      ],
+      "outputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SaveVideo"
+      },
+      "widgets_values": [
+        "video/MiniMax_H3_ActionTransfer_v1.17",
+        "auto",
+        "auto",
+        "auto"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "video/MiniMax_H3_ActionTransfer_v1.17",
+        "format": "auto",
+        "format.codec": "auto",
+        "codec": "auto"
+      },
+      "color": "#3a2a3f",
+      "bgcolor": "#4d3a5a",
+      "title": "★ 成片（SW_FACE_FIX / 人脸自动分档 / 超分 / 帧率 / 音轨由开关决定）"
+    },
+    {
+      "id": 91,
+      "type": "MiniMaxLowVRAMAttention",
+      "pos": [
+        1780,
+        1960
+      ],
+      "size": [
+        380,
+        80
+      ],
+      "flags": {},
+      "order": 22,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "model",
+          "name": "model",
+          "type": "MODEL",
+          "link": 67
+        }
+      ],
+      "outputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "links": [
+            68
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MiniMaxLowVRAMAttention"
+      },
+      "widgets_values": [
+        8
+      ],
+      "widgets_values_named": {
+        "head_chunks": 8
+      },
+      "color": "#2a3b4d",
+      "bgcolor": "#1d2a38",
+      "title": "8G低显存：注意力分头组(head_chunks 8)"
+    },
+    {
+      "id": 92,
+      "type": "MiniMaxChunkFeedForward",
+      "pos": [
+        1780,
+        2080
+      ],
+      "size": [
+        380,
+        120
+      ],
+      "flags": {},
+      "order": 23,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "model",
+          "name": "model",
+          "type": "MODEL",
+          "link": 68
+        }
+      ],
+      "outputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "links": [
+            69
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MiniMaxChunkFeedForward"
+      },
+      "widgets_values": [
+        4,
+        4096
+      ],
+      "widgets_values_named": {
+        "chunks": 4,
+        "seq_threshold": 4096
+      },
+      "color": "#2a3b4d",
+      "bgcolor": "#1d2a38",
+      "title": "8G低显存：FFN分块(chunks 4)"
+    },
+    {
+      "id": 93,
+      "type": "BlockSparseAttention",
+      "pos": [
+        1780,
+        2240
+      ],
+      "size": [
+        420,
+        160
+      ],
+      "flags": {},
+      "order": 24,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "model",
+          "name": "model",
+          "type": "MODEL",
+          "link": 69
+        }
+      ],
+      "outputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "links": [
+            14,
+            16,
+            126,
+            147
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "BlockSparseAttention"
+      },
+      "widgets_values": [
+        "sol-attn",
+        1.3,
+        0.4,
+        0.9,
+        "",
+        12288,
+        256,
+        "exact_kv_and_rows",
+        true
+      ],
+      "widgets_values_named": {
+        "selection": "sol-attn",
+        "selection.tau": 1.3,
+        "start_percent": 0.4,
+        "end_percent": 0.9,
+        "dense_blocks": "",
+        "min_tokens": 12288,
+        "extra_tokens": 256,
+        "sink_conditioning": "exact_kv_and_rows",
+        "verbose": true
+      },
+      "color": "#2a3b4d",
+      "bgcolor": "#1d2a38",
+      "title": "H3 内置稀疏注意力 sol-attn（tau 1.3 · 0.4–0.9 · verbose）"
+    },
+    {
+      "id": 200,
+      "type": "PrimitiveBoolean",
+      "pos": [
+        3640,
+        100
+      ],
+      "size": [
+        440,
+        80
+      ],
+      "flags": {},
+      "order": 26,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "BOOLEAN",
+          "type": "BOOLEAN",
+          "links": [
+            70
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PrimitiveBoolean"
+      },
+      "widgets_values": [
+        true
+      ],
+      "widgets_values_named": {
+        "value": true
+      },
+      "color": "#5a2a4a",
+      "bgcolor": "#7a3a63",
+      "title": "SW_SUP 超分开关（true=SeedVR2×2 / false=一采直通）"
+    },
+    {
+      "id": 201,
+      "type": "PrimitiveBoolean",
+      "pos": [
+        4120,
+        100
+      ],
+      "size": [
+        440,
+        80
+      ],
+      "flags": {},
+      "order": 27,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "BOOLEAN",
+          "type": "BOOLEAN",
+          "links": [
+            73
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PrimitiveBoolean"
+      },
+      "widgets_values": [
+        true
+      ],
+      "widgets_values_named": {
+        "value": true
+      },
+      "color": "#5a2a4a",
+      "bgcolor": "#7a3a63",
+      "title": "SW_INT 插帧开关（true=RIFE→60fps / false=保持24fps）"
+    },
+    {
+      "id": 202,
+      "type": "PrimitiveBoolean",
+      "pos": [
+        3640,
+        210
+      ],
+      "size": [
+        660,
+        80
+      ],
+      "flags": {},
+      "order": 28,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "BOOLEAN",
+          "type": "BOOLEAN",
+          "links": [
+            88
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PrimitiveBoolean"
+      },
+      "widgets_values": [
+        true
+      ],
+      "widgets_values_named": {
+        "value": true
+      },
+      "color": "#5a2a4a",
+      "bgcolor": "#7a3a63",
+      "title": "SW_AUD 原声覆盖开关（默认开：有可用原声即复用；无音轨自动回退 H3 音轨）"
+    },
+    {
+      "id": 203,
+      "type": "ComfySwitchNode",
+      "pos": [
+        4160,
+        500
+      ],
+      "size": [
+        440,
+        120
+      ],
+      "flags": {},
+      "order": 55,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "on_false",
+          "name": "on_false",
+          "type": "VIDEO",
+          "link": 71
+        },
+        {
+          "localized_name": "on_true",
+          "name": "on_true",
+          "type": "VIDEO",
+          "link": 72
+        },
+        {
+          "localized_name": "switch",
+          "name": "switch",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "switch"
+          },
+          "link": 70
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "VIDEO",
+          "links": [
+            96,
+            74
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ComfySwitchNode"
+      },
+      "widgets_values": [
+        true
+      ],
+      "widgets_values_named": {
+        "switch": true
+      },
+      "color": "#5a2a4a",
+      "bgcolor": "#7a3a63",
+      "title": "超分分支 IF/ELSE（假=一采21 / 真=二采47）"
+    },
+    {
+      "id": 204,
+      "type": "ComfySwitchNode",
+      "pos": [
+        4640,
+        500
+      ],
+      "size": [
+        440,
+        120
+      ],
+      "flags": {},
+      "order": 64,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "on_false",
+          "name": "on_false",
+          "type": "VIDEO",
+          "link": 74
+        },
+        {
+          "localized_name": "on_true",
+          "name": "on_true",
+          "type": "VIDEO",
+          "link": 215
+        },
+        {
+          "localized_name": "switch",
+          "name": "switch",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "switch"
+          },
+          "link": 73
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "VIDEO",
+          "links": [
+            64
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ComfySwitchNode"
+      },
+      "widgets_values": [
+        true
+      ],
+      "widgets_values_named": {
+        "switch": true
+      },
+      "color": "#5a2a4a",
+      "bgcolor": "#7a3a63",
+      "title": "插帧分支 IF/ELSE（假=上一级 / 真=RIFE拼接）"
+    },
+    {
+      "id": 205,
+      "type": "ConcatenateVideo",
+      "pos": [
+        3540,
+        5160
+      ],
+      "size": [
+        300,
+        120
+      ],
+      "flags": {},
+      "order": 63,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "videos.video0",
+          "name": "videos.video0",
+          "type": "VIDEO",
+          "link": 76,
+          "shape": 7
+        },
+        {
+          "localized_name": "complete_audio",
+          "name": "complete_audio",
+          "type": "AUDIO",
+          "link": null,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [
+            212
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ConcatenateVideo"
+      },
+      "widgets_values": [
+        "auto"
+      ],
+      "widgets_values_named": {
+        "codec": "auto"
+      },
+      "color": "#253d33",
+      "bgcolor": "#1f5a40",
+      "title": "③ RIFE 循环结果拼接（动态段数）"
+    },
+    {
+      "id": 206,
+      "type": "ComfySwitchNode",
+      "pos": [
+        3640,
+        700
+      ],
+      "size": [
+        560,
+        140
+      ],
+      "flags": {},
+      "order": 66,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "on_false",
+          "name": "on_false",
+          "type": "AUDIO",
+          "link": 166
+        },
+        {
+          "localized_name": "on_true",
+          "name": "on_true",
+          "type": "AUDIO",
+          "link": 219
+        },
+        {
+          "localized_name": "switch",
+          "name": "switch",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "switch"
+          },
+          "link": 218
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "AUDIO",
+          "links": [
+            65
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ComfySwitchNode"
+      },
+      "widgets_values": [
+        true
+      ],
+      "widgets_values_named": {
+        "switch": true
+      },
+      "color": "#5a2a4a",
+      "bgcolor": "#7a3a63",
+      "title": "音频分支 IF/ELSE（开关=有效原声 AND has_audio：真=原声 / 假=H3 音轨）"
+    },
+    {
+      "id": 207,
+      "type": "PrimitiveBoolean",
+      "pos": [
+        3640,
+        -10
+      ],
+      "size": [
+        660,
+        80
+      ],
+      "flags": {},
+      "order": 29,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "BOOLEAN",
+          "type": "BOOLEAN",
+          "links": [
+            80,
+            83,
+            85,
+            87
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PrimitiveBoolean"
+      },
+      "widgets_values": [
+        true
+      ],
+      "widgets_values_named": {
+        "value": true
+      },
+      "color": "#5a2a4a",
+      "bgcolor": "#7a3a63",
+      "title": "SW_REF 参考视频总开关（true=白模+原声参考+有参考提示词 / false=仅参考图+提示词生成）"
+    },
+    {
+      "id": 208,
+      "type": "ComfySwitchNode",
+      "pos": [
+        3640,
+        330
+      ],
+      "size": [
+        480,
+        120
+      ],
+      "flags": {},
+      "order": 32,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "on_false",
+          "name": "on_false",
+          "type": "STRING",
+          "link": 81
+        },
+        {
+          "localized_name": "on_true",
+          "name": "on_true",
+          "type": "STRING",
+          "link": 82
+        },
+        {
+          "localized_name": "switch",
+          "name": "switch",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "switch"
+          },
+          "link": 80
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "STRING",
+          "links": [
+            10,
+            122,
+            143,
+            157
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ComfySwitchNode"
+      },
+      "widgets_values": [
+        true
+      ],
+      "widgets_values_named": {
+        "switch": true
+      },
+      "color": "#5a2a4a",
+      "bgcolor": "#7a3a63",
+      "title": "提示词分支 IF/ELSE（SW_REF：假=无参考210 / 真=有参考4）"
+    },
+    {
+      "id": 209,
+      "type": "ComfySwitchNode",
+      "pos": [
+        4160,
+        330
+      ],
+      "size": [
+        440,
+        120
+      ],
+      "flags": {},
+      "order": 30,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "on_false",
+          "name": "on_false",
+          "type": "COMFY_MATCHTYPE_V3",
+          "link": null
+        },
+        {
+          "localized_name": "on_true",
+          "name": "on_true",
+          "type": "IMAGE",
+          "link": 180
+        },
+        {
+          "localized_name": "switch",
+          "name": "switch",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "switch"
+          },
+          "link": 83
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "IMAGE",
+          "links": [
+            8,
+            120,
+            141,
+            183
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ComfySwitchNode"
+      },
+      "widgets_values": [
+        true
+      ],
+      "widgets_values_named": {
+        "switch": true
+      },
+      "color": "#5a2a4a",
+      "bgcolor": "#7a3a63",
+      "title": "参考视频分支 IF/ELSE（真=当前生效白模帧 311 / 假=空接→None）"
+    },
+    {
+      "id": 210,
+      "type": "PrimitiveStringMultiline",
+      "pos": [
+        560,
+        2600
+      ],
+      "size": [
+        460,
+        520
+      ],
+      "flags": {},
+      "order": 31,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            81
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PrimitiveStringMultiline"
+      },
+      "widgets_values": [
+        "主体定义（subject_definitions）：\n<Subject 1> 是 <Picture 1> 中的成年女性，面部五官、脸型、发型发色、妆容造型、体态、头饰/发饰、服饰与配饰全部严格以 <Picture 1> 为准并 1:1 锁定；肤色以 <Picture 1> 为基底校正为更冷粉白的瓷感通透肌（去黄提亮半个色阶，不改变身份、五官与脸型）；全片仅此一人，数量与 <Picture 1> 一致；不新增、不删除、不替换任何人物外貌、发型、妆容、服饰与配饰特征，<Picture 1> 中原本没有的头饰、发饰、发簪、头纱、帽子等一律不得生成、不得臆想补画。\n<Picture 1> 提供 <Subject 1> 的人物身份、面部、发型妆容、服饰穿搭、仅参考图中实际存在的配饰（如耳饰、项链、发饰等）、身材曲线，以及场景、背景陈设、光线与色调氛围；全片外观与环境以 <Picture 1> 为准；配饰为条件项，仅保留 <Picture 1> 中实际存在的配饰，参考图中没有的头饰、发饰、配饰绝不补画。\n\n概述（summary）：\n[reference generation] <Subject 1> 的 10 秒竖版单人舞蹈短片，单反实拍人像质感，未经后期美颜的原始实拍素材质感、真人实拍以假乱真。三脚架固定机位、一镜到底腰部以上上半身中近景（取景下沿落在腰线处，从腰线完整向上取到头顶，完整包含头顶与发型轮廓，仅当 <Picture 1> 中人物原本佩戴头饰/发饰时一并完整入镜，原本没有则不新增任何头饰；头顶上方、左右肩外侧到画面边缘均保留适当间距与留白，腰部以上上半身完整清晰、不被画面边缘裁切）；<Subject 1> 身处 <Picture 1> 的环境、服饰造型忠实延续，光线方向延续但主光中性偏冷、肤色去黄校色为冷粉白瓷感通透肌（比参考图提亮半个色阶）；原地站定，随 90 BPM 音乐节拍做幅度放开的连贯上半身律动：双肩交替耸动，上身明显左右摇摆并带出肩腰错位，躯干随每一拍上下起伏、重心下沉再回弹，身体轮廓与衣料同步跟随、节奏清晰可数；面部表演自然生动、层层变化且全程以睁眼有神为基线：明亮双眼锁定镜头并自然快速眨眼，单侧眉峰轻挑、眼角弯起、单侧嘴角上扬的放松笑意，双唇自然放松地轻呼一口气、飞吻与歪头浅笑交替出现；左手沿身侧抬至左肩外侧后轻转手腕、指尖沿肩线轻点，再自然滑到胸前送出飞吻，全程不挡脸、不僵停，动作连贯；近场可闻轻缓自然的呼吸声；景别、构图、人物、服饰、背景与光线全程一致，无换镜无推拉。\n\n保留分析（retention_analysis）：\n<Subject 1>（全片）：fully_preserved - 五官、脸型、发型、妆容、头饰/发饰与身份全程严格 1:1 锁定 <Picture 1>；肤色以参考图为基底做更冷粉白的瓷感校色（去黄提亮半个色阶），不改变五官、脸型与身份；不新增、不替换参考图中没有的头饰或发饰。\n<Picture 1>（服饰配饰、场景环境、光影氛围）：fully_preserved - 仅保留参考图中实际存在的服饰、配饰、陈设、光线方向与明暗色调，不新增、不替换；参考图无头饰时保持原有发型与干净头顶。\n\n详细描述（detailed_description）：\n真实相机实拍人像视频，shot on DSLR，纪实人像摄影质感，未经后期美颜的原始实拍素材质感、真实自然以假乱真；竖版 9:16，单镜到底。三脚架固定机位、平视视角、镜头与人物视线同高，镜头全程静止锁定，画面稳定；景别为腰部以上上半身中近景——取景下沿落在腰线处（完整保留腰线及以上整个上半身，腰线以下仅留少量衣摆作安全余量，不向下延伸至臀胯，也不裁掉腰线以上任何部位）；取景上沿高于头顶并预留适当留白：无论人物是否佩戴头饰，头顶最高点（含参考图中实际存在的头饰/发饰）与画面上边缘之间都必须保留明显空白、不贴边不裁切；若 <Picture 1> 中人物原本佩戴头饰、发饰、发簪、发髻装饰或头纱，则必须忠实完整入镜；若 <Picture 1> 中没有头饰，则严格保持原有发型，头顶不得新增、臆想或补画任何头饰、发饰、发簪、头纱、帽子或装饰物；左右肩线完整入镜，左右肩外侧与画面左右边缘之间各保留适当空白；<Subject 1> 位于画面正中、正面朝向镜头，腰部以上上半身（头、颈、双肩、胸上、腰腹）完整且清晰，不被画面四边裁切。从第 0 帧到最后一帧，机位、景别与构图锁定不变，画面下沿始终停在腰线附近（腰线完整入镜、略带少量腰下衣摆）的同一水平线，头顶与左右两侧留白全程稳定。\n\n镜头光学：85mm 人像镜头、f/2.8，焦点锁定在 <Subject 1> 的双眼，眼睛清晰锐利并有自然眼神光；景深覆盖面部至腰部，人物上半身整体清晰，身后背景保持柔和虚化；真实相机传感器质感，细腻自然的胶片颗粒，自然传感器噪点与轻微镜头暗角、边缘光学软化，画面通透但不过度锐化，高光柔和回落。\n\n光影：延续 <Picture 1> 的光线方向与明暗层次，但主光色温改为中性偏冷、背景底色干净中性偏暗，减少暖黄环境反射把皮肤染黄——主光从受光侧落在面部，在颧骨、鼻梁、唇峰、肩峰只留小面积克制的瓷面柔光；背光侧脸颊与颈侧为浅而散、边缘柔和的阴影，不发脏发黄；侧后方轮廓光勾勒发丝、耳廓与肩线，把人物从背景中分离，却不在皮肤上形成橙黄染色；整体冷粉白瓷釉般通透干净、去黄提亮，高光克制不过曝、不泛白，阴影通透不死黑。\n\n人物质感：以 <Picture 1> 的五官骨相与身份为基准，肤色校色为比参考图提亮半个色阶的冷粉白瓷釉般通透干净真人瓷感肌——整体半哑光柔雾底、底色干净偏冷粉白，颧骨、鼻梁、唇峰只保留小面积克制的瓷面柔光，T区、额头与面颊干爽柔雾、不出现成片油亮反光；阴影浅而散、边缘柔和，不发脏发黄；近景可见细小毛孔、细软绒毛与自然轻微肤色不均，低磨皮、未精修实拍质感，颧骨带极淡自然血色，耳廓与鼻尖有轻微通透的次表面散射；脸、颈、肩、手臂肤色统一，颈肩过渡自然无面具分界；发丝毛流自然、干爽蓬松、头顶与鬓角有细碎飞丝在轮廓光下带自然微光；眉毛根根分明，睫毛分层可辨；清透底妆透出皮肤底纹，腮红自然晕开，唇妆保留自然唇纹、唇峰只作克制柔光、边缘自然；<Picture 1> 中实际存在的耳饰、项链、发饰等配饰与服饰细节忠实保留并随动作轻晃，参考图中不存在的头饰、发饰、配饰一律不得添加；面料轻薄通透、层次自然，褶皱随呼吸与律动细微起伏。\n\n真人实拍与动作真实感：全片保持未经后期美颜与特效处理的现场实拍素材质感——人物左右脸与五官保留自然轻微不对称，眼睛有真实眼神光与细微眼球微颤，双眼保持明亮睁开、每 2–2.5 秒自然快速眨眼一次并在 0.2 秒内立即睁开；身体动作遵循真实人体解剖、重力与惯性：双肩带动上臂与躯干，一侧肩明显抬高再落下，肩线与腰线形成错位；躯干由肩部带动、滞后半拍跟上，每次落底后轻过冲再柔和回弹，阻尼衰减自然，左右摇摆与上下起伏叠加成连续的节奏起伏；衣料产生真实褶皱并延迟跟随，随躯干起伏出现细密的斜向褶与下摆摆动；头颈与发丝有细微延迟跟随；每次动作有自然预备、发力与收势，肩颈、锁骨、手腕、手指关节结构稳定连贯；动作幅度放开但收敛在人体可完成的范围，不僵硬、不橡皮感、不扭曲变形、不脸部漂移、不出现多余手指或漂浮手掌，像真人实拍视频而非特效或塑料人偶。\n\n动作幅度：<Subject 1> 的躯干与双肩摇摆幅度放开、明显加大，双肩每次交替耸动都清晰可见，一侧肩明显抬高再落下，上身左右摆动带出明显肩腰错位；躯干由肩带动、滞后半拍，随每一次鼓点完成一次完整起伏：上一拍上提到位、下一拍落底沉到位，落底时轻过冲再柔和回弹，阻尼衰减清晰，重量感明确；衣料与身体轮廓同步跟随，形成连续、可数的节奏起伏；动作放开但解剖结构稳定，不僵硬、不扭曲。\n\n[Shot 1] 0.000 起，<Subject 1> 原地站定，仅上半身与手臂随 90 BPM 音乐节拍做连贯律动，全片完成 7–8 次完整起伏、每次循环约 1.2–1.4 秒（约 0.55 秒上提 + 0.75 秒落底 + 0.2 秒自然停留），腰胯约每 3 秒一个来回慢摆，双肩只作被动跟随而不主动耸动；全程保持腰部以上至头顶（含参考图中实际存在的头饰）的完整上半身中近景，头顶上方与左右肩外侧留白不变，不得新增或补画头饰；身体起伏与 90 BPM 鼓点对齐、松弛自然；人物同时发出贴耳近场的轻缓呼吸声（由 <Subject 1> 本人在画内发出，不开口说话、不唱歌、不出词句）：\n0.0–2.5s：第一次与第二次完整起伏——随鼓点上提、落底、再回弹，上身随之左右轻摆、肩腰错位自然；衣料随躯干起落同步下摆、侧缝出现细密斜褶；头随节拍轻点；整张脸与颈肩呈现干净的冷粉白瓷感肌、白净透亮；双眼明亮睁开、目光锁定镜头，虹膜清晰有眼神光；0.6s 单侧眉峰轻轻上挑（AU1+AU2 的轻挑），单侧嘴角随之上扬成轻松的不对称笑、眼角微弯（AU6+AU12）；1.3s 快速自然眨眼一次（约 0.2s 完成、随即睁开）；1.6–2.2s 双唇自然放松、唇形保持扁平地轻呼一口气，随即自然收回、嘴角带笑；呼吸平稳，胸口随呼吸轻微起伏。\n2.5–5.0s：律动进入第二循环——躯干继续按 1.2–1.4 秒一次的节奏起落，上身左右摆幅略加大、肩腰错位更明显；衣料跟随延迟半拍，下摆与侧缝的摆动比躯干晚约 0.1–0.2 秒，落底时布料轻贴身体再松开；左侧手臂贴着身侧自然抬起，停在左肩外侧（不挡脸、不横过胸前、不遮挡身体），手腕随节拍轻转，五指先舒展再轻柔微蜷，指尖沿肩线轻点一下，不做手部特写；双眼保持睁开，3.3s 目光从镜头轻轻下移到镜头下方再回到镜头（只做一次视线变化），同时单侧眉峰轻挑、下唇轻轻向前一送；3.8s 快速自然眨眼一次并立即睁开；随后嘴角单侧上扬、脸颊微抬成轻松的不对称笑（AU6+AU12），呼吸略加深但仍平缓，眼角弯起、眼神灵动带笑。\n5.0–7.5s：全片律动最清晰的一段：躯干按同一节奏完成第三到第五次完整起伏，每次上提与落底都能一眼分辨，肩线与腰线错位清楚，衣料随起落明显摆动、褶皱层层推移；头随节拍微侧，发丝轻甩；抬起的左手停在左肩外侧，手腕画小圈，五指依次轻轻蜷起又舒展，指尖随鼓点轻点肩线，手臂持续有细小动作、连贯不僵停；双眼明亮睁开、目光锁定镜头，6.0s 快速眨眼一次并立即睁开；6.2s 一侧眉峰上挑、眼角弯起成轻松的笑眼（AU6+AU12），6.4–6.9s 双唇放松、唇形扁平地轻呼一口气再自然收回，单侧嘴角上扬；呼吸在这段落底时略深一拍，随后恢复平缓。\n7.5–10.0s：律动渐收但节奏不变：7.6–8.6s 完成最后一次（第七至第八次）完整起伏，幅度略小于前段、上提与落底依旧清楚，衣料余摆随后慢慢平息；8.6s 抬起的左手自然滑到胸前一侧、五指并拢、掌心朝上轻轻向外一送（手臂位于下颌以下、与面部保留一掌距离，不遮脸不遮下颌），同时双唇向前轻送作飞吻、唇形保持放松不刻意收紧，8.7s 快速自然眨眼一次并立即睁开；9.2s 歪头、双眼保持睁开直视镜头，单侧眉峰轻挑、唇角上扬成轻松的不对称浅笑，9.7s 轻呼一口气收尾；构图与景别不变。\n全程动作连贯松弛、有真人身体的重量感与轻微不完美；躯干随节拍完成 7–8 次完整起伏，上提与落底清晰可数、幅度明显大于常规，惯性滞后、轻过冲与阻尼回弹自然，但不扭曲、不夸张失真；人物始终在原位，手部自然放松、五指清晰，不做手部特写；整段面部表演持续变化、层层递进：双眼以明亮睁开为基线、眼神光清晰，每 2–2.5 秒快速自然眨眼并立即睁开，目光只在镜头与镜头下方做一次短促转移；眉峰轻挑、眼角弯起、单侧嘴角上扬、唇形扁平的轻呼气、飞吻与歪头浅笑按拍点轮换出现，表情随节拍自然起伏、生动而不夸张；整张脸保持冷粉白瓷感肌、白净通透，与颈肩肤色统一。\n\n整体音景（overall_soundscape）：\n贴耳近场可闻的轻缓呼吸声贯穿全片，音量略低于配乐、清晰但不喧哗，随身体律动略有加深与加快，整体保持平稳自然。身体摆动的细微衣料摩擦声垫在底层。全程无对白、无旁白、无歌词、无念白、无歌唱。\n\n非剧情音乐（non_diegetic_music）：\n新编一段 90 BPM 慵懒慢燃的 Neo-R&B 纯器乐，A 小调：前 2 秒只有低沉 sub-bass 脉冲与温暖合成器 pad；At 00:02.000 起加入 Rhodes 电钢琴和弦、轻拍手与沙锤切分，鼓组松弛不抢拍；At 00:05.000 起加入柔亮 synth lead 与贝斯滑音，律动最饱满仍松弛慢摆；At 00:09.000 起逐层减薄、渐弱收束。声部清晰、低音饱满、鼓点清脆；配乐整体退后半步、中频让位，不盖过前景呼吸声；无歌词、无歌唱、无说唱、无念白。"
+      ],
+      "widgets_values_named": {
+        "value": "主体定义（subject_definitions）：\n<Subject 1> 是 <Picture 1> 中的成年女性，面部五官、脸型、发型发色、妆容造型、体态、头饰/发饰、服饰与配饰全部严格以 <Picture 1> 为准并 1:1 锁定；肤色以 <Picture 1> 为基底校正为更冷粉白的瓷感通透肌（去黄提亮半个色阶，不改变身份、五官与脸型）；全片仅此一人，数量与 <Picture 1> 一致；不新增、不删除、不替换任何人物外貌、发型、妆容、服饰与配饰特征，<Picture 1> 中原本没有的头饰、发饰、发簪、头纱、帽子等一律不得生成、不得臆想补画。\n<Picture 1> 提供 <Subject 1> 的人物身份、面部、发型妆容、服饰穿搭、仅参考图中实际存在的配饰（如耳饰、项链、发饰等）、身材曲线，以及场景、背景陈设、光线与色调氛围；全片外观与环境以 <Picture 1> 为准；配饰为条件项，仅保留 <Picture 1> 中实际存在的配饰，参考图中没有的头饰、发饰、配饰绝不补画。\n\n概述（summary）：\n[reference generation] <Subject 1> 的 10 秒竖版单人舞蹈短片，单反实拍人像质感，未经后期美颜的原始实拍素材质感、真人实拍以假乱真。三脚架固定机位、一镜到底腰部以上上半身中近景（取景下沿落在腰线处，从腰线完整向上取到头顶，完整包含头顶与发型轮廓，仅当 <Picture 1> 中人物原本佩戴头饰/发饰时一并完整入镜，原本没有则不新增任何头饰；头顶上方、左右肩外侧到画面边缘均保留适当间距与留白，腰部以上上半身完整清晰、不被画面边缘裁切）；<Subject 1> 身处 <Picture 1> 的环境、服饰造型忠实延续，光线方向延续但主光中性偏冷、肤色去黄校色为冷粉白瓷感通透肌（比参考图提亮半个色阶）；原地站定，随 90 BPM 音乐节拍做幅度放开的连贯上半身律动：双肩交替耸动，上身明显左右摇摆并带出肩腰错位，躯干随每一拍上下起伏、重心下沉再回弹，身体轮廓与衣料同步跟随、节奏清晰可数；面部表演自然生动、层层变化且全程以睁眼有神为基线：明亮双眼锁定镜头并自然快速眨眼，单侧眉峰轻挑、眼角弯起、单侧嘴角上扬的放松笑意，双唇自然放松地轻呼一口气、飞吻与歪头浅笑交替出现；左手沿身侧抬至左肩外侧后轻转手腕、指尖沿肩线轻点，再自然滑到胸前送出飞吻，全程不挡脸、不僵停，动作连贯；近场可闻轻缓自然的呼吸声；景别、构图、人物、服饰、背景与光线全程一致，无换镜无推拉。\n\n保留分析（retention_analysis）：\n<Subject 1>（全片）：fully_preserved - 五官、脸型、发型、妆容、头饰/发饰与身份全程严格 1:1 锁定 <Picture 1>；肤色以参考图为基底做更冷粉白的瓷感校色（去黄提亮半个色阶），不改变五官、脸型与身份；不新增、不替换参考图中没有的头饰或发饰。\n<Picture 1>（服饰配饰、场景环境、光影氛围）：fully_preserved - 仅保留参考图中实际存在的服饰、配饰、陈设、光线方向与明暗色调，不新增、不替换；参考图无头饰时保持原有发型与干净头顶。\n\n详细描述（detailed_description）：\n真实相机实拍人像视频，shot on DSLR，纪实人像摄影质感，未经后期美颜的原始实拍素材质感、真实自然以假乱真；竖版 9:16，单镜到底。三脚架固定机位、平视视角、镜头与人物视线同高，镜头全程静止锁定，画面稳定；景别为腰部以上上半身中近景——取景下沿落在腰线处（完整保留腰线及以上整个上半身，腰线以下仅留少量衣摆作安全余量，不向下延伸至臀胯，也不裁掉腰线以上任何部位）；取景上沿高于头顶并预留适当留白：无论人物是否佩戴头饰，头顶最高点（含参考图中实际存在的头饰/发饰）与画面上边缘之间都必须保留明显空白、不贴边不裁切；若 <Picture 1> 中人物原本佩戴头饰、发饰、发簪、发髻装饰或头纱，则必须忠实完整入镜；若 <Picture 1> 中没有头饰，则严格保持原有发型，头顶不得新增、臆想或补画任何头饰、发饰、发簪、头纱、帽子或装饰物；左右肩线完整入镜，左右肩外侧与画面左右边缘之间各保留适当空白；<Subject 1> 位于画面正中、正面朝向镜头，腰部以上上半身（头、颈、双肩、胸上、腰腹）完整且清晰，不被画面四边裁切。从第 0 帧到最后一帧，机位、景别与构图锁定不变，画面下沿始终停在腰线附近（腰线完整入镜、略带少量腰下衣摆）的同一水平线，头顶与左右两侧留白全程稳定。\n\n镜头光学：85mm 人像镜头、f/2.8，焦点锁定在 <Subject 1> 的双眼，眼睛清晰锐利并有自然眼神光；景深覆盖面部至腰部，人物上半身整体清晰，身后背景保持柔和虚化；真实相机传感器质感，细腻自然的胶片颗粒，自然传感器噪点与轻微镜头暗角、边缘光学软化，画面通透但不过度锐化，高光柔和回落。\n\n光影：延续 <Picture 1> 的光线方向与明暗层次，但主光色温改为中性偏冷、背景底色干净中性偏暗，减少暖黄环境反射把皮肤染黄——主光从受光侧落在面部，在颧骨、鼻梁、唇峰、肩峰只留小面积克制的瓷面柔光；背光侧脸颊与颈侧为浅而散、边缘柔和的阴影，不发脏发黄；侧后方轮廓光勾勒发丝、耳廓与肩线，把人物从背景中分离，却不在皮肤上形成橙黄染色；整体冷粉白瓷釉般通透干净、去黄提亮，高光克制不过曝、不泛白，阴影通透不死黑。\n\n人物质感：以 <Picture 1> 的五官骨相与身份为基准，肤色校色为比参考图提亮半个色阶的冷粉白瓷釉般通透干净真人瓷感肌——整体半哑光柔雾底、底色干净偏冷粉白，颧骨、鼻梁、唇峰只保留小面积克制的瓷面柔光，T区、额头与面颊干爽柔雾、不出现成片油亮反光；阴影浅而散、边缘柔和，不发脏发黄；近景可见细小毛孔、细软绒毛与自然轻微肤色不均，低磨皮、未精修实拍质感，颧骨带极淡自然血色，耳廓与鼻尖有轻微通透的次表面散射；脸、颈、肩、手臂肤色统一，颈肩过渡自然无面具分界；发丝毛流自然、干爽蓬松、头顶与鬓角有细碎飞丝在轮廓光下带自然微光；眉毛根根分明，睫毛分层可辨；清透底妆透出皮肤底纹，腮红自然晕开，唇妆保留自然唇纹、唇峰只作克制柔光、边缘自然；<Picture 1> 中实际存在的耳饰、项链、发饰等配饰与服饰细节忠实保留并随动作轻晃，参考图中不存在的头饰、发饰、配饰一律不得添加；面料轻薄通透、层次自然，褶皱随呼吸与律动细微起伏。\n\n真人实拍与动作真实感：全片保持未经后期美颜与特效处理的现场实拍素材质感——人物左右脸与五官保留自然轻微不对称，眼睛有真实眼神光与细微眼球微颤，双眼保持明亮睁开、每 2–2.5 秒自然快速眨眼一次并在 0.2 秒内立即睁开；身体动作遵循真实人体解剖、重力与惯性：双肩带动上臂与躯干，一侧肩明显抬高再落下，肩线与腰线形成错位；躯干由肩部带动、滞后半拍跟上，每次落底后轻过冲再柔和回弹，阻尼衰减自然，左右摇摆与上下起伏叠加成连续的节奏起伏；衣料产生真实褶皱并延迟跟随，随躯干起伏出现细密的斜向褶与下摆摆动；头颈与发丝有细微延迟跟随；每次动作有自然预备、发力与收势，肩颈、锁骨、手腕、手指关节结构稳定连贯；动作幅度放开但收敛在人体可完成的范围，不僵硬、不橡皮感、不扭曲变形、不脸部漂移、不出现多余手指或漂浮手掌，像真人实拍视频而非特效或塑料人偶。\n\n动作幅度：<Subject 1> 的躯干与双肩摇摆幅度放开、明显加大，双肩每次交替耸动都清晰可见，一侧肩明显抬高再落下，上身左右摆动带出明显肩腰错位；躯干由肩带动、滞后半拍，随每一次鼓点完成一次完整起伏：上一拍上提到位、下一拍落底沉到位，落底时轻过冲再柔和回弹，阻尼衰减清晰，重量感明确；衣料与身体轮廓同步跟随，形成连续、可数的节奏起伏；动作放开但解剖结构稳定，不僵硬、不扭曲。\n\n[Shot 1] 0.000 起，<Subject 1> 原地站定，仅上半身与手臂随 90 BPM 音乐节拍做连贯律动，全片完成 7–8 次完整起伏、每次循环约 1.2–1.4 秒（约 0.55 秒上提 + 0.75 秒落底 + 0.2 秒自然停留），腰胯约每 3 秒一个来回慢摆，双肩只作被动跟随而不主动耸动；全程保持腰部以上至头顶（含参考图中实际存在的头饰）的完整上半身中近景，头顶上方与左右肩外侧留白不变，不得新增或补画头饰；身体起伏与 90 BPM 鼓点对齐、松弛自然；人物同时发出贴耳近场的轻缓呼吸声（由 <Subject 1> 本人在画内发出，不开口说话、不唱歌、不出词句）：\n0.0–2.5s：第一次与第二次完整起伏——随鼓点上提、落底、再回弹，上身随之左右轻摆、肩腰错位自然；衣料随躯干起落同步下摆、侧缝出现细密斜褶；头随节拍轻点；整张脸与颈肩呈现干净的冷粉白瓷感肌、白净透亮；双眼明亮睁开、目光锁定镜头，虹膜清晰有眼神光；0.6s 单侧眉峰轻轻上挑（AU1+AU2 的轻挑），单侧嘴角随之上扬成轻松的不对称笑、眼角微弯（AU6+AU12）；1.3s 快速自然眨眼一次（约 0.2s 完成、随即睁开）；1.6–2.2s 双唇自然放松、唇形保持扁平地轻呼一口气，随即自然收回、嘴角带笑；呼吸平稳，胸口随呼吸轻微起伏。\n2.5–5.0s：律动进入第二循环——躯干继续按 1.2–1.4 秒一次的节奏起落，上身左右摆幅略加大、肩腰错位更明显；衣料跟随延迟半拍，下摆与侧缝的摆动比躯干晚约 0.1–0.2 秒，落底时布料轻贴身体再松开；左侧手臂贴着身侧自然抬起，停在左肩外侧（不挡脸、不横过胸前、不遮挡身体），手腕随节拍轻转，五指先舒展再轻柔微蜷，指尖沿肩线轻点一下，不做手部特写；双眼保持睁开，3.3s 目光从镜头轻轻下移到镜头下方再回到镜头（只做一次视线变化），同时单侧眉峰轻挑、下唇轻轻向前一送；3.8s 快速自然眨眼一次并立即睁开；随后嘴角单侧上扬、脸颊微抬成轻松的不对称笑（AU6+AU12），呼吸略加深但仍平缓，眼角弯起、眼神灵动带笑。\n5.0–7.5s：全片律动最清晰的一段：躯干按同一节奏完成第三到第五次完整起伏，每次上提与落底都能一眼分辨，肩线与腰线错位清楚，衣料随起落明显摆动、褶皱层层推移；头随节拍微侧，发丝轻甩；抬起的左手停在左肩外侧，手腕画小圈，五指依次轻轻蜷起又舒展，指尖随鼓点轻点肩线，手臂持续有细小动作、连贯不僵停；双眼明亮睁开、目光锁定镜头，6.0s 快速眨眼一次并立即睁开；6.2s 一侧眉峰上挑、眼角弯起成轻松的笑眼（AU6+AU12），6.4–6.9s 双唇放松、唇形扁平地轻呼一口气再自然收回，单侧嘴角上扬；呼吸在这段落底时略深一拍，随后恢复平缓。\n7.5–10.0s：律动渐收但节奏不变：7.6–8.6s 完成最后一次（第七至第八次）完整起伏，幅度略小于前段、上提与落底依旧清楚，衣料余摆随后慢慢平息；8.6s 抬起的左手自然滑到胸前一侧、五指并拢、掌心朝上轻轻向外一送（手臂位于下颌以下、与面部保留一掌距离，不遮脸不遮下颌），同时双唇向前轻送作飞吻、唇形保持放松不刻意收紧，8.7s 快速自然眨眼一次并立即睁开；9.2s 歪头、双眼保持睁开直视镜头，单侧眉峰轻挑、唇角上扬成轻松的不对称浅笑，9.7s 轻呼一口气收尾；构图与景别不变。\n全程动作连贯松弛、有真人身体的重量感与轻微不完美；躯干随节拍完成 7–8 次完整起伏，上提与落底清晰可数、幅度明显大于常规，惯性滞后、轻过冲与阻尼回弹自然，但不扭曲、不夸张失真；人物始终在原位，手部自然放松、五指清晰，不做手部特写；整段面部表演持续变化、层层递进：双眼以明亮睁开为基线、眼神光清晰，每 2–2.5 秒快速自然眨眼并立即睁开，目光只在镜头与镜头下方做一次短促转移；眉峰轻挑、眼角弯起、单侧嘴角上扬、唇形扁平的轻呼气、飞吻与歪头浅笑按拍点轮换出现，表情随节拍自然起伏、生动而不夸张；整张脸保持冷粉白瓷感肌、白净通透，与颈肩肤色统一。\n\n整体音景（overall_soundscape）：\n贴耳近场可闻的轻缓呼吸声贯穿全片，音量略低于配乐、清晰但不喧哗，随身体律动略有加深与加快，整体保持平稳自然。身体摆动的细微衣料摩擦声垫在底层。全程无对白、无旁白、无歌词、无念白、无歌唱。\n\n非剧情音乐（non_diegetic_music）：\n新编一段 90 BPM 慵懒慢燃的 Neo-R&B 纯器乐，A 小调：前 2 秒只有低沉 sub-bass 脉冲与温暖合成器 pad；At 00:02.000 起加入 Rhodes 电钢琴和弦、轻拍手与沙锤切分，鼓组松弛不抢拍；At 00:05.000 起加入柔亮 synth lead 与贝斯滑音，律动最饱满仍松弛慢摆；At 00:09.000 起逐层减薄、渐弱收束。声部清晰、低音饱满、鼓点清脆；配乐整体退后半步、中频让位，不盖过前景呼吸声；无歌词、无歌唱、无说唱、无念白。",
+        "text": "主体定义（subject_definitions）：\n<Subject 1> 是 <Picture 1> 中的成年女性，面部五官、脸型、发型发色、妆容造型、体态、头饰/发饰、服饰与配饰全部严格以 <Picture 1> 为准并 1:1 锁定；肤色以 <Picture 1> 为基底校正为更冷粉白的瓷感通透肌（去黄提亮半个色阶，不改变身份、五官与脸型）；全片仅此一人，数量与 <Picture 1> 一致；不新增、不删除、不替换任何人物外貌、发型、妆容、服饰与配饰特征，<Picture 1> 中原本没有的头饰、发饰、发簪、头纱、帽子等一律不得生成、不得臆想补画。\n<Picture 1> 提供 <Subject 1> 的人物身份、面部、发型妆容、服饰穿搭、仅参考图中实际存在的配饰（如耳饰、项链、发饰等）、身材曲线，以及场景、背景陈设、光线与色调氛围；全片外观与环境以 <Picture 1> 为准；配饰为条件项，仅保留 <Picture 1> 中实际存在的配饰，参考图中没有的头饰、发饰、配饰绝不补画。\n\n概述（summary）：\n[reference generation] <Subject 1> 的 10 秒竖版单人舞蹈短片，单反实拍人像质感，未经后期美颜的原始实拍素材质感、真人实拍以假乱真。三脚架固定机位、一镜到底腰部以上上半身中近景（取景下沿落在腰线处，从腰线完整向上取到头顶，完整包含头顶与发型轮廓，仅当 <Picture 1> 中人物原本佩戴头饰/发饰时一并完整入镜，原本没有则不新增任何头饰；头顶上方、左右肩外侧到画面边缘均保留适当间距与留白，腰部以上上半身完整清晰、不被画面边缘裁切）；<Subject 1> 身处 <Picture 1> 的环境、服饰造型忠实延续，光线方向延续但主光中性偏冷、肤色去黄校色为冷粉白瓷感通透肌（比参考图提亮半个色阶）；原地站定，随 90 BPM 音乐节拍做幅度放开的连贯上半身律动：双肩交替耸动，上身明显左右摇摆并带出肩腰错位，躯干随每一拍上下起伏、重心下沉再回弹，身体轮廓与衣料同步跟随、节奏清晰可数；面部表演自然生动、层层变化且全程以睁眼有神为基线：明亮双眼锁定镜头并自然快速眨眼，单侧眉峰轻挑、眼角弯起、单侧嘴角上扬的放松笑意，双唇自然放松地轻呼一口气、飞吻与歪头浅笑交替出现；左手沿身侧抬至左肩外侧后轻转手腕、指尖沿肩线轻点，再自然滑到胸前送出飞吻，全程不挡脸、不僵停，动作连贯；近场可闻轻缓自然的呼吸声；景别、构图、人物、服饰、背景与光线全程一致，无换镜无推拉。\n\n保留分析（retention_analysis）：\n<Subject 1>（全片）：fully_preserved - 五官、脸型、发型、妆容、头饰/发饰与身份全程严格 1:1 锁定 <Picture 1>；肤色以参考图为基底做更冷粉白的瓷感校色（去黄提亮半个色阶），不改变五官、脸型与身份；不新增、不替换参考图中没有的头饰或发饰。\n<Picture 1>（服饰配饰、场景环境、光影氛围）：fully_preserved - 仅保留参考图中实际存在的服饰、配饰、陈设、光线方向与明暗色调，不新增、不替换；参考图无头饰时保持原有发型与干净头顶。\n\n详细描述（detailed_description）：\n真实相机实拍人像视频，shot on DSLR，纪实人像摄影质感，未经后期美颜的原始实拍素材质感、真实自然以假乱真；竖版 9:16，单镜到底。三脚架固定机位、平视视角、镜头与人物视线同高，镜头全程静止锁定，画面稳定；景别为腰部以上上半身中近景——取景下沿落在腰线处（完整保留腰线及以上整个上半身，腰线以下仅留少量衣摆作安全余量，不向下延伸至臀胯，也不裁掉腰线以上任何部位）；取景上沿高于头顶并预留适当留白：无论人物是否佩戴头饰，头顶最高点（含参考图中实际存在的头饰/发饰）与画面上边缘之间都必须保留明显空白、不贴边不裁切；若 <Picture 1> 中人物原本佩戴头饰、发饰、发簪、发髻装饰或头纱，则必须忠实完整入镜；若 <Picture 1> 中没有头饰，则严格保持原有发型，头顶不得新增、臆想或补画任何头饰、发饰、发簪、头纱、帽子或装饰物；左右肩线完整入镜，左右肩外侧与画面左右边缘之间各保留适当空白；<Subject 1> 位于画面正中、正面朝向镜头，腰部以上上半身（头、颈、双肩、胸上、腰腹）完整且清晰，不被画面四边裁切。从第 0 帧到最后一帧，机位、景别与构图锁定不变，画面下沿始终停在腰线附近（腰线完整入镜、略带少量腰下衣摆）的同一水平线，头顶与左右两侧留白全程稳定。\n\n镜头光学：85mm 人像镜头、f/2.8，焦点锁定在 <Subject 1> 的双眼，眼睛清晰锐利并有自然眼神光；景深覆盖面部至腰部，人物上半身整体清晰，身后背景保持柔和虚化；真实相机传感器质感，细腻自然的胶片颗粒，自然传感器噪点与轻微镜头暗角、边缘光学软化，画面通透但不过度锐化，高光柔和回落。\n\n光影：延续 <Picture 1> 的光线方向与明暗层次，但主光色温改为中性偏冷、背景底色干净中性偏暗，减少暖黄环境反射把皮肤染黄——主光从受光侧落在面部，在颧骨、鼻梁、唇峰、肩峰只留小面积克制的瓷面柔光；背光侧脸颊与颈侧为浅而散、边缘柔和的阴影，不发脏发黄；侧后方轮廓光勾勒发丝、耳廓与肩线，把人物从背景中分离，却不在皮肤上形成橙黄染色；整体冷粉白瓷釉般通透干净、去黄提亮，高光克制不过曝、不泛白，阴影通透不死黑。\n\n人物质感：以 <Picture 1> 的五官骨相与身份为基准，肤色校色为比参考图提亮半个色阶的冷粉白瓷釉般通透干净真人瓷感肌——整体半哑光柔雾底、底色干净偏冷粉白，颧骨、鼻梁、唇峰只保留小面积克制的瓷面柔光，T区、额头与面颊干爽柔雾、不出现成片油亮反光；阴影浅而散、边缘柔和，不发脏发黄；近景可见细小毛孔、细软绒毛与自然轻微肤色不均，低磨皮、未精修实拍质感，颧骨带极淡自然血色，耳廓与鼻尖有轻微通透的次表面散射；脸、颈、肩、手臂肤色统一，颈肩过渡自然无面具分界；发丝毛流自然、干爽蓬松、头顶与鬓角有细碎飞丝在轮廓光下带自然微光；眉毛根根分明，睫毛分层可辨；清透底妆透出皮肤底纹，腮红自然晕开，唇妆保留自然唇纹、唇峰只作克制柔光、边缘自然；<Picture 1> 中实际存在的耳饰、项链、发饰等配饰与服饰细节忠实保留并随动作轻晃，参考图中不存在的头饰、发饰、配饰一律不得添加；面料轻薄通透、层次自然，褶皱随呼吸与律动细微起伏。\n\n真人实拍与动作真实感：全片保持未经后期美颜与特效处理的现场实拍素材质感——人物左右脸与五官保留自然轻微不对称，眼睛有真实眼神光与细微眼球微颤，双眼保持明亮睁开、每 2–2.5 秒自然快速眨眼一次并在 0.2 秒内立即睁开；身体动作遵循真实人体解剖、重力与惯性：双肩带动上臂与躯干，一侧肩明显抬高再落下，肩线与腰线形成错位；躯干由肩部带动、滞后半拍跟上，每次落底后轻过冲再柔和回弹，阻尼衰减自然，左右摇摆与上下起伏叠加成连续的节奏起伏；衣料产生真实褶皱并延迟跟随，随躯干起伏出现细密的斜向褶与下摆摆动；头颈与发丝有细微延迟跟随；每次动作有自然预备、发力与收势，肩颈、锁骨、手腕、手指关节结构稳定连贯；动作幅度放开但收敛在人体可完成的范围，不僵硬、不橡皮感、不扭曲变形、不脸部漂移、不出现多余手指或漂浮手掌，像真人实拍视频而非特效或塑料人偶。\n\n动作幅度：<Subject 1> 的躯干与双肩摇摆幅度放开、明显加大，双肩每次交替耸动都清晰可见，一侧肩明显抬高再落下，上身左右摆动带出明显肩腰错位；躯干由肩带动、滞后半拍，随每一次鼓点完成一次完整起伏：上一拍上提到位、下一拍落底沉到位，落底时轻过冲再柔和回弹，阻尼衰减清晰，重量感明确；衣料与身体轮廓同步跟随，形成连续、可数的节奏起伏；动作放开但解剖结构稳定，不僵硬、不扭曲。\n\n[Shot 1] 0.000 起，<Subject 1> 原地站定，仅上半身与手臂随 90 BPM 音乐节拍做连贯律动，全片完成 7–8 次完整起伏、每次循环约 1.2–1.4 秒（约 0.55 秒上提 + 0.75 秒落底 + 0.2 秒自然停留），腰胯约每 3 秒一个来回慢摆，双肩只作被动跟随而不主动耸动；全程保持腰部以上至头顶（含参考图中实际存在的头饰）的完整上半身中近景，头顶上方与左右肩外侧留白不变，不得新增或补画头饰；身体起伏与 90 BPM 鼓点对齐、松弛自然；人物同时发出贴耳近场的轻缓呼吸声（由 <Subject 1> 本人在画内发出，不开口说话、不唱歌、不出词句）：\n0.0–2.5s：第一次与第二次完整起伏——随鼓点上提、落底、再回弹，上身随之左右轻摆、肩腰错位自然；衣料随躯干起落同步下摆、侧缝出现细密斜褶；头随节拍轻点；整张脸与颈肩呈现干净的冷粉白瓷感肌、白净透亮；双眼明亮睁开、目光锁定镜头，虹膜清晰有眼神光；0.6s 单侧眉峰轻轻上挑（AU1+AU2 的轻挑），单侧嘴角随之上扬成轻松的不对称笑、眼角微弯（AU6+AU12）；1.3s 快速自然眨眼一次（约 0.2s 完成、随即睁开）；1.6–2.2s 双唇自然放松、唇形保持扁平地轻呼一口气，随即自然收回、嘴角带笑；呼吸平稳，胸口随呼吸轻微起伏。\n2.5–5.0s：律动进入第二循环——躯干继续按 1.2–1.4 秒一次的节奏起落，上身左右摆幅略加大、肩腰错位更明显；衣料跟随延迟半拍，下摆与侧缝的摆动比躯干晚约 0.1–0.2 秒，落底时布料轻贴身体再松开；左侧手臂贴着身侧自然抬起，停在左肩外侧（不挡脸、不横过胸前、不遮挡身体），手腕随节拍轻转，五指先舒展再轻柔微蜷，指尖沿肩线轻点一下，不做手部特写；双眼保持睁开，3.3s 目光从镜头轻轻下移到镜头下方再回到镜头（只做一次视线变化），同时单侧眉峰轻挑、下唇轻轻向前一送；3.8s 快速自然眨眼一次并立即睁开；随后嘴角单侧上扬、脸颊微抬成轻松的不对称笑（AU6+AU12），呼吸略加深但仍平缓，眼角弯起、眼神灵动带笑。\n5.0–7.5s：全片律动最清晰的一段：躯干按同一节奏完成第三到第五次完整起伏，每次上提与落底都能一眼分辨，肩线与腰线错位清楚，衣料随起落明显摆动、褶皱层层推移；头随节拍微侧，发丝轻甩；抬起的左手停在左肩外侧，手腕画小圈，五指依次轻轻蜷起又舒展，指尖随鼓点轻点肩线，手臂持续有细小动作、连贯不僵停；双眼明亮睁开、目光锁定镜头，6.0s 快速眨眼一次并立即睁开；6.2s 一侧眉峰上挑、眼角弯起成轻松的笑眼（AU6+AU12），6.4–6.9s 双唇放松、唇形扁平地轻呼一口气再自然收回，单侧嘴角上扬；呼吸在这段落底时略深一拍，随后恢复平缓。\n7.5–10.0s：律动渐收但节奏不变：7.6–8.6s 完成最后一次（第七至第八次）完整起伏，幅度略小于前段、上提与落底依旧清楚，衣料余摆随后慢慢平息；8.6s 抬起的左手自然滑到胸前一侧、五指并拢、掌心朝上轻轻向外一送（手臂位于下颌以下、与面部保留一掌距离，不遮脸不遮下颌），同时双唇向前轻送作飞吻、唇形保持放松不刻意收紧，8.7s 快速自然眨眼一次并立即睁开；9.2s 歪头、双眼保持睁开直视镜头，单侧眉峰轻挑、唇角上扬成轻松的不对称浅笑，9.7s 轻呼一口气收尾；构图与景别不变。\n全程动作连贯松弛、有真人身体的重量感与轻微不完美；躯干随节拍完成 7–8 次完整起伏，上提与落底清晰可数、幅度明显大于常规，惯性滞后、轻过冲与阻尼回弹自然，但不扭曲、不夸张失真；人物始终在原位，手部自然放松、五指清晰，不做手部特写；整段面部表演持续变化、层层递进：双眼以明亮睁开为基线、眼神光清晰，每 2–2.5 秒快速自然眨眼并立即睁开，目光只在镜头与镜头下方做一次短促转移；眉峰轻挑、眼角弯起、单侧嘴角上扬、唇形扁平的轻呼气、飞吻与歪头浅笑按拍点轮换出现，表情随节拍自然起伏、生动而不夸张；整张脸保持冷粉白瓷感肌、白净通透，与颈肩肤色统一。\n\n整体音景（overall_soundscape）：\n贴耳近场可闻的轻缓呼吸声贯穿全片，音量略低于配乐、清晰但不喧哗，随身体律动略有加深与加快，整体保持平稳自然。身体摆动的细微衣料摩擦声垫在底层。全程无对白、无旁白、无歌词、无念白、无歌唱。\n\n非剧情音乐（non_diegetic_music）：\n新编一段 90 BPM 慵懒慢燃的 Neo-R&B 纯器乐，A 小调：前 2 秒只有低沉 sub-bass 脉冲与温暖合成器 pad；At 00:02.000 起加入 Rhodes 电钢琴和弦、轻拍手与沙锤切分，鼓组松弛不抢拍；At 00:05.000 起加入柔亮 synth lead 与贝斯滑音，律动最饱满仍松弛慢摆；At 00:09.000 起逐层减薄、渐弱收束。声部清晰、低音饱满、鼓点清脆；配乐整体退后半步、中频让位，不盖过前景呼吸声；无歌词、无歌唱、无说唱、无念白。"
+      },
+      "color": "#2a3b4d",
+      "bgcolor": "#1d2a38",
+      "title": "无参考视频提示词（仅 <Picture 1>；SW_REF=false 使用）"
+    },
+    {
+      "id": 211,
+      "type": "ComfySwitchNode",
+      "pos": [
+        4640,
+        330
+      ],
+      "size": [
+        440,
+        120
+      ],
+      "flags": {},
+      "order": 33,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "on_false",
+          "name": "on_false",
+          "type": "COMFY_MATCHTYPE_V3",
+          "link": null
+        },
+        {
+          "localized_name": "on_true",
+          "name": "on_true",
+          "type": "AUDIO",
+          "link": 181
+        },
+        {
+          "localized_name": "switch",
+          "name": "switch",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "switch"
+          },
+          "link": 85
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "AUDIO",
+          "links": [
+            184,
+            216
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ComfySwitchNode"
+      },
+      "widgets_values": [
+        true
+      ],
+      "widgets_values_named": {
+        "switch": true
+      },
+      "color": "#5a2a4a",
+      "bgcolor": "#7a3a63",
+      "title": "参考音频分支 IF/ELSE（真=当前生效音轨 312 / 假=空接→None）"
+    },
+    {
+      "id": 212,
+      "type": "ComfyMathExpression",
+      "pos": [
+        3640,
+        500
+      ],
+      "size": [
+        480,
+        160
+      ],
+      "flags": {},
+      "order": 65,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "values.a",
+          "name": "values.a",
+          "type": "FLOAT,INT,BOOLEAN",
+          "link": 87,
+          "shape": 7
+        },
+        {
+          "localized_name": "values.b",
+          "name": "values.b",
+          "type": "FLOAT,INT,BOOLEAN",
+          "link": 88,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "FLOAT",
+          "type": "FLOAT",
+          "links": []
+        },
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": []
+        },
+        {
+          "name": "BOOL",
+          "type": "BOOLEAN",
+          "links": [
+            217
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ComfyMathExpression"
+      },
+      "widgets_values": [
+        "a and b"
+      ],
+      "widgets_values_named": {
+        "expression": "a and b"
+      },
+      "color": "#5a2a4a",
+      "bgcolor": "#7a3a63",
+      "title": "有效原声条件 = SW_REF AND SW_AUD"
+    },
+    {
+      "id": 900,
+      "type": "MarkdownNote",
+      "pos": [
+        0,
+        0
+      ],
+      "size": [
+        1280,
+        720
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "说明区（v1.17 · 先读这里）",
+      "properties": {},
+      "widgets_values": [
+        "# MiniMax-H3 动作迁移工作流 v1.17 · 三模式 × 自动时长 × 原声开关 × 2×超分 + 60fps 补帧\n\n## 一句话用途\n输入 **人物参考图（必需）** + 任选一种参考来源，输出 **跟随输入视频时长** 的真人动作迁移短片：\n- **Mode A 提示词直出**：SW_REF=false → 仅参考图 + 提示词（节点 210），时长由节点 5 回退秒数决定。\n- **Mode B 原始参考视频**：SW_REF=true、SW_WHITE=false → 原始 MP4 自动 24fps → DA3 深度白模 → H3。\n- **Mode C 外部白模视频**：SW_REF=true、SW_WHITE=true → 直接把别人做好的深度白模 MP4 送入 H3，跳过 DA3。\n\n## v1.17 关键升级\n- **不再固定 10 秒**：新增动作迁移计划节点 320，自动读取当前生效白模帧数，计算 H3 合法帧数、SeedVR2/RIFE 动态段数、最终裁切帧数，并自动判断横竖屏（横版 1024×576 → 960×544 / 1MP 1344×768）。\n- **原声开关默认开**：SW_AUD=true 且输入带可用音轨时 1:1 复用原声；节点 320 自动检测音轨，无音轨或静音时自动回退 H3 生成音频。\n- **三段链路全部惰性跳过**：SW_REF 控制是否进入视频分支；SW_WHITE 控制 DA3 与外部白模二选一，未选分支不运行。\n- 8 秒白模（192 帧）实测目标：H3 192 帧 → SeedVR2 3 段（81+81+30）→ RIFE 8 段 66 帧 → 裁到 480 帧 / 60fps。\n"
+      ],
+      "widgets_values_named": {
+        "value": "# MiniMax-H3 动作迁移工作流 v1.17 · 三模式 × 自动时长 × 原声开关 × 2×超分 + 60fps 补帧\n\n## 一句话用途\n输入 **人物参考图（必需）** + 任选一种参考来源，输出 **跟随输入视频时长** 的真人动作迁移短片：\n- **Mode A 提示词直出**：SW_REF=false → 仅参考图 + 提示词（节点 210），时长由节点 5 回退秒数决定。\n- **Mode B 原始参考视频**：SW_REF=true、SW_WHITE=false → 原始 MP4 自动 24fps → DA3 深度白模 → H3。\n- **Mode C 外部白模视频**：SW_REF=true、SW_WHITE=true → 直接把别人做好的深度白模 MP4 送入 H3，跳过 DA3。\n\n## v1.17 关键升级\n- **不再固定 10 秒**：新增动作迁移计划节点 320，自动读取当前生效白模帧数，计算 H3 合法帧数、SeedVR2/RIFE 动态段数、最终裁切帧数，并自动判断横竖屏（横版 1024×576 → 960×544 / 1MP 1344×768）。\n- **原声开关默认开**：SW_AUD=true 且输入带可用音轨时 1:1 复用原声；节点 320 自动检测音轨，无音轨或静音时自动回退 H3 生成音频。\n- **三段链路全部惰性跳过**：SW_REF 控制是否进入视频分支；SW_WHITE 控制 DA3 与外部白模二选一，未选分支不运行。\n- 8 秒白模（192 帧）实测目标：H3 192 帧 → SeedVR2 3 段（81+81+30）→ RIFE 8 段 66 帧 → 裁到 480 帧 / 60fps。\n"
+      }
+    },
+    {
+      "id": 901,
+      "type": "MarkdownNote",
+      "pos": [
+        1320,
+        0
+      ],
+      "size": [
+        720,
+        720
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "⚙️ 参数速查 / 调参",
+      "properties": {},
+      "widgets_values": [
+        "# 参数速查（v1.17）\n\n## 六个开关\n| 开关 | 节点 | 作用 | true | false |\n|---|---|---|---|---|\n| `SW_REF` 参考视频总开关 | 207 | 是否进入动作迁移链路 | 使用当前白模/视频 + 有参考提示词 | 仅参考图+提示词直出 |\n| `SW_WHITE` 外部白模 | 215 | SW_REF=true 时选白模来源 | 直接使用外部白模视频 310 | 原始视频 300 → DA3 自动深度 |\n| `SW_AUD` 原声覆盖 | 202 | 是否复用输入原声 | 有音轨则原声；无音轨自动回退 H3 | 始终用 H3 音频 |\n| `SW_SUP` 超分 | 200 | SeedVR2 ×2 | 开 | 一采直通 |\n| `SW_INT` 插帧 | 201 | RIFE ×5 → 60fps | 开 | 24fps |\n| `SW_FACE_FIX` 远景糊脸总开关 | 213 | 自动质检分档 | 开 | 固定平衡档 |\n\n## 素材替换\n- 节点 3：人物参考图；节点 4：有参考视频提示词；节点 210：无参考提示词。\n- 节点 300（Mode B）：原始动作参考视频；节点 310（Mode C）：外部深度白模视频（建议 24fps，帧数任意）。\n- 节点 5：仅 Mode A 回退时长（默认 10s）。\n\n## 动态时长规则\n- H3 帧数向上对齐到 `17n+5`；SeedVR2 每段 ≤81 帧；RIFE 固定每段输出 66 帧@60fps，段起点按 1.1s 步进重叠 1 源帧，最后裁到 `round(帧数×2.5)` 帧。\n- 横版判定：白模宽度 > 高度时自动切换 16:9 主 H3 + 横版 1MP 档；竖版保持原 9:16 配置。\n- 注意：MiniMax-H3 单次参考视频约 2–15s（训练范围约 124–362 帧），超过约 15s 的超长白模需后续分段循环版本支持。\n"
+      ],
+      "widgets_values_named": {
+        "value": "# 参数速查（v1.17）\n\n## 六个开关\n| 开关 | 节点 | 作用 | true | false |\n|---|---|---|---|---|\n| `SW_REF` 参考视频总开关 | 207 | 是否进入动作迁移链路 | 使用当前白模/视频 + 有参考提示词 | 仅参考图+提示词直出 |\n| `SW_WHITE` 外部白模 | 215 | SW_REF=true 时选白模来源 | 直接使用外部白模视频 310 | 原始视频 300 → DA3 自动深度 |\n| `SW_AUD` 原声覆盖 | 202 | 是否复用输入原声 | 有音轨则原声；无音轨自动回退 H3 | 始终用 H3 音频 |\n| `SW_SUP` 超分 | 200 | SeedVR2 ×2 | 开 | 一采直通 |\n| `SW_INT` 插帧 | 201 | RIFE ×5 → 60fps | 开 | 24fps |\n| `SW_FACE_FIX` 远景糊脸总开关 | 213 | 自动质检分档 | 开 | 固定平衡档 |\n\n## 素材替换\n- 节点 3：人物参考图；节点 4：有参考视频提示词；节点 210：无参考提示词。\n- 节点 300（Mode B）：原始动作参考视频；节点 310（Mode C）：外部深度白模视频（建议 24fps，帧数任意）。\n- 节点 5：仅 Mode A 回退时长（默认 10s）。\n\n## 动态时长规则\n- H3 帧数向上对齐到 `17n+5`；SeedVR2 每段 ≤81 帧；RIFE 固定每段输出 66 帧@60fps，段起点按 1.1s 步进重叠 1 源帧，最后裁到 `round(帧数×2.5)` 帧。\n- 横版判定：白模宽度 > 高度时自动切换 16:9 主 H3 + 横版 1MP 档；竖版保持原 9:16 配置。\n- 注意：MiniMax-H3 单次参考视频约 2–15s（训练范围约 124–362 帧），超过约 15s 的超长白模需后续分段循环版本支持。\n"
+      }
+    },
+    {
+      "id": 902,
+      "type": "MarkdownNote",
+      "pos": [
+        2080,
+        0
+      ],
+      "size": [
+        1360,
+        720
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "🔁 循环说明（② / ③）",
+      "properties": {},
+      "widgets_values": [
+        "## ② SeedVR2 超分循环（动态段数 × 81 帧）\n- StartLoop(0..ceil(帧数/81), step 1) → simpleMath `i×3.375` 秒 → Video Slice → GetVideoComponents → ResizeImageMaskNode（×2 / 横竖屏自动倍率）→ SeedVR2 预处理 → 分块时序融合 → KSampler 1 步 → VAEDecode → 合并累加。\n\n## ③ RIFE ×5 补帧循环（动态段数 × 66 帧@60fps）\n- StartLoop(0..ceil(60fps总帧/66), step 1) → simpleMath `i×1.1` 秒 → Video Slice 取 27 源帧 → FrameInterpolate ×5 → 每 2 帧取 1 → 每段裁 66 帧 → 拼成 60fps 视频 → 合并 → GetVideoComponents → ImageFromBatch 裁到精确 `round(帧数×2.5)` → CreateVideo(60fps)。\n\n## ④ 音频与输出\n- 音频选择 206：原声条件 = `SW_REF AND SW_AUD AND has_audio`；为真时用原声 331，否则用 H3 音轨 1321。\n- 最终 ConcatenateVideo 61 用音频选择覆盖成片音轨 → SaveVideo 70。\n"
+      ],
+      "widgets_values_named": {
+        "value": "## ② SeedVR2 超分循环（动态段数 × 81 帧）\n- StartLoop(0..ceil(帧数/81), step 1) → simpleMath `i×3.375` 秒 → Video Slice → GetVideoComponents → ResizeImageMaskNode（×2 / 横竖屏自动倍率）→ SeedVR2 预处理 → 分块时序融合 → KSampler 1 步 → VAEDecode → 合并累加。\n\n## ③ RIFE ×5 补帧循环（动态段数 × 66 帧@60fps）\n- StartLoop(0..ceil(60fps总帧/66), step 1) → simpleMath `i×1.1` 秒 → Video Slice 取 27 源帧 → FrameInterpolate ×5 → 每 2 帧取 1 → 每段裁 66 帧 → 拼成 60fps 视频 → 合并 → GetVideoComponents → ImageFromBatch 裁到精确 `round(帧数×2.5)` → CreateVideo(60fps)。\n\n## ④ 音频与输出\n- 音频选择 206：原声条件 = `SW_REF AND SW_AUD AND has_audio`；为真时用原声 331，否则用 H3 音轨 1321。\n- 最终 ConcatenateVideo 61 用音频选择覆盖成片音轨 → SaveVideo 70。\n"
+      }
+    },
+    {
+      "id": 300,
+      "type": "VHS_LoadVideo",
+      "pos": [
+        900,
+        1000
+      ],
+      "size": [
+        400,
+        300
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            89
+          ]
+        },
+        {
+          "name": "frame_count",
+          "type": "INT",
+          "links": [
+            210
+          ]
+        },
+        {
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "links": [
+            178
+          ]
+        },
+        {
+          "name": "video_info",
+          "type": "VHS_VIDEOINFO",
+          "links": []
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui-videohelpersuite",
+        "Node name for S&R": "VHS_LoadVideo"
+      },
+      "widgets_values": [
+        "action_transfer_v117_raw_ref.mp4",
+        24,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "widgets_values_named": {
+        "video": "action_transfer_v117_raw_ref.mp4",
+        "force_rate": 24,
+        "custom_width": 0,
+        "custom_height": 0,
+        "frame_load_cap": 0,
+        "skip_first_frames": 0,
+        "select_every_nth": 1
+      },
+      "color": "#2b5a52",
+      "bgcolor": "#1e403a",
+      "title": "原始动作参考视频（Mode B：原始 MP4 → 自动 24fps → DA3 深度白模；时长自动）"
+    },
+    {
+      "id": 301,
+      "type": "CreateVideo",
+      "pos": [
+        500,
+        1700
+      ],
+      "size": [
+        300,
+        150
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 89
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [
+            91
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "Node name for S&R": "CreateVideo"
+      },
+      "widgets_values": [
+        24.0,
+        "auto",
+        "sRGB",
+        "auto",
+        "none"
+      ],
+      "widgets_values_named": {
+        "fps": 24.0,
+        "bit_depth": "auto",
+        "color_space": "sRGB",
+        "chroma_subsampling": "auto",
+        "codec": "none"
+      },
+      "color": "#223",
+      "bgcolor": "#335",
+      "title": "① 参考视频重采样（24fps → DA3）"
+    },
+    {
+      "id": 302,
+      "type": "605cfcbf-c05b-4cd4-8b8f-9d7d989ab5d3",
+      "pos": [
+        860,
+        1620
+      ],
+      "size": [
+        420,
+        420
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.24.0",
+        "Node name for S&R": "Video Depth Estimation (Depth Anything 3)",
+        "previewExposures": []
+      },
+      "inputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "link": 91
+        },
+        {
+          "name": "start_time",
+          "type": "FLOAT",
+          "widget": {
+            "name": "start_time"
+          },
+          "link": null
+        },
+        {
+          "name": "duration",
+          "type": "FLOAT",
+          "widget": {
+            "name": "duration"
+          },
+          "link": 211
+        },
+        {
+          "name": "resolution",
+          "type": "INT",
+          "widget": {
+            "name": "resolution"
+          },
+          "link": null
+        },
+        {
+          "name": "resize_method",
+          "type": "COMBO",
+          "widget": {
+            "name": "resize_method"
+          },
+          "link": null
+        },
+        {
+          "label": "output_type",
+          "name": "output",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "widget": {
+            "name": "output"
+          },
+          "link": null
+        },
+        {
+          "label": "normalization",
+          "name": "output.normalization",
+          "type": "COMBO",
+          "widget": {
+            "name": "output.normalization"
+          },
+          "link": null
+        },
+        {
+          "name": "output.apply_sky_clip",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "output.apply_sky_clip"
+          },
+          "link": null
+        },
+        {
+          "name": "model_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "model_name"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IMAGE",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            92
+          ]
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "links": []
+        },
+        {
+          "name": "fps",
+          "type": "FLOAT",
+          "links": []
+        }
+      ],
+      "title": "① DA3 深度白模（Metric Large · 时长自动跟随输入视频）",
+      "widgets_values": [
+        0,
+        10.125,
+        728,
+        "lower_bound_resize",
+        "depth",
+        "v2_style",
+        false,
+        "depth_anything_3_metric_large.safetensors"
+      ],
+      "widgets_values_named": {
+        "start_time": 0,
+        "duration": 10.125,
+        "resolution": 728,
+        "resize_method": "lower_bound_resize",
+        "output": "depth",
+        "output.normalization": "v2_style",
+        "output.apply_sky_clip": false,
+        "model_name": "depth_anything_3_metric_large.safetensors"
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 303,
+      "type": "ImageScaleToTotalPixels",
+      "pos": [
+        1340,
+        1680
+      ],
+      "size": [
+        300,
+        120
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 92
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            176
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "Node name for S&R": "ImageScaleToTotalPixels"
+      },
+      "widgets_values": [
+        "lanczos",
+        0.22,
+        16
+      ],
+      "widgets_values_named": {
+        "upscale_method": "lanczos",
+        "megapixels": 0.22,
+        "resolution_steps": 16
+      },
+      "color": "#223",
+      "bgcolor": "#335",
+      "title": "① 深度白模降采样（0.22MP，防 8G OOM）"
+    },
+    {
+      "id": 304,
+      "type": "VRAM_Debug",
+      "pos": [
+        40,
+        5100
+      ],
+      "size": [
+        340,
+        250
+      ],
+      "flags": {},
+      "order": 50,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "any_input",
+          "type": "*",
+          "link": 96
+        },
+        {
+          "name": "image_pass",
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "model_pass",
+          "type": "MODEL",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "any_output",
+          "type": "*",
+          "links": [
+            97
+          ]
+        },
+        {
+          "name": "image_pass",
+          "type": "IMAGE",
+          "links": []
+        },
+        {
+          "name": "model_pass",
+          "type": "MODEL",
+          "links": []
+        },
+        {
+          "name": "freemem_before",
+          "type": "INT",
+          "links": []
+        },
+        {
+          "name": "freemem_after",
+          "type": "INT",
+          "links": []
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui-kjnodes",
+        "Node name for S&R": "VRAM_Debug"
+      },
+      "widgets_values": [
+        true,
+        true,
+        true
+      ],
+      "widgets_values_named": {
+        "empty_cache": true,
+        "gc_collect": true,
+        "unload_all_models": true
+      },
+      "color": "#223",
+      "bgcolor": "#335",
+      "title": "③ 补帧前释放模型显存/RAM（unload_all_models=True，防 RIFE 阶段 16G 内存打满卡死）"
+    },
+    {
+      "id": 911,
+      "type": "ResizeImageMaskNode",
+      "pos": [
+        1360,
+        4490
+      ],
+      "size": [
+        320,
+        160
+      ],
+      "flags": {},
+      "order": 43,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "input",
+          "name": "input",
+          "type": "COMFY_MATCHTYPE_V3",
+          "link": 113
+        }
+      ],
+      "outputs": [
+        {
+          "name": "resized",
+          "type": "*",
+          "links": [
+            109
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ResizeImageMaskNode"
+      },
+      "widgets_values": [
+        "scale by multiplier",
+        1.4167,
+        "lanczos"
+      ],
+      "widgets_values_named": {
+        "resize_type": "scale by multiplier",
+        "resize_type.multiplier": 1.4167,
+        "scale_method": "lanczos"
+      },
+      "color": "#3d2f1f",
+      "bgcolor": "#5a4626",
+      "title": "SW_1MP ×1.4167 放大 1088×1904（768×1344 输入）"
+    },
+    {
+      "id": 223,
+      "type": "ComfySwitchNode",
+      "pos": [
+        1700,
+        4500
+      ],
+      "size": [
+        280,
+        120
+      ],
+      "flags": {},
+      "order": 60,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "on_false",
+          "name": "on_false",
+          "type": "*",
+          "link": 108
+        },
+        {
+          "localized_name": "on_true",
+          "name": "on_true",
+          "type": "*",
+          "link": 109
+        },
+        {
+          "localized_name": "switch",
+          "name": "switch",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "switch"
+          },
+          "link": 173
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "*",
+          "links": [
+            111,
+            112
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ComfySwitchNode"
+      },
+      "widgets_values": [
+        false
+      ],
+      "widgets_values_named": {
+        "switch": false
+      },
+      "color": "#3d2f1f",
+      "bgcolor": "#5a4626",
+      "title": "自动超分倍率 IF/ELSE（假=×2.0 / 真=×1.4167；由 SW_FACE_FIX + 人脸质检决定）"
+    },
+    {
+      "id": 1113,
+      "type": "MiniMaxH3ReferenceToVideo",
+      "pos": [
+        2780,
+        2700
+      ],
+      "size": [
+        480,
+        480
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "clip",
+          "name": "clip",
+          "type": "CLIP",
+          "link": 116
+        },
+        {
+          "localized_name": "vae",
+          "name": "vae",
+          "type": "VAE",
+          "link": 117,
+          "shape": 7
+        },
+        {
+          "localized_name": "audio_vae",
+          "name": "audio_vae",
+          "type": "VAE",
+          "link": 118,
+          "shape": 7
+        },
+        {
+          "localized_name": "ref_images.ref_image_0",
+          "name": "ref_images.ref_image_0",
+          "type": "IMAGE",
+          "link": 119,
+          "shape": 7
+        },
+        {
+          "localized_name": "ref_videos.ref_video_0",
+          "name": "ref_videos.ref_video_0",
+          "type": "IMAGE",
+          "link": 120,
+          "shape": 7
+        },
+        {
+          "localized_name": "ref_audios.ref_audio_0",
+          "name": "ref_audios.ref_audio_0",
+          "type": "AUDIO",
+          "link": 221,
+          "shape": 7
+        },
+        {
+          "localized_name": "prompt",
+          "name": "prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "prompt"
+          },
+          "link": 122
+        },
+        {
+          "localized_name": "width",
+          "name": "width",
+          "type": "INT",
+          "widget": {
+            "name": "width"
+          },
+          "link": 208
+        },
+        {
+          "localized_name": "height",
+          "name": "height",
+          "type": "INT",
+          "widget": {
+            "name": "height"
+          },
+          "link": 209
+        },
+        {
+          "localized_name": "length",
+          "name": "length",
+          "type": "INT",
+          "widget": {
+            "name": "length"
+          },
+          "link": 186
+        }
+      ],
+      "outputs": [
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "links": [
+            127
+          ]
+        },
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            132
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MiniMaxH3ReferenceToVideo"
+      },
+      "widgets_values": [
+        "",
+        768,
+        1344,
+        243,
+        "match"
+      ],
+      "widgets_values_named": {
+        "prompt": "",
+        "width": 768,
+        "height": 1344,
+        "length": 243,
+        "ref_image_size": "match"
+      },
+      "color": "#3a2b4d",
+      "bgcolor": "#2a1f3a",
+      "title": "1MP档 H3 R2V（768×1344 · 243帧 · 远景）"
+    },
+    {
+      "id": 1114,
+      "type": "BasicGuider",
+      "pos": [
+        3320,
+        2700
+      ],
+      "size": [
+        260,
+        80
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "model",
+          "name": "model",
+          "type": "MODEL",
+          "link": 126
+        },
+        {
+          "localized_name": "conditioning",
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 127
+        }
+      ],
+      "outputs": [
+        {
+          "name": "GUIDER",
+          "type": "GUIDER",
+          "links": [
+            129
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "BasicGuider"
+      },
+      "widgets_values": null,
+      "color": "#2a3b4d",
+      "bgcolor": "#1d2a38",
+      "title": "1MP档 BasicGuider"
+    },
+    {
+      "id": 1118,
+      "type": "SamplerCustomAdvanced",
+      "pos": [
+        3700,
+        2700
+      ],
+      "size": [
+        300,
+        160
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "noise",
+          "name": "noise",
+          "type": "NOISE",
+          "link": 128
+        },
+        {
+          "localized_name": "guider",
+          "name": "guider",
+          "type": "GUIDER",
+          "link": 129
+        },
+        {
+          "localized_name": "sampler",
+          "name": "sampler",
+          "type": "SAMPLER",
+          "link": 130
+        },
+        {
+          "localized_name": "sigmas",
+          "name": "sigmas",
+          "type": "SIGMAS",
+          "link": 131
+        },
+        {
+          "localized_name": "latent_image",
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 132
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "LATENT",
+          "links": [
+            133,
+            135
+          ]
+        },
+        {
+          "name": "denoised_output",
+          "type": "LATENT",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SamplerCustomAdvanced"
+      },
+      "widgets_values": null,
+      "color": "#2a3b4d",
+      "bgcolor": "#1d2a38",
+      "title": "1MP档 SamplerCustomAdvanced"
+    },
+    {
+      "id": 1119,
+      "type": "VAEDecode",
+      "pos": [
+        4080,
+        2700
+      ],
+      "size": [
+        260,
+        80
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "samples",
+          "name": "samples",
+          "type": "LATENT",
+          "link": 133
+        },
+        {
+          "localized_name": "vae",
+          "name": "vae",
+          "type": "VAE",
+          "link": 134,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            159
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEDecode"
+      },
+      "widgets_values": null,
+      "color": "#2a3b4d",
+      "bgcolor": "#1d2a38",
+      "title": "1MP档 VAEDecode（768×1344）"
+    },
+    {
+      "id": 1120,
+      "type": "VAEDecodeAudio",
+      "pos": [
+        4080,
+        2810
+      ],
+      "size": [
+        260,
+        80
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "samples",
+          "name": "samples",
+          "type": "LATENT",
+          "link": 135
+        },
+        {
+          "localized_name": "vae",
+          "name": "vae",
+          "type": "VAE",
+          "link": 136,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "links": [
+            162
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEDecodeAudio"
+      },
+      "widgets_values": null,
+      "color": "#2a3b4d",
+      "bgcolor": "#1d2a38",
+      "title": "1MP档 VAEDecodeAudio"
+    },
+    {
+      "id": 1910,
+      "type": "PrimitiveInt",
+      "pos": [
+        3320,
+        2810
+      ],
+      "size": [
+        300,
+        80
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": [
+            204
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PrimitiveInt"
+      },
+      "widgets_values": [
+        768
+      ],
+      "widgets_values_named": {
+        "value": 768
+      },
+      "color": "#2a3b4d",
+      "bgcolor": "#1d2a38",
+      "title": "1MP档 宽 768"
+    },
+    {
+      "id": 1912,
+      "type": "PrimitiveInt",
+      "pos": [
+        3320,
+        2910
+      ],
+      "size": [
+        300,
+        80
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": [
+            206
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PrimitiveInt"
+      },
+      "widgets_values": [
+        1344
+      ],
+      "widgets_values_named": {
+        "value": 1344
+      },
+      "color": "#2a3b4d",
+      "bgcolor": "#1d2a38",
+      "title": "1MP档 高 1344"
+    },
+    {
+      "id": 1213,
+      "type": "MiniMaxH3ReferenceToVideo",
+      "pos": [
+        2780,
+        3280
+      ],
+      "size": [
+        480,
+        480
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "clip",
+          "name": "clip",
+          "type": "CLIP",
+          "link": 137
+        },
+        {
+          "localized_name": "vae",
+          "name": "vae",
+          "type": "VAE",
+          "link": 138,
+          "shape": 7
+        },
+        {
+          "localized_name": "audio_vae",
+          "name": "audio_vae",
+          "type": "VAE",
+          "link": 139,
+          "shape": 7
+        },
+        {
+          "localized_name": "ref_images.ref_image_0",
+          "name": "ref_images.ref_image_0",
+          "type": "IMAGE",
+          "link": 140,
+          "shape": 7
+        },
+        {
+          "localized_name": "ref_videos.ref_video_0",
+          "name": "ref_videos.ref_video_0",
+          "type": "IMAGE",
+          "link": 141,
+          "shape": 7
+        },
+        {
+          "localized_name": "ref_audios.ref_audio_0",
+          "name": "ref_audios.ref_audio_0",
+          "type": "AUDIO",
+          "link": 222,
+          "shape": 7
+        },
+        {
+          "localized_name": "prompt",
+          "name": "prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "prompt"
+          },
+          "link": 143
+        },
+        {
+          "localized_name": "width",
+          "name": "width",
+          "type": "INT",
+          "widget": {
+            "name": "width"
+          },
+          "link": 202
+        },
+        {
+          "localized_name": "height",
+          "name": "height",
+          "type": "INT",
+          "widget": {
+            "name": "height"
+          },
+          "link": 203
+        },
+        {
+          "localized_name": "length",
+          "name": "length",
+          "type": "INT",
+          "widget": {
+            "name": "length"
+          },
+          "link": 146
+        }
+      ],
+      "outputs": [
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "links": [
+            148
+          ]
+        },
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            153
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MiniMaxH3ReferenceToVideo"
+      },
+      "widgets_values": [
+        "",
+        544,
+        960,
+        39,
+        "match"
+      ],
+      "widgets_values_named": {
+        "prompt": "",
+        "width": 544,
+        "height": 960,
+        "length": 39,
+        "ref_image_size": "match"
+      },
+      "color": "#2a3b4d",
+      "bgcolor": "#1d2a38",
+      "title": "质检小样 H3 R2V（544×960 · 39帧 · 人脸测宽）"
+    },
+    {
+      "id": 1214,
+      "type": "BasicGuider",
+      "pos": [
+        3320,
+        3280
+      ],
+      "size": [
+        260,
+        80
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "model",
+          "name": "model",
+          "type": "MODEL",
+          "link": 147
+        },
+        {
+          "localized_name": "conditioning",
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 148
+        }
+      ],
+      "outputs": [
+        {
+          "name": "GUIDER",
+          "type": "GUIDER",
+          "links": [
+            150
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "BasicGuider"
+      },
+      "widgets_values": null,
+      "color": "#2a3b4d",
+      "bgcolor": "#1d2a38",
+      "title": "质检小样 BasicGuider"
+    },
+    {
+      "id": 1218,
+      "type": "SamplerCustomAdvanced",
+      "pos": [
+        3700,
+        3280
+      ],
+      "size": [
+        300,
+        160
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "noise",
+          "name": "noise",
+          "type": "NOISE",
+          "link": 149
+        },
+        {
+          "localized_name": "guider",
+          "name": "guider",
+          "type": "GUIDER",
+          "link": 150
+        },
+        {
+          "localized_name": "sampler",
+          "name": "sampler",
+          "type": "SAMPLER",
+          "link": 151
+        },
+        {
+          "localized_name": "sigmas",
+          "name": "sigmas",
+          "type": "SIGMAS",
+          "link": 152
+        },
+        {
+          "localized_name": "latent_image",
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 153
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "LATENT",
+          "links": [
+            154
+          ]
+        },
+        {
+          "name": "denoised_output",
+          "type": "LATENT",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SamplerCustomAdvanced"
+      },
+      "widgets_values": null,
+      "color": "#2a3b4d",
+      "bgcolor": "#1d2a38",
+      "title": "质检小样 SamplerCustomAdvanced"
+    },
+    {
+      "id": 1219,
+      "type": "VAEDecode",
+      "pos": [
+        4080,
+        3280
+      ],
+      "size": [
+        260,
+        80
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "samples",
+          "name": "samples",
+          "type": "LATENT",
+          "link": 154
+        },
+        {
+          "localized_name": "vae",
+          "name": "vae",
+          "type": "VAE",
+          "link": 155,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            156
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEDecode"
+      },
+      "widgets_values": null,
+      "color": "#2a3b4d",
+      "bgcolor": "#1d2a38",
+      "title": "质检小样 VAEDecode（供 FaceTierGate 测宽）"
+    },
+    {
+      "id": 1239,
+      "type": "PrimitiveInt",
+      "pos": [
+        2780,
+        3780
+      ],
+      "size": [
+        300,
+        80
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": [
+            146
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PrimitiveInt"
+      },
+      "widgets_values": [
+        39
+      ],
+      "widgets_values_named": {
+        "value": 39
+      },
+      "color": "#2a3b4d",
+      "bgcolor": "#1d2a38",
+      "title": "质检小样帧数 39（17×2+5）"
+    },
+    {
+      "id": 1300,
+      "type": "MiniMaxH3FaceTierGate",
+      "title": "★ 人脸质检 / 自动分档（仅 SW_FACE_FIX=true 执行；39帧小样测脸宽 → 平衡/1MP）",
+      "pos": [
+        3320,
+        3480
+      ],
+      "size": [
+        500,
+        380
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "color": "#3d3320",
+      "bgcolor": "#5a4a28",
+      "properties": {
+        "Node name for S&R": "MiniMaxH3FaceTierGate"
+      },
+      "inputs": [
+        {
+          "localized_name": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "link": 156
+        },
+        {
+          "localized_name": "prompt_text",
+          "name": "prompt_text",
+          "type": "STRING",
+          "widget": {
+            "name": "prompt_text"
+          },
+          "link": 157,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "use_1mp",
+          "type": "BOOLEAN",
+          "links": [
+            170
+          ]
+        },
+        {
+          "name": "face_px",
+          "type": "FLOAT",
+          "links": []
+        },
+        {
+          "name": "face_ratio",
+          "type": "FLOAT",
+          "links": []
+        },
+        {
+          "name": "decision",
+          "type": "STRING",
+          "links": []
+        },
+        {
+          "name": "report_json",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "widgets_values": [
+        "face_yolov8m.pt",
+        "自动判断",
+        "普通镜头",
+        110,
+        80,
+        0.35,
+        5,
+        ""
+      ],
+      "widgets_values_named": {
+        "detector": "face_yolov8m.pt",
+        "mode": "自动判断",
+        "shot_priority": "普通镜头",
+        "face_px_high": 110,
+        "face_px_low": 80,
+        "confidence": 0.35,
+        "sample_frames": 5,
+        "prompt_text": ""
+      }
+    },
+    {
+      "id": 1320,
+      "type": "ComfySwitchNode",
+      "pos": [
+        4420,
+        2700
+      ],
+      "size": [
+        480,
+        120
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "on_false",
+          "name": "on_false",
+          "type": "IMAGE",
+          "link": 158
+        },
+        {
+          "localized_name": "on_true",
+          "name": "on_true",
+          "type": "IMAGE",
+          "link": 159
+        },
+        {
+          "localized_name": "switch",
+          "name": "switch",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "switch"
+          },
+          "link": 171
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "IMAGE",
+          "links": [
+            164
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ComfySwitchNode"
+      },
+      "widgets_values": [
+        false
+      ],
+      "widgets_values_named": {
+        "switch": false
+      },
+      "color": "#3d2f1f",
+      "bgcolor": "#5a4626",
+      "title": "自动档位图像分支 IF/ELSE（假=平衡档19 / 真=1MP档1119；受 SW_FACE_FIX 总开关控制）"
+    },
+    {
+      "id": 1321,
+      "type": "ComfySwitchNode",
+      "pos": [
+        4420,
+        2870
+      ],
+      "size": [
+        480,
+        120
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "on_false",
+          "name": "on_false",
+          "type": "AUDIO",
+          "link": 161
+        },
+        {
+          "localized_name": "on_true",
+          "name": "on_true",
+          "type": "AUDIO",
+          "link": 162
+        },
+        {
+          "localized_name": "switch",
+          "name": "switch",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "switch"
+          },
+          "link": 172
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "AUDIO",
+          "links": [
+            165,
+            166
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ComfySwitchNode"
+      },
+      "widgets_values": [
+        false
+      ],
+      "widgets_values_named": {
+        "switch": false
+      },
+      "color": "#3d2f1f",
+      "bgcolor": "#5a4626",
+      "title": "自动档位音频分支 IF/ELSE（假=平衡档20 / 真=1MP档1120；受 SW_FACE_FIX 总开关控制）"
+    },
+    {
+      "id": 213,
+      "type": "PrimitiveBoolean",
+      "pos": [
+        4640,
+        100
+      ],
+      "size": [
+        620,
+        80
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "BOOLEAN",
+          "type": "BOOLEAN",
+          "links": [
+            168
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PrimitiveBoolean"
+      },
+      "widgets_values": [
+        false
+      ],
+      "widgets_values_named": {
+        "value": false
+      },
+      "color": "#3d2f1f",
+      "bgcolor": "#5a4626",
+      "title": "SW_FACE_FIX 远景小脸糊脸处理总开关（false=不跑质检/只走原流程；true=启用人脸质检+自动分档）"
+    },
+    {
+      "id": 214,
+      "type": "PrimitiveBoolean",
+      "pos": [
+        4640,
+        210
+      ],
+      "size": [
+        440,
+        80
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "BOOLEAN",
+          "type": "BOOLEAN",
+          "links": [
+            169
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PrimitiveBoolean"
+      },
+      "widgets_values": [
+        false
+      ],
+      "widgets_values_named": {
+        "value": false
+      },
+      "color": "#3a3a3a",
+      "bgcolor": "#444444",
+      "title": "固定 false（原流程：平衡档 544×960）"
+    },
+    {
+      "id": 1330,
+      "type": "ComfySwitchNode",
+      "pos": [
+        4640,
+        700
+      ],
+      "size": [
+        560,
+        130
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "on_false",
+          "name": "on_false",
+          "type": "BOOLEAN",
+          "link": 169
+        },
+        {
+          "localized_name": "on_true",
+          "name": "on_true",
+          "type": "BOOLEAN",
+          "link": 170
+        },
+        {
+          "localized_name": "switch",
+          "name": "switch",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "switch"
+          },
+          "link": 168
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "BOOLEAN",
+          "links": [
+            171,
+            172,
+            173
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ComfySwitchNode"
+      },
+      "widgets_values": [
+        false
+      ],
+      "widgets_values_named": {
+        "switch": false
+      },
+      "color": "#3d2f1f",
+      "bgcolor": "#5a4626",
+      "title": "糊脸方案总开关 IF/ELSE（假=固定false原流程 / 真=人脸质检 use_1mp）"
+    },
+    {
+      "id": 215,
+      "type": "PrimitiveBoolean",
+      "pos": [
+        5500,
+        -10
+      ],
+      "size": [
+        520,
+        90
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "BOOLEAN",
+          "type": "BOOLEAN",
+          "links": [
+            174,
+            175
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PrimitiveBoolean"
+      },
+      "widgets_values": [
+        false
+      ],
+      "title": "SW_WHITE 外部白模开关（true=直接用外部深度白模视频 / false=原始视频自动生成深度白模；仅 SW_REF=true 生效）",
+      "color": "#5a2a4a",
+      "bgcolor": "#7a3a63",
+      "widgets_values_named": {
+        "value": false
+      }
+    },
+    {
+      "id": 310,
+      "type": "VHS_LoadVideo",
+      "pos": [
+        1500,
+        1000
+      ],
+      "size": [
+        400,
+        320
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            177
+          ]
+        },
+        {
+          "name": "frame_count",
+          "type": "INT",
+          "links": []
+        },
+        {
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "links": [
+            179
+          ]
+        },
+        {
+          "name": "video_info",
+          "type": "VHS_VIDEOINFO",
+          "links": []
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui-videohelpersuite",
+        "Node name for S&R": "VHS_LoadVideo"
+      },
+      "widgets_values": [
+        "action_transfer_v117_white_8s.mp4",
+        24,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "title": "外部白模视频（Mode C：直接提供深度白模 MP4，自带预览）",
+      "color": "#2b5a52",
+      "bgcolor": "#1e403a",
+      "widgets_values_named": {
+        "video": "action_transfer_v117_white_8s.mp4",
+        "force_rate": 24,
+        "custom_width": 0,
+        "custom_height": 0,
+        "frame_load_cap": 0,
+        "skip_first_frames": 0,
+        "select_every_nth": 1
+      }
+    },
+    {
+      "id": 311,
+      "type": "ComfySwitchNode",
+      "pos": [
+        5500,
+        180
+      ],
+      "size": [
+        440,
+        120
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "on_false",
+          "name": "on_false",
+          "type": "COMFY_MATCHTYPE_V3",
+          "link": 176
+        },
+        {
+          "localized_name": "on_true",
+          "name": "on_true",
+          "type": "IMAGE",
+          "link": 177
+        },
+        {
+          "localized_name": "switch",
+          "name": "switch",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "switch"
+          },
+          "link": 174
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "IMAGE",
+          "links": [
+            180
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ComfySwitchNode"
+      },
+      "widgets_values": [
+        true
+      ],
+      "title": "白模来源切换（假=DA3深度303 / 真=外部白模310）",
+      "color": "#5a2a4a",
+      "bgcolor": "#7a3a63",
+      "widgets_values_named": {
+        "switch": true
+      }
+    },
+    {
+      "id": 312,
+      "type": "ComfySwitchNode",
+      "pos": [
+        5500,
+        330
+      ],
+      "size": [
+        440,
+        120
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "on_false",
+          "name": "on_false",
+          "type": "COMFY_MATCHTYPE_V3",
+          "link": 178
+        },
+        {
+          "localized_name": "on_true",
+          "name": "on_true",
+          "type": "AUDIO",
+          "link": 179
+        },
+        {
+          "localized_name": "switch",
+          "name": "switch",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "switch"
+          },
+          "link": 175
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "AUDIO",
+          "links": [
+            181
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ComfySwitchNode"
+      },
+      "widgets_values": [
+        true
+      ],
+      "title": "音轨来源切换（假=原始视频音轨300 / 真=外部白模音轨310）",
+      "color": "#5a2a4a",
+      "bgcolor": "#7a3a63",
+      "widgets_values_named": {
+        "switch": true
+      }
+    },
+    {
+      "id": 320,
+      "type": "MiniMaxH3ActionPlan",
+      "pos": [
+        1850,
+        1620
+      ],
+      "size": [
+        420,
+        300
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "fallback_seconds",
+          "name": "fallback_seconds",
+          "type": "FLOAT",
+          "widget": {
+            "name": "fallback_seconds"
+          },
+          "link": 182
+        },
+        {
+          "localized_name": "frames",
+          "name": "frames",
+          "type": "IMAGE",
+          "link": 183
+        },
+        {
+          "localized_name": "audio",
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 184
+        }
+      ],
+      "outputs": [
+        {
+          "name": "h3_length",
+          "type": "INT",
+          "links": [
+            185,
+            186
+          ]
+        },
+        {
+          "name": "duration",
+          "type": "FLOAT",
+          "links": []
+        },
+        {
+          "name": "seedvr_chunks",
+          "type": "INT",
+          "links": [
+            187
+          ]
+        },
+        {
+          "name": "rife_chunks",
+          "type": "INT",
+          "links": [
+            188
+          ]
+        },
+        {
+          "name": "rife_total_frames",
+          "type": "INT",
+          "links": [
+            189
+          ]
+        },
+        {
+          "name": "has_audio",
+          "type": "BOOLEAN",
+          "links": [
+            190,
+            191
+          ]
+        },
+        {
+          "name": "is_landscape",
+          "type": "BOOLEAN",
+          "links": [
+            192,
+            193,
+            194,
+            195
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MiniMaxH3ActionPlan"
+      },
+      "widgets_values": [
+        10.0
+      ],
+      "title": "动作迁移计划（自动时长/分段/音轨检测/横竖屏）",
+      "color": "#2a4d3b",
+      "bgcolor": "#1d382a",
+      "widgets_values_named": {
+        "fallback_seconds": 10.0
+      }
+    },
+    {
+      "id": 321,
+      "type": "ResolutionSelector",
+      "pos": [
+        1480,
+        2320
+      ],
+      "size": [
+        320,
+        160
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "width",
+          "type": "INT",
+          "links": [
+            197
+          ]
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "links": [
+            199
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ResolutionSelector"
+      },
+      "widgets_values": [
+        "16:9 (Widescreen)",
+        0.5,
+        32
+      ],
+      "title": "横版 16:9 分辨率（0.5MP → 960×544）",
+      "color": "#2a3b4d",
+      "bgcolor": "#1d2a38",
+      "widgets_values_named": {
+        "aspect_ratio": "16:9 (Widescreen)",
+        "megapixels": 0.5,
+        "multiple": 32
+      }
+    },
+    {
+      "id": 322,
+      "type": "ComfySwitchNode",
+      "pos": [
+        1120,
+        2520
+      ],
+      "size": [
+        440,
+        120
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "on_false",
+          "name": "on_false",
+          "type": "COMFY_MATCHTYPE_V3",
+          "link": 196
+        },
+        {
+          "localized_name": "on_true",
+          "name": "on_true",
+          "type": "INT",
+          "link": 197
+        },
+        {
+          "localized_name": "switch",
+          "name": "switch",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "switch"
+          },
+          "link": 192
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "INT",
+          "links": [
+            200,
+            202
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ComfySwitchNode"
+      },
+      "widgets_values": [
+        true
+      ],
+      "title": "主 H3 宽度切换（竖=7 / 横=321）",
+      "color": "#5a2a4a",
+      "bgcolor": "#7a3a63",
+      "widgets_values_named": {
+        "switch": true
+      }
+    },
+    {
+      "id": 323,
+      "type": "ComfySwitchNode",
+      "pos": [
+        1120,
+        2670
+      ],
+      "size": [
+        440,
+        120
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "on_false",
+          "name": "on_false",
+          "type": "COMFY_MATCHTYPE_V3",
+          "link": 198
+        },
+        {
+          "localized_name": "on_true",
+          "name": "on_true",
+          "type": "INT",
+          "link": 199
+        },
+        {
+          "localized_name": "switch",
+          "name": "switch",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "switch"
+          },
+          "link": 193
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "INT",
+          "links": [
+            201,
+            203
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ComfySwitchNode"
+      },
+      "widgets_values": [
+        true
+      ],
+      "title": "主 H3 高度切换（竖=7 / 横=321）",
+      "color": "#5a2a4a",
+      "bgcolor": "#7a3a63",
+      "widgets_values_named": {
+        "switch": true
+      }
+    },
+    {
+      "id": 324,
+      "type": "ComfySwitchNode",
+      "pos": [
+        3400,
+        3060
+      ],
+      "size": [
+        440,
+        120
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "on_false",
+          "name": "on_false",
+          "type": "COMFY_MATCHTYPE_V3",
+          "link": 204
+        },
+        {
+          "localized_name": "on_true",
+          "name": "on_true",
+          "type": "INT",
+          "link": 205
+        },
+        {
+          "localized_name": "switch",
+          "name": "switch",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "switch"
+          },
+          "link": 194
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "INT",
+          "links": [
+            208
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ComfySwitchNode"
+      },
+      "widgets_values": [
+        true
+      ],
+      "title": "1MP档宽度切换（竖=1910 / 横=326）",
+      "color": "#5a2a4a",
+      "bgcolor": "#7a3a63",
+      "widgets_values_named": {
+        "switch": true
+      }
+    },
+    {
+      "id": 325,
+      "type": "ComfySwitchNode",
+      "pos": [
+        3400,
+        3210
+      ],
+      "size": [
+        440,
+        120
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "on_false",
+          "name": "on_false",
+          "type": "COMFY_MATCHTYPE_V3",
+          "link": 206
+        },
+        {
+          "localized_name": "on_true",
+          "name": "on_true",
+          "type": "INT",
+          "link": 207
+        },
+        {
+          "localized_name": "switch",
+          "name": "switch",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "switch"
+          },
+          "link": 195
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "INT",
+          "links": [
+            209
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ComfySwitchNode"
+      },
+      "widgets_values": [
+        true
+      ],
+      "title": "1MP档高度切换（竖=1912 / 横=327）",
+      "color": "#5a2a4a",
+      "bgcolor": "#7a3a63",
+      "widgets_values_named": {
+        "switch": true
+      }
+    },
+    {
+      "id": 326,
+      "type": "PrimitiveInt",
+      "pos": [
+        3060,
+        3060
+      ],
+      "size": [
+        300,
+        80
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": [
+            205
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PrimitiveInt"
+      },
+      "widgets_values": [
+        1344
+      ],
+      "title": "横版 1MP档宽 1344",
+      "color": "#2a3b4d",
+      "bgcolor": "#1d2a38",
+      "widgets_values_named": {
+        "value": 1344
+      }
+    },
+    {
+      "id": 327,
+      "type": "PrimitiveInt",
+      "pos": [
+        3060,
+        3210
+      ],
+      "size": [
+        300,
+        80
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": [
+            207
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PrimitiveInt"
+      },
+      "widgets_values": [
+        768
+      ],
+      "title": "横版 1MP档高 768",
+      "color": "#2a3b4d",
+      "bgcolor": "#1d2a38",
+      "widgets_values_named": {
+        "value": 768
+      }
+    },
+    {
+      "id": 328,
+      "type": "GetVideoComponents",
+      "pos": [
+        3600,
+        5140
+      ],
+      "size": [
+        300,
+        180
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "video",
+          "name": "video",
+          "type": "VIDEO",
+          "link": 212
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": [
+            213
+          ]
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "links": []
+        },
+        {
+          "name": "fps",
+          "type": "FLOAT",
+          "links": []
+        },
+        {
+          "name": "bit_depth",
+          "type": "COMBO",
+          "links": []
+        },
+        {
+          "name": "color_space",
+          "type": "COMBO",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "GetVideoComponents"
+      },
+      "widgets_values": [],
+      "title": "③ 取出拼接后的 60fps 帧",
+      "color": "#2a3b4d",
+      "bgcolor": "#1d2a38"
+    },
+    {
+      "id": 329,
+      "type": "ImageFromBatch",
+      "pos": [
+        3920,
+        5140
+      ],
+      "size": [
+        300,
+        140
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "image",
+          "name": "image",
+          "type": "IMAGE",
+          "link": 213
+        },
+        {
+          "localized_name": "length",
+          "name": "length",
+          "type": "INT",
+          "widget": {
+            "name": "length"
+          },
+          "link": 189
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            214
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageFromBatch"
+      },
+      "widgets_values": [
+        0,
+        480
+      ],
+      "title": "③ 裁到精确目标帧数（round(帧数×2.5)）",
+      "color": "#2a3b4d",
+      "bgcolor": "#1d2a38",
+      "widgets_values_named": {
+        "batch_index": 0,
+        "length": 480
+      }
+    },
+    {
+      "id": 330,
+      "type": "CreateVideo",
+      "pos": [
+        4240,
+        5140
+      ],
+      "size": [
+        300,
+        150
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "link": 214
+        },
+        {
+          "localized_name": "audio",
+          "name": "audio",
+          "type": "AUDIO",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [
+            215
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CreateVideo"
+      },
+      "widgets_values": [
+        60.0,
+        "auto",
+        "sRGB",
+        "auto",
+        "none"
+      ],
+      "title": "③ 精确裁帧后重建 60fps 视频",
+      "color": "#2a3b4d",
+      "bgcolor": "#1d2a38",
+      "widgets_values_named": {
+        "fps": 60.0,
+        "bit_depth": "auto",
+        "color_space": "sRGB",
+        "chroma_subsampling": "auto",
+        "codec": "none"
+      }
+    },
+    {
+      "id": 331,
+      "type": "ComfySwitchNode",
+      "pos": [
+        5500,
+        500
+      ],
+      "size": [
+        440,
+        120
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "on_false",
+          "name": "on_false",
+          "type": "COMFY_MATCHTYPE_V3",
+          "link": null
+        },
+        {
+          "localized_name": "on_true",
+          "name": "on_true",
+          "type": "AUDIO",
+          "link": 216
+        },
+        {
+          "localized_name": "switch",
+          "name": "switch",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "switch"
+          },
+          "link": 190
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "AUDIO",
+          "links": [
+            219,
+            220,
+            221,
+            222
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ComfySwitchNode"
+      },
+      "widgets_values": [
+        true
+      ],
+      "title": "有效参考音频（仅 has_audio=true 时透传 211，否则空接→None）",
+      "color": "#5a2a4a",
+      "bgcolor": "#7a3a63",
+      "widgets_values_named": {
+        "switch": true
+      }
+    },
+    {
+      "id": 332,
+      "type": "ComfyMathExpression",
+      "pos": [
+        5500,
+        700
+      ],
+      "size": [
+        520,
+        160
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "values.a",
+          "name": "values.a",
+          "type": "FLOAT,INT,BOOLEAN",
+          "link": 217,
+          "shape": 7
+        },
+        {
+          "localized_name": "values.b",
+          "name": "values.b",
+          "type": "FLOAT,INT,BOOLEAN",
+          "link": 191,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "FLOAT",
+          "type": "FLOAT",
+          "links": []
+        },
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": []
+        },
+        {
+          "name": "BOOL",
+          "type": "BOOLEAN",
+          "links": [
+            218
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ComfyMathExpression"
+      },
+      "widgets_values": [
+        "a and b"
+      ],
+      "title": "最终原声条件 = 212(SW_REF AND SW_AUD) AND has_audio",
+      "color": "#2a3b4d",
+      "bgcolor": "#1d2a38",
+      "widgets_values_named": {
+        "expression": "a and b"
+      }
+    },
+    {
+      "id": 333,
+      "type": "ComfyMathExpression",
+      "pos": [
+        900,
+        1500
+      ],
+      "size": [
+        300,
+        120
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "values.a",
+          "name": "values.a",
+          "type": "FLOAT,INT,BOOLEAN",
+          "link": 210,
+          "shape": 7
+        },
+        {
+          "localized_name": "values.b",
+          "name": "values.b",
+          "type": "FLOAT,INT,BOOLEAN",
+          "link": null,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "FLOAT",
+          "type": "FLOAT",
+          "links": [
+            211
+          ]
+        },
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": []
+        },
+        {
+          "name": "BOOL",
+          "type": "BOOLEAN",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ComfyMathExpression"
+      },
+      "widgets_values": [
+        "a / 24"
+      ],
+      "title": "DA3 时长 = 原始视频帧数 / 24fps",
+      "color": "#2a3b4d",
+      "bgcolor": "#1d2a38",
+      "widgets_values_named": {
+        "expression": "a / 24"
+      }
+    }
+  ],
+  "links": [
+    [
+      3,
+      8,
+      0,
+      9,
+      0,
+      "MODEL"
+    ],
+    [
+      4,
+      10,
+      0,
+      13,
+      0,
+      "CLIP"
+    ],
+    [
+      5,
+      11,
+      0,
+      13,
+      1,
+      "VAE"
+    ],
+    [
+      6,
+      12,
+      0,
+      13,
+      2,
+      "VAE"
+    ],
+    [
+      7,
+      3,
+      0,
+      13,
+      3,
+      "IMAGE"
+    ],
+    [
+      8,
+      209,
+      0,
+      13,
+      4,
+      "IMAGE"
+    ],
+    [
+      10,
+      208,
+      0,
+      13,
+      6,
+      "STRING"
+    ],
+    [
+      14,
+      93,
+      0,
+      14,
+      0,
+      "MODEL"
+    ],
+    [
+      15,
+      13,
+      0,
+      14,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      16,
+      93,
+      0,
+      15,
+      0,
+      "MODEL"
+    ],
+    [
+      17,
+      17,
+      0,
+      18,
+      0,
+      "NOISE"
+    ],
+    [
+      18,
+      14,
+      0,
+      18,
+      1,
+      "GUIDER"
+    ],
+    [
+      19,
+      16,
+      0,
+      18,
+      2,
+      "SAMPLER"
+    ],
+    [
+      20,
+      15,
+      0,
+      18,
+      3,
+      "SIGMAS"
+    ],
+    [
+      21,
+      13,
+      1,
+      18,
+      4,
+      "LATENT"
+    ],
+    [
+      22,
+      18,
+      0,
+      19,
+      0,
+      "LATENT"
+    ],
+    [
+      23,
+      11,
+      0,
+      19,
+      1,
+      "VAE"
+    ],
+    [
+      24,
+      18,
+      0,
+      20,
+      0,
+      "LATENT"
+    ],
+    [
+      25,
+      12,
+      0,
+      20,
+      1,
+      "VAE"
+    ],
+    [
+      28,
+      21,
+      0,
+      25,
+      0,
+      "VIDEO"
+    ],
+    [
+      29,
+      30,
+      0,
+      31,
+      0,
+      "INT"
+    ],
+    [
+      30,
+      25,
+      0,
+      32,
+      0,
+      "VIDEO"
+    ],
+    [
+      31,
+      31,
+      1,
+      32,
+      1,
+      "FLOAT"
+    ],
+    [
+      32,
+      32,
+      0,
+      33,
+      0,
+      "VIDEO"
+    ],
+    [
+      33,
+      33,
+      0,
+      34,
+      0,
+      "IMAGE"
+    ],
+    [
+      35,
+      35,
+      0,
+      37,
+      0,
+      "IMAGE"
+    ],
+    [
+      36,
+      36,
+      0,
+      37,
+      1,
+      "VAE"
+    ],
+    [
+      37,
+      37,
+      0,
+      39,
+      0,
+      "LATENT"
+    ],
+    [
+      38,
+      38,
+      0,
+      40,
+      0,
+      "MODEL"
+    ],
+    [
+      39,
+      39,
+      0,
+      40,
+      1,
+      "LATENT"
+    ],
+    [
+      40,
+      38,
+      0,
+      41,
+      0,
+      "MODEL"
+    ],
+    [
+      41,
+      40,
+      0,
+      41,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      42,
+      40,
+      1,
+      41,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      43,
+      39,
+      0,
+      41,
+      3,
+      "LATENT"
+    ],
+    [
+      44,
+      41,
+      0,
+      42,
+      0,
+      "LATENT"
+    ],
+    [
+      45,
+      39,
+      1,
+      42,
+      1,
+      "INT"
+    ],
+    [
+      46,
+      42,
+      0,
+      43,
+      0,
+      "LATENT"
+    ],
+    [
+      47,
+      36,
+      0,
+      43,
+      1,
+      "VAE"
+    ],
+    [
+      48,
+      43,
+      0,
+      44,
+      0,
+      "IMAGE"
+    ],
+    [
+      50,
+      44,
+      0,
+      45,
+      0,
+      "IMAGE"
+    ],
+    [
+      51,
+      33,
+      2,
+      45,
+      2,
+      "FLOAT"
+    ],
+    [
+      52,
+      45,
+      0,
+      46,
+      0,
+      "VIDEO"
+    ],
+    [
+      53,
+      46,
+      0,
+      47,
+      0,
+      "*"
+    ],
+    [
+      54,
+      50,
+      0,
+      51,
+      0,
+      "INT"
+    ],
+    [
+      56,
+      51,
+      1,
+      52,
+      1,
+      "FLOAT"
+    ],
+    [
+      57,
+      52,
+      0,
+      53,
+      0,
+      "VIDEO"
+    ],
+    [
+      58,
+      54,
+      0,
+      55,
+      0,
+      "INTERP_MODEL"
+    ],
+    [
+      59,
+      53,
+      0,
+      55,
+      1,
+      "IMAGE"
+    ],
+    [
+      60,
+      55,
+      0,
+      56,
+      0,
+      "IMAGE"
+    ],
+    [
+      61,
+      56,
+      0,
+      57,
+      0,
+      "IMAGE"
+    ],
+    [
+      62,
+      57,
+      0,
+      58,
+      0,
+      "IMAGE"
+    ],
+    [
+      63,
+      58,
+      0,
+      59,
+      0,
+      "VIDEO"
+    ],
+    [
+      64,
+      204,
+      0,
+      61,
+      0,
+      "VIDEO"
+    ],
+    [
+      65,
+      206,
+      0,
+      61,
+      1,
+      "AUDIO"
+    ],
+    [
+      66,
+      61,
+      0,
+      70,
+      0,
+      "VIDEO"
+    ],
+    [
+      67,
+      9,
+      0,
+      91,
+      0,
+      "MODEL"
+    ],
+    [
+      68,
+      91,
+      0,
+      92,
+      0,
+      "MODEL"
+    ],
+    [
+      69,
+      92,
+      0,
+      93,
+      0,
+      "MODEL"
+    ],
+    [
+      70,
+      200,
+      0,
+      203,
+      2,
+      "BOOLEAN"
+    ],
+    [
+      71,
+      21,
+      0,
+      203,
+      0,
+      "VIDEO"
+    ],
+    [
+      72,
+      47,
+      0,
+      203,
+      1,
+      "VIDEO"
+    ],
+    [
+      73,
+      201,
+      0,
+      204,
+      2,
+      "BOOLEAN"
+    ],
+    [
+      74,
+      203,
+      0,
+      204,
+      0,
+      "VIDEO"
+    ],
+    [
+      76,
+      59,
+      0,
+      205,
+      0,
+      "*"
+    ],
+    [
+      80,
+      207,
+      0,
+      208,
+      2,
+      "BOOLEAN"
+    ],
+    [
+      81,
+      210,
+      0,
+      208,
+      0,
+      "STRING"
+    ],
+    [
+      82,
+      4,
+      0,
+      208,
+      1,
+      "STRING"
+    ],
+    [
+      83,
+      207,
+      0,
+      209,
+      2,
+      "BOOLEAN"
+    ],
+    [
+      85,
+      207,
+      0,
+      211,
+      2,
+      "BOOLEAN"
+    ],
+    [
+      87,
+      207,
+      0,
+      212,
+      0,
+      "BOOLEAN"
+    ],
+    [
+      88,
+      202,
+      0,
+      212,
+      1,
+      "BOOLEAN"
+    ],
+    [
+      89,
+      300,
+      0,
+      301,
+      0,
+      "IMAGE"
+    ],
+    [
+      91,
+      301,
+      0,
+      302,
+      0,
+      "VIDEO"
+    ],
+    [
+      92,
+      302,
+      0,
+      303,
+      0,
+      "IMAGE"
+    ],
+    [
+      96,
+      203,
+      0,
+      304,
+      0,
+      "*"
+    ],
+    [
+      97,
+      304,
+      0,
+      52,
+      0,
+      "*"
+    ],
+    [
+      113,
+      33,
+      0,
+      911,
+      0,
+      "*"
+    ],
+    [
+      108,
+      34,
+      0,
+      223,
+      0,
+      "*"
+    ],
+    [
+      109,
+      911,
+      0,
+      223,
+      1,
+      "*"
+    ],
+    [
+      111,
+      223,
+      0,
+      35,
+      0,
+      "*"
+    ],
+    [
+      112,
+      223,
+      0,
+      44,
+      1,
+      "*"
+    ],
+    [
+      116,
+      10,
+      0,
+      1113,
+      0,
+      "CLIP"
+    ],
+    [
+      117,
+      11,
+      0,
+      1113,
+      1,
+      "VAE"
+    ],
+    [
+      118,
+      12,
+      0,
+      1113,
+      2,
+      "VAE"
+    ],
+    [
+      119,
+      3,
+      0,
+      1113,
+      3,
+      "IMAGE"
+    ],
+    [
+      120,
+      209,
+      0,
+      1113,
+      4,
+      "IMAGE"
+    ],
+    [
+      122,
+      208,
+      0,
+      1113,
+      6,
+      "STRING"
+    ],
+    [
+      126,
+      93,
+      0,
+      1114,
+      0,
+      "MODEL"
+    ],
+    [
+      127,
+      1113,
+      0,
+      1114,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      128,
+      17,
+      0,
+      1118,
+      0,
+      "NOISE"
+    ],
+    [
+      129,
+      1114,
+      0,
+      1118,
+      1,
+      "GUIDER"
+    ],
+    [
+      130,
+      16,
+      0,
+      1118,
+      2,
+      "SAMPLER"
+    ],
+    [
+      131,
+      15,
+      0,
+      1118,
+      3,
+      "SIGMAS"
+    ],
+    [
+      132,
+      1113,
+      1,
+      1118,
+      4,
+      "LATENT"
+    ],
+    [
+      133,
+      1118,
+      0,
+      1119,
+      0,
+      "LATENT"
+    ],
+    [
+      134,
+      11,
+      0,
+      1119,
+      1,
+      "VAE"
+    ],
+    [
+      135,
+      1118,
+      0,
+      1120,
+      0,
+      "LATENT"
+    ],
+    [
+      136,
+      12,
+      0,
+      1120,
+      1,
+      "VAE"
+    ],
+    [
+      137,
+      10,
+      0,
+      1213,
+      0,
+      "CLIP"
+    ],
+    [
+      138,
+      11,
+      0,
+      1213,
+      1,
+      "VAE"
+    ],
+    [
+      139,
+      12,
+      0,
+      1213,
+      2,
+      "VAE"
+    ],
+    [
+      140,
+      3,
+      0,
+      1213,
+      3,
+      "IMAGE"
+    ],
+    [
+      141,
+      209,
+      0,
+      1213,
+      4,
+      "IMAGE"
+    ],
+    [
+      143,
+      208,
+      0,
+      1213,
+      6,
+      "STRING"
+    ],
+    [
+      146,
+      1239,
+      0,
+      1213,
+      9,
+      "INT"
+    ],
+    [
+      147,
+      93,
+      0,
+      1214,
+      0,
+      "MODEL"
+    ],
+    [
+      148,
+      1213,
+      0,
+      1214,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      149,
+      17,
+      0,
+      1218,
+      0,
+      "NOISE"
+    ],
+    [
+      150,
+      1214,
+      0,
+      1218,
+      1,
+      "GUIDER"
+    ],
+    [
+      151,
+      16,
+      0,
+      1218,
+      2,
+      "SAMPLER"
+    ],
+    [
+      152,
+      15,
+      0,
+      1218,
+      3,
+      "SIGMAS"
+    ],
+    [
+      153,
+      1213,
+      1,
+      1218,
+      4,
+      "LATENT"
+    ],
+    [
+      154,
+      1218,
+      0,
+      1219,
+      0,
+      "LATENT"
+    ],
+    [
+      155,
+      11,
+      0,
+      1219,
+      1,
+      "VAE"
+    ],
+    [
+      156,
+      1219,
+      0,
+      1300,
+      0,
+      "IMAGE"
+    ],
+    [
+      157,
+      208,
+      0,
+      1300,
+      1,
+      "STRING"
+    ],
+    [
+      158,
+      19,
+      0,
+      1320,
+      0,
+      "IMAGE"
+    ],
+    [
+      159,
+      1119,
+      0,
+      1320,
+      1,
+      "IMAGE"
+    ],
+    [
+      161,
+      20,
+      0,
+      1321,
+      0,
+      "AUDIO"
+    ],
+    [
+      162,
+      1120,
+      0,
+      1321,
+      1,
+      "AUDIO"
+    ],
+    [
+      164,
+      1320,
+      0,
+      21,
+      0,
+      "IMAGE"
+    ],
+    [
+      165,
+      1321,
+      0,
+      21,
+      1,
+      "AUDIO"
+    ],
+    [
+      166,
+      1321,
+      0,
+      206,
+      0,
+      "AUDIO"
+    ],
+    [
+      168,
+      213,
+      0,
+      1330,
+      2,
+      "BOOLEAN"
+    ],
+    [
+      169,
+      214,
+      0,
+      1330,
+      0,
+      "BOOLEAN"
+    ],
+    [
+      170,
+      1300,
+      0,
+      1330,
+      1,
+      "BOOLEAN"
+    ],
+    [
+      171,
+      1330,
+      0,
+      1320,
+      2,
+      "BOOLEAN"
+    ],
+    [
+      172,
+      1330,
+      0,
+      1321,
+      2,
+      "BOOLEAN"
+    ],
+    [
+      173,
+      1330,
+      0,
+      223,
+      2,
+      "BOOLEAN"
+    ],
+    [
+      174,
+      215,
+      0,
+      311,
+      2,
+      "BOOLEAN"
+    ],
+    [
+      175,
+      215,
+      0,
+      312,
+      2,
+      "BOOLEAN"
+    ],
+    [
+      176,
+      303,
+      0,
+      311,
+      0,
+      "IMAGE"
+    ],
+    [
+      177,
+      310,
+      0,
+      311,
+      1,
+      "IMAGE"
+    ],
+    [
+      178,
+      300,
+      2,
+      312,
+      0,
+      "AUDIO"
+    ],
+    [
+      179,
+      310,
+      2,
+      312,
+      1,
+      "AUDIO"
+    ],
+    [
+      180,
+      311,
+      0,
+      209,
+      1,
+      "IMAGE"
+    ],
+    [
+      181,
+      312,
+      0,
+      211,
+      1,
+      "AUDIO"
+    ],
+    [
+      182,
+      5,
+      0,
+      320,
+      0,
+      "FLOAT"
+    ],
+    [
+      183,
+      209,
+      0,
+      320,
+      1,
+      "IMAGE"
+    ],
+    [
+      184,
+      211,
+      0,
+      320,
+      2,
+      "AUDIO"
+    ],
+    [
+      185,
+      320,
+      0,
+      13,
+      9,
+      "INT"
+    ],
+    [
+      186,
+      320,
+      0,
+      1113,
+      9,
+      "INT"
+    ],
+    [
+      187,
+      320,
+      2,
+      30,
+      2,
+      "INT"
+    ],
+    [
+      188,
+      320,
+      3,
+      50,
+      2,
+      "INT"
+    ],
+    [
+      189,
+      320,
+      4,
+      329,
+      1,
+      "INT"
+    ],
+    [
+      190,
+      320,
+      5,
+      331,
+      2,
+      "BOOLEAN"
+    ],
+    [
+      191,
+      320,
+      5,
+      332,
+      1,
+      "BOOLEAN"
+    ],
+    [
+      192,
+      320,
+      6,
+      322,
+      2,
+      "BOOLEAN"
+    ],
+    [
+      193,
+      320,
+      6,
+      323,
+      2,
+      "BOOLEAN"
+    ],
+    [
+      194,
+      320,
+      6,
+      324,
+      2,
+      "BOOLEAN"
+    ],
+    [
+      195,
+      320,
+      6,
+      325,
+      2,
+      "BOOLEAN"
+    ],
+    [
+      196,
+      7,
+      0,
+      322,
+      0,
+      "INT"
+    ],
+    [
+      197,
+      321,
+      0,
+      322,
+      1,
+      "INT"
+    ],
+    [
+      198,
+      7,
+      1,
+      323,
+      0,
+      "INT"
+    ],
+    [
+      199,
+      321,
+      1,
+      323,
+      1,
+      "INT"
+    ],
+    [
+      200,
+      322,
+      0,
+      13,
+      7,
+      "INT"
+    ],
+    [
+      201,
+      323,
+      0,
+      13,
+      8,
+      "INT"
+    ],
+    [
+      202,
+      322,
+      0,
+      1213,
+      7,
+      "INT"
+    ],
+    [
+      203,
+      323,
+      0,
+      1213,
+      8,
+      "INT"
+    ],
+    [
+      204,
+      1910,
+      0,
+      324,
+      0,
+      "INT"
+    ],
+    [
+      205,
+      326,
+      0,
+      324,
+      1,
+      "INT"
+    ],
+    [
+      206,
+      1912,
+      0,
+      325,
+      0,
+      "INT"
+    ],
+    [
+      207,
+      327,
+      0,
+      325,
+      1,
+      "INT"
+    ],
+    [
+      208,
+      324,
+      0,
+      1113,
+      7,
+      "INT"
+    ],
+    [
+      209,
+      325,
+      0,
+      1113,
+      8,
+      "INT"
+    ],
+    [
+      210,
+      300,
+      1,
+      333,
+      0,
+      "INT"
+    ],
+    [
+      211,
+      333,
+      0,
+      302,
+      2,
+      "FLOAT"
+    ],
+    [
+      212,
+      205,
+      0,
+      328,
+      0,
+      "VIDEO"
+    ],
+    [
+      213,
+      328,
+      0,
+      329,
+      0,
+      "IMAGE"
+    ],
+    [
+      214,
+      329,
+      0,
+      330,
+      0,
+      "IMAGE"
+    ],
+    [
+      215,
+      330,
+      0,
+      204,
+      1,
+      "VIDEO"
+    ],
+    [
+      216,
+      211,
+      0,
+      331,
+      1,
+      "AUDIO"
+    ],
+    [
+      217,
+      212,
+      2,
+      332,
+      0,
+      "BOOLEAN"
+    ],
+    [
+      218,
+      332,
+      2,
+      206,
+      2,
+      "BOOLEAN"
+    ],
+    [
+      219,
+      331,
+      0,
+      206,
+      1,
+      "AUDIO"
+    ],
+    [
+      220,
+      331,
+      0,
+      13,
+      5,
+      "AUDIO"
+    ],
+    [
+      221,
+      331,
+      0,
+      1113,
+      5,
+      "AUDIO"
+    ],
+    [
+      222,
+      331,
+      0,
+      1213,
+      5,
+      "AUDIO"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "① 三模式输入 + H3 生成 + 自动时长/横竖屏（Mode A 提示词 / Mode B 原始视频→DA3 / Mode C 外部白模）",
+      "bounding": [
+        -40,
+        1540,
+        4860,
+        2420
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    },
+    {
+      "id": 2,
+      "title": "② SeedVR2 3B 超分循环（动态段数×81帧 → 横竖屏自适应）[SW_SUP]",
+      "bounding": [
+        -40,
+        4100,
+        5580,
+        740
+      ],
+      "color": "#8A8A00",
+      "flags": {}
+    },
+    {
+      "id": 3,
+      "title": "③ RIFE ×5 补帧循环（动态段数×66帧@60fps → 精确裁帧）[SW_INT]",
+      "bounding": [
+        -40,
+        4940,
+        4000,
+        640
+      ],
+      "color": "#8A5A00",
+      "flags": {}
+    },
+    {
+      "id": 4,
+      "title": "说明区（先读这里）",
+      "bounding": [
+        -40,
+        -70,
+        3560,
+        830
+      ],
+      "color": "#444",
+      "flags": {}
+    },
+    {
+      "id": 5,
+      "title": "🎛 功能开关区（参考视频 / 超分 / 插帧 / 音频 / 远景糊脸总开关 SW_FACE_FIX）",
+      "bounding": [
+        3560,
+        -70,
+        1780,
+        1010
+      ],
+      "color": "#8a3a66",
+      "flags": {}
+    },
+    {
+      "id": 6,
+      "title": "④ 音频 + 输出（原声 / H3音轨 → 成片）[SW_AUD]",
+      "bounding": [
+        -40,
+        5700,
+        1160,
+        320
+      ],
+      "color": "#6a4a7a",
+      "flags": {}
+    },
+    {
+      "id": 7,
+      "title": "📥 素材区（左：人物参考图 <Picture 1> ｜ 中：原始动作参考视频 Mode B ｜ 右：外部白模视频 Mode C）",
+      "bounding": [
+        -40,
+        920,
+        2000,
+        620
+      ],
+      "color": "#2f7a6a",
+      "font_size": 22,
+      "flags": {}
+    },
+    {
+      "id": 8,
+      "title": "🧩 v1.17 扩展区：三模式切换 / 动态计划 / 有效音轨 / 横竖屏自适应",
+      "bounding": [
+        5440,
+        -70,
+        1150,
+        1000
+      ],
+      "color": "#2f7a6a",
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.35,
+      "offset": [
+        160,
+        700
+      ]
+    }
+  },
+  "version": 0.4,
+  "definitions": {
+    "subgraphs": [
+      {
+        "id": "605cfcbf-c05b-4cd4-8b8f-9d7d989ab5d3",
+        "version": 1,
+        "state": {
+          "lastGroupId": 1,
+          "lastNodeId": 98,
+          "lastLinkId": 1002,
+          "lastRerouteId": 0
+        },
+        "revision": 3,
+        "config": {},
+        "name": "Video Depth Estimation (Depth Anything 3)",
+        "description": "视频 → DA3 逐帧深度 → 720 档白模视频，供 MiniMax H3 R2V 动作迁移使用。v2 加入 DA3 前降采样与 720 输出约束。",
+        "inputNode": {
+          "id": -10,
+          "bounding": [
+            -230,
+            130,
+            167.912109375,
+            228
+          ]
+        },
+        "outputNode": {
+          "id": -20,
+          "bounding": [
+            1600,
+            140,
+            128,
+            108
+          ]
+        },
+        "inputs": [
+          {
+            "id": "698c28c6-cf92-4039-8b39-f3062868ea7c",
+            "name": "video",
+            "type": "VIDEO",
+            "linkIds": [
+              119
+            ],
+            "pos": [
+              -86.087890625,
+              154
+            ]
+          },
+          {
+            "id": "97a1f63e-1585-4a40-9dec-e2700120d84a",
+            "name": "start_time",
+            "type": "FLOAT",
+            "linkIds": [
+              121
+            ],
+            "pos": [
+              -86.087890625,
+              174
+            ]
+          },
+          {
+            "id": "4dbbd3b3-c5ee-4a56-a0d3-3268d3b2fd64",
+            "name": "duration",
+            "type": "FLOAT",
+            "linkIds": [
+              122
+            ],
+            "pos": [
+              -86.087890625,
+              194
+            ]
+          },
+          {
+            "id": "16f55101-f99d-4c0c-bebf-c3b31c54f13e",
+            "name": "resolution",
+            "type": "INT",
+            "linkIds": [
+              124
+            ],
+            "pos": [
+              -86.087890625,
+              214
+            ]
+          },
+          {
+            "id": "d9cd7693-4bb3-4ed7-9a75-276b997abcd9",
+            "name": "resize_method",
+            "type": "COMBO",
+            "linkIds": [
+              125
+            ],
+            "pos": [
+              -86.087890625,
+              234
+            ]
+          },
+          {
+            "id": "a6e90532-323b-462e-ba9c-1672384d5b31",
+            "name": "output",
+            "type": "COMFY_DYNAMICCOMBO_V3",
+            "linkIds": [
+              126
+            ],
+            "label": "output_type",
+            "pos": [
+              -86.087890625,
+              254
+            ]
+          },
+          {
+            "id": "69e6aeef-437d-4fde-b2fc-d5ab9369238d",
+            "name": "output.normalization",
+            "type": "COMBO",
+            "linkIds": [
+              127
+            ],
+            "label": "normalization",
+            "pos": [
+              -86.087890625,
+              274
+            ]
+          },
+          {
+            "id": "73206f72-f89a-4698-885e-5d9277df2998",
+            "name": "output.apply_sky_clip",
+            "type": "BOOLEAN",
+            "linkIds": [
+              128
+            ],
+            "pos": [
+              -86.087890625,
+              294
+            ]
+          },
+          {
+            "id": "dddbc7fc-9431-448a-9ed3-9aa62404288b",
+            "name": "model_name",
+            "type": "COMBO",
+            "linkIds": [
+              129
+            ],
+            "pos": [
+              -86.087890625,
+              314
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "id": "478ab537-63bc-4d74-a9f0-c975f550880f",
+            "name": "IMAGE",
+            "type": "IMAGE",
+            "linkIds": [
+              7
+            ],
+            "localized_name": "IMAGE",
+            "pos": [
+              1624,
+              164
+            ]
+          },
+          {
+            "id": "cdaf037e-79bc-4a94-b06c-0fd32e76f615",
+            "name": "audio",
+            "type": "AUDIO",
+            "linkIds": [
+              112
+            ],
+            "pos": [
+              1624,
+              184
+            ]
+          },
+          {
+            "id": "4c0e5484-d193-49c7-b107-92619628880a",
+            "name": "fps",
+            "type": "FLOAT",
+            "linkIds": [
+              113
+            ],
+            "pos": [
+              1624,
+              204
+            ]
+          }
+        ],
+        "widgets": [],
+        "nodes": [
+          {
+            "id": 92,
+            "type": "DA3Render",
+            "pos": [
+              1600,
+              100
+            ],
+            "size": [
+              380,
+              130
+            ],
+            "flags": {},
+            "order": 1,
+            "mode": 0,
+            "properties": {
+              "cnr_id": "comfy-core",
+              "ver": "0.19.0",
+              "Node name for S&R": "DA3Render"
+            },
+            "inputs": [
+              {
+                "localized_name": "da3_geometry",
+                "name": "da3_geometry",
+                "type": "DA3_GEOMETRY",
+                "link": 12
+              },
+              {
+                "localized_name": "output",
+                "name": "output",
+                "type": "COMFY_DYNAMICCOMBO_V3",
+                "widget": {
+                  "name": "output"
+                },
+                "link": 126
+              },
+              {
+                "localized_name": "normalization",
+                "name": "output.normalization",
+                "type": "COMBO",
+                "widget": {
+                  "name": "output.normalization"
+                },
+                "link": 127
+              },
+              {
+                "localized_name": "apply_sky_clip",
+                "name": "output.apply_sky_clip",
+                "type": "BOOLEAN",
+                "widget": {
+                  "name": "output.apply_sky_clip"
+                },
+                "link": 128
+              },
+              {
+                "name": "geometry",
+                "type": "DA3_GEOMETRY",
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "图像",
+                "name": "IMAGE",
+                "type": "IMAGE",
+                "slot_index": 0,
+                "links": [
+                  7
+                ]
+              }
+            ],
+            "title": "渲染灰阶深度图",
+            "widgets_values": [
+              "depth",
+              "v2_style",
+              false
+            ],
+            "widgets_values_named": {
+              "output": "depth",
+              "output.normalization": "v2_style",
+              "output.apply_sky_clip": false
+            }
+          },
+          {
+            "id": 93,
+            "type": "DA3Inference",
+            "pos": [
+              1140,
+              100
+            ],
+            "size": [
+              390,
+              126
+            ],
+            "flags": {},
+            "order": 2,
+            "mode": 0,
+            "properties": {
+              "cnr_id": "comfy-core",
+              "ver": "0.19.0",
+              "Node name for S&R": "DA3Inference"
+            },
+            "inputs": [
+              {
+                "localized_name": "da3_model",
+                "name": "da3_model",
+                "type": "DA3_MODEL",
+                "link": 107
+              },
+              {
+                "localized_name": "image",
+                "name": "image",
+                "type": "IMAGE",
+                "link": 130
+              },
+              {
+                "localized_name": "resolution",
+                "name": "resolution",
+                "type": "INT",
+                "widget": {
+                  "name": "resolution"
+                },
+                "link": 124
+              },
+              {
+                "localized_name": "resize_method",
+                "name": "resize_method",
+                "type": "COMBO",
+                "widget": {
+                  "name": "resize_method"
+                },
+                "link": 125
+              },
+              {
+                "localized_name": "mode",
+                "name": "mode",
+                "type": "COMFY_DYNAMICCOMBO_V3",
+                "widget": {
+                  "name": "mode"
+                },
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "da3_geometry",
+                "name": "da3_geometry",
+                "type": "DA3_GEOMETRY",
+                "slot_index": 0,
+                "links": [
+                  12
+                ]
+              }
+            ],
+            "title": "深度推理",
+            "widgets_values": [
+              728,
+              "lower_bound_resize",
+              "mono"
+            ],
+            "widgets_values_named": {
+              "resolution": 728,
+              "resize_method": "lower_bound_resize",
+              "mode": "mono"
+            }
+          },
+          {
+            "id": 94,
+            "type": "LoadDA3Model",
+            "pos": [
+              740,
+              300
+            ],
+            "size": [
+              400,
+              140
+            ],
+            "flags": {},
+            "order": 3,
+            "mode": 0,
+            "properties": {
+              "cnr_id": "comfy-core",
+              "ver": "0.24.0",
+              "Node name for S&R": "LoadDA3Model",
+              "models": [
+                {
+                  "name": "depth_anything_3_mono_large.safetensors",
+                  "url": "https://huggingface.co/Comfy-Org/Depth-Anything-3/resolve/main/geometry_estimation/depth_anything_3_mono_large.safetensors",
+                  "directory": "geometry_estimation"
+                }
+              ]
+            },
+            "inputs": [
+              {
+                "localized_name": "model_name",
+                "name": "model_name",
+                "type": "COMBO",
+                "widget": {
+                  "name": "model_name"
+                },
+                "link": 129
+              },
+              {
+                "localized_name": "weight_dtype",
+                "name": "weight_dtype",
+                "type": "COMBO",
+                "widget": {
+                  "name": "weight_dtype"
+                },
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "DA3_MODEL",
+                "name": "DA3_MODEL",
+                "type": "DA3_MODEL",
+                "links": [
+                  107
+                ]
+              }
+            ],
+            "title": "加载 DA3 Mono Large",
+            "widgets_values": [
+              "depth_anything_3_mono_large.safetensors",
+              "default"
+            ],
+            "widgets_values_named": {
+              "model_name": "depth_anything_3_mono_large.safetensors",
+              "weight_dtype": "default"
+            }
+          },
+          {
+            "id": 95,
+            "type": "GetVideoComponents",
+            "pos": [
+              400,
+              100
+            ],
+            "size": [
+              270,
+              130
+            ],
+            "flags": {},
+            "order": 4,
+            "mode": 0,
+            "properties": {
+              "cnr_id": "comfy-core",
+              "ver": "0.24.0",
+              "Node name for S&R": "GetVideoComponents"
+            },
+            "inputs": [
+              {
+                "localized_name": "视频",
+                "name": "video",
+                "type": "VIDEO",
+                "link": 120
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "图像",
+                "name": "images",
+                "type": "IMAGE",
+                "links": [
+                  111
+                ]
+              },
+              {
+                "localized_name": "音频",
+                "name": "audio",
+                "type": "AUDIO",
+                "links": [
+                  112
+                ]
+              },
+              {
+                "localized_name": "帧率",
+                "name": "fps",
+                "type": "FLOAT",
+                "links": [
+                  113
+                ]
+              },
+              {
+                "localized_name": "bit_depth",
+                "name": "bit_depth",
+                "type": "COMBO",
+                "links": null
+              },
+              {
+                "localized_name": "color_space",
+                "name": "color_space",
+                "type": "COMBO",
+                "links": null
+              }
+            ],
+            "title": "拆帧 + 音轨 + 帧率"
+          },
+          {
+            "id": 96,
+            "type": "Video Slice",
+            "pos": [
+              60,
+              80
+            ],
+            "size": [
+              270,
+              170
+            ],
+            "flags": {},
+            "order": 5,
+            "mode": 0,
+            "properties": {
+              "cnr_id": "comfy-core",
+              "ver": "0.24.0",
+              "Node name for S&R": "Video Slice"
+            },
+            "inputs": [
+              {
+                "localized_name": "视频",
+                "name": "video",
+                "type": "VIDEO",
+                "link": 119
+              },
+              {
+                "localized_name": "起始时间",
+                "name": "start_time",
+                "type": "FLOAT",
+                "widget": {
+                  "name": "start_time"
+                },
+                "link": 121
+              },
+              {
+                "localized_name": "时长",
+                "name": "duration",
+                "type": "FLOAT",
+                "widget": {
+                  "name": "duration"
+                },
+                "link": 122
+              },
+              {
+                "localized_name": "严格时长",
+                "name": "strict_duration",
+                "type": "BOOLEAN",
+                "widget": {
+                  "name": "strict_duration"
+                },
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "视频",
+                "name": "VIDEO",
+                "type": "VIDEO",
+                "links": [
+                  120
+                ]
+              }
+            ],
+            "title": "截取时长（默认 10 秒）",
+            "widgets_values": [
+              0,
+              10,
+              false
+            ],
+            "widgets_values_named": {
+              "start_time": 0,
+              "duration": 10,
+              "strict_duration": false
+            }
+          },
+          {
+            "id": 97,
+            "type": "ImageScaleToTotalPixels",
+            "pos": [
+              740,
+              100
+            ],
+            "size": [
+              320,
+              130
+            ],
+            "flags": {},
+            "order": 6,
+            "mode": 0,
+            "properties": {
+              "cnr_id": "comfy-core",
+              "ver": "0.24.0",
+              "Node name for S&R": "ImageScaleToTotalPixels"
+            },
+            "inputs": [
+              {
+                "localized_name": "图像",
+                "name": "image",
+                "type": "IMAGE",
+                "link": 111
+              },
+              {
+                "localized_name": "缩放算法",
+                "name": "upscale_method",
+                "type": "COMBO",
+                "widget": {
+                  "name": "upscale_method"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "像素数量",
+                "name": "megapixels",
+                "type": "FLOAT",
+                "widget": {
+                  "name": "megapixels"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "分辨率步数",
+                "name": "resolution_steps",
+                "type": "INT",
+                "widget": {
+                  "name": "resolution_steps"
+                },
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "图像",
+                "name": "IMAGE",
+                "type": "IMAGE",
+                "slot_index": 0,
+                "links": [
+                  130
+                ]
+              }
+            ],
+            "title": "降到 720 档（0.88MP，保比例）",
+            "widgets_values": [
+              "lanczos",
+              0.88,
+              16
+            ],
+            "widgets_values_named": {
+              "upscale_method": "lanczos",
+              "megapixels": 0.88,
+              "resolution_steps": 16
+            },
+            "color": "#432",
+            "bgcolor": "#653"
+          },
+          {
+            "id": 98,
+            "type": "MarkdownNote",
+            "pos": [
+              60,
+              500
+            ],
+            "size": [
+              900,
+              300
+            ],
+            "flags": {},
+            "order": 0,
+            "mode": 0,
+            "properties": {
+              "ue_properties": {
+                "widget_ue_connectable": {},
+                "input_ue_unconnectable": {}
+              }
+            },
+            "inputs": [],
+            "outputs": [],
+            "widgets_values": [
+              "## 子图内部链路（不建议改顺序）\n\n`Video Slice`（按 duration 截取）→ `GetVideoComponents`（拆帧、取 fps/音频）\n→ **`Scale Image to Total Pixels`（0.88MP 降到 720 档，v2 关键改动，必须在 DA3 之前）**\n→ `DA3Inference`（resolution 728 / lower_bound_resize / mono）\n→ `DA3Render`（输出深度图，normalization = v2_style）\n\n- `model_name`：默认 metric_large。近景人物别用 mono，会糊成白块\n- `duration`：截取秒数，0 = 全片\n- 跳过缩放：选中 `Scale Image to Total Pixels` 按 Ctrl+B 旁路 → 原分辨率推理，显存和内存都会暴涨"
+            ],
+            "widgets_values_named": {
+              "text": "## 子图内部链路（不建议改顺序）\n\n`Video Slice`（按 duration 截取）→ `GetVideoComponents`（拆帧、取 fps/音频）\n→ **`Scale Image to Total Pixels`（0.88MP 降到 720 档，v2 关键改动，必须在 DA3 之前）**\n→ `DA3Inference`（resolution 728 / lower_bound_resize / mono）\n→ `DA3Render`（输出深度图，normalization = v2_style）\n\n- `model_name`：默认 metric_large。近景人物别用 mono，会糊成白块\n- `duration`：截取秒数，0 = 全片\n- 跳过缩放：选中 `Scale Image to Total Pixels` 按 Ctrl+B 旁路 → 原分辨率推理，显存和内存都会暴涨"
+            },
+            "color": "#432",
+            "bgcolor": "#653"
+          }
+        ],
+        "groups": [],
+        "links": [
+          {
+            "id": 7,
+            "origin_id": 92,
+            "origin_slot": 0,
+            "target_id": -20,
+            "target_slot": 0,
+            "type": "IMAGE"
+          },
+          {
+            "id": 111,
+            "origin_id": 95,
+            "origin_slot": 0,
+            "target_id": 97,
+            "target_slot": 0,
+            "type": "IMAGE"
+          },
+          {
+            "id": 112,
+            "origin_id": 95,
+            "origin_slot": 1,
+            "target_id": -20,
+            "target_slot": 1,
+            "type": "AUDIO"
+          },
+          {
+            "id": 113,
+            "origin_id": 95,
+            "origin_slot": 2,
+            "target_id": -20,
+            "target_slot": 2,
+            "type": "FLOAT"
+          },
+          {
+            "id": 120,
+            "origin_id": 96,
+            "origin_slot": 0,
+            "target_id": 95,
+            "target_slot": 0,
+            "type": "VIDEO"
+          },
+          {
+            "id": 12,
+            "origin_id": 93,
+            "origin_slot": 0,
+            "target_id": 92,
+            "target_slot": 0,
+            "type": "DA3_GEOMETRY"
+          },
+          {
+            "id": 119,
+            "origin_id": -10,
+            "origin_slot": 0,
+            "target_id": 96,
+            "target_slot": 0,
+            "type": "VIDEO"
+          },
+          {
+            "id": 121,
+            "origin_id": -10,
+            "origin_slot": 1,
+            "target_id": 96,
+            "target_slot": 1,
+            "type": "FLOAT"
+          },
+          {
+            "id": 122,
+            "origin_id": -10,
+            "origin_slot": 2,
+            "target_id": 96,
+            "target_slot": 2,
+            "type": "FLOAT"
+          },
+          {
+            "id": 126,
+            "origin_id": -10,
+            "origin_slot": 5,
+            "target_id": 92,
+            "target_slot": 1,
+            "type": "COMFY_DYNAMICCOMBO_V3"
+          },
+          {
+            "id": 127,
+            "origin_id": -10,
+            "origin_slot": 6,
+            "target_id": 92,
+            "target_slot": 2,
+            "type": "COMBO"
+          },
+          {
+            "id": 128,
+            "origin_id": -10,
+            "origin_slot": 7,
+            "target_id": 92,
+            "target_slot": 3,
+            "type": "BOOLEAN"
+          },
+          {
+            "id": 129,
+            "origin_id": -10,
+            "origin_slot": 8,
+            "target_id": 94,
+            "target_slot": 0,
+            "type": "COMBO"
+          },
+          {
+            "id": 107,
+            "origin_id": 94,
+            "origin_slot": 0,
+            "target_id": 93,
+            "target_slot": 0,
+            "type": "DA3_MODEL"
+          },
+          {
+            "id": 130,
+            "origin_id": 97,
+            "origin_slot": 0,
+            "target_id": 93,
+            "target_slot": 1,
+            "type": "IMAGE"
+          },
+          {
+            "id": 124,
+            "origin_id": -10,
+            "origin_slot": 3,
+            "target_id": 93,
+            "target_slot": 2,
+            "type": "INT"
+          },
+          {
+            "id": 125,
+            "origin_id": -10,
+            "origin_slot": 4,
+            "target_id": 93,
+            "target_slot": 3,
+            "type": "COMBO"
+          }
+        ],
+        "extra": {}
+      }
+    ]
+  }
+}

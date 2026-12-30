@@ -1,5 +1,5 @@
 /**
- * MiniMax-H3 长视频导演节点 - 前端 UI（v2.14.0）
+ * MiniMax-H3 分镜头列表节点 - 前端 UI（v2.16.0）
  *
  * 目标：
  * 1. 兼容 ComfyUI Nodes 2.0（Vue 节点）与旧版 LiteGraph 节点。
@@ -9,14 +9,14 @@
  */
 import { app } from "../../../scripts/app.js";
 
-const NODE_CLASS = "MiniMaxH3LongVideoDirector";
-const GLOBAL_REGISTER_FLAG = "__MiniMaxH3LongVideoDirectorUI_v214__";
-const STYLE_ID = "minimax-h3-longvideo-style-v214";
+const NODE_CLASS = "MiniMaxH3ShotList";
+const GLOBAL_REGISTER_FLAG = "__MiniMaxH3ShotListUI_v216__";
+const STYLE_ID = "minimax-h3-longvideo-style-v216";
 const EDITOR_CLASS = "minimax-shot-editor";
 const BTN_ADD = "➕ 添加分镜头";
 const BTN_DELETE = "➖ 删除最后一段";
 
-function isDirectorNode(node) {
+function isShotListNode(node) {
     return !!node && (node.comfyClass === NODE_CLASS || node.type === NODE_CLASS);
 }
 
@@ -292,7 +292,8 @@ function findShotEditorContainer(node) {
 }
 
 function applyEditorHeight(node, container, shotCount) {
-    const editorHeight = Math.min(Math.max(shotCount * 286 + 46, 190), 660);
+    // 节点随分镜数量动态长高/变矮；超过约 3 个分镜时编辑区内部滚动，避免画布无限膨胀
+    const editorHeight = Math.min(Math.max(shotCount * 278 + 42, 140), 860);
     container.style.height = editorHeight + "px";
     container.style.minHeight = editorHeight + "px";
     container.style.maxHeight = editorHeight + "px";
@@ -312,9 +313,10 @@ function applyEditorHeight(node, container, shotCount) {
 
     try {
         // 保留节点原有宽度，只按卡片数量调整高度；5 张及以上在编辑器内部滚动
-        const currentWidth = Number(node.size?.[0]) || 560;
-        const totalHeight = Math.min(980, Math.max(716, 360 + editorHeight + 24));
-        node.setSize([Math.max(560, currentWidth), totalHeight]);
+        const currentWidth = Number(node.size?.[0]) || 620;
+        const totalHeight = Math.min(1240, Math.max(360, 250 + editorHeight));
+        node.setSize([Math.max(620, currentWidth), totalHeight]);
+        node.setDirtyCanvas?.(true, true);
     } catch (e) {
         // 新版前端节点尺寸由响应式 store 管理，失败不影响编辑功能
     }
@@ -538,7 +540,7 @@ function initShotEditor(node) {
 }
 
 function scheduleInit(node, attempt = 0) {
-    if (!isDirectorNode(node)) return;
+    if (!isShotListNode(node)) return;
     if (node._editorInitialized) {
         node.renderShotEditor?.();
         return;
@@ -556,14 +558,14 @@ if (!globalThis[GLOBAL_REGISTER_FLAG]) {
     injectStyle();
 
     app.registerExtension({
-        name: "MiniMaxH3.LongVideoDirector",
+        name: "MiniMaxH3.ShotList",
 
         nodeCreated(node) {
-            if (isDirectorNode(node)) scheduleInit(node, 0);
+            if (isShotListNode(node)) scheduleInit(node, 0);
         },
 
         loadedGraphNode(node) {
-            if (!isDirectorNode(node)) return;
+            if (!isShotListNode(node)) return;
             scheduleInit(node, 0);
             // 工作流加载完成后再次渲染，确保读取到已保存的 shots_data
             setTimeout(() => {
@@ -572,5 +574,5 @@ if (!globalThis[GLOBAL_REGISTER_FLAG]) {
         },
     });
 } else {
-    console.warn("[MiniMaxH3-LongVideo] 前端 UI 已注册，跳过重复脚本");
+    console.warn("[MiniMaxH3-LongVideo] 分镜列表 UI 已注册，跳过重复脚本");
 }

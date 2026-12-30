@@ -1,0 +1,3520 @@
+{
+  "id": "minimax_h3_r2v_action_transfer_post_v1.20",
+  "revision": 0,
+  "last_node_id": 3071,
+  "last_link_id": 69,
+  "nodes": [
+    {
+      "id": 100,
+      "type": "VHS_LoadVideoPath",
+      "pos": [
+        40,
+        880
+      ],
+      "size": [
+        480,
+        360
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            1,
+            8
+          ]
+        },
+        {
+          "name": "frame_count",
+          "type": "INT",
+          "links": [
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "links": [
+            2,
+            68
+          ]
+        },
+        {
+          "name": "video_info",
+          "type": "VHS_VIDEOINFO",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VHS_LoadVideoPath"
+      },
+      "widgets_values": [
+        "",
+        24,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "widgets_values_named": {
+        "video": "",
+        "force_rate": 24,
+        "custom_width": 0,
+        "custom_height": 0,
+        "frame_load_cap": 0,
+        "skip_first_frames": 0,
+        "select_every_nth": 1
+      },
+      "color": "#2b5a52",
+      "bgcolor": "#1e403a",
+      "title": "① 基片 MP4 路径（粘贴基片动作迁移工作流输出的绝对路径，不复制文件）"
+    },
+    {
+      "id": 10,
+      "type": "CreateVideo",
+      "pos": [
+        560,
+        880
+      ],
+      "size": [
+        300,
+        170
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "link": 1
+        },
+        {
+          "localized_name": "audio",
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 2
+        },
+        {
+          "localized_name": "fps",
+          "name": "fps",
+          "type": "FLOAT",
+          "widget": {
+            "name": "fps"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [
+            18,
+            44
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CreateVideo"
+      },
+      "widgets_values": [
+        24.0,
+        "auto",
+        "sRGB",
+        "auto",
+        "auto"
+      ],
+      "widgets_values_named": {
+        "fps": 24.0,
+        "bit_depth": "auto",
+        "color_space": "sRGB",
+        "chroma_subsampling": "auto",
+        "codec": "auto"
+      },
+      "color": "#3d2f1f",
+      "bgcolor": "#5a4626",
+      "title": "① 基片封装为 VIDEO（24fps，保留原声）"
+    },
+    {
+      "id": 3030,
+      "type": "ComfyMathExpression",
+      "pos": [
+        460,
+        880
+      ],
+      "size": [
+        340,
+        120
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "values.a",
+          "name": "values.a",
+          "type": "FLOAT,INT,BOOLEAN",
+          "link": 3,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "FLOAT",
+          "type": "FLOAT",
+          "links": [
+            17,
+            54
+          ]
+        },
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": []
+        },
+        {
+          "name": "BOOL",
+          "type": "BOOLEAN",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ComfyMathExpression"
+      },
+      "widgets_values": [
+        "a / 24"
+      ],
+      "widgets_values_named": {
+        "expression": "a / 24"
+      },
+      "color": "#2a3b4d",
+      "bgcolor": "#1d2a38",
+      "title": "① 基片总时长 = 帧数 / 24"
+    },
+    {
+      "id": 3031,
+      "type": "ComfyMathExpression",
+      "pos": [
+        840,
+        880
+      ],
+      "size": [
+        400,
+        120
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "values.a",
+          "name": "values.a",
+          "type": "FLOAT,INT,BOOLEAN",
+          "link": 4,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "FLOAT",
+          "type": "FLOAT",
+          "links": []
+        },
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": [
+            6,
+            11
+          ]
+        },
+        {
+          "name": "BOOL",
+          "type": "BOOLEAN",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ComfyMathExpression"
+      },
+      "widgets_values": [
+        "ceil(a / 81)"
+      ],
+      "widgets_values_named": {
+        "expression": "ceil(a / 81)"
+      },
+      "color": "#2a3b4d",
+      "bgcolor": "#1d2a38",
+      "title": "① SeedVR2 段数 = ceil(帧数 / 81)"
+    },
+    {
+      "id": 3032,
+      "type": "ComfyMathExpression",
+      "pos": [
+        1280,
+        880
+      ],
+      "size": [
+        400,
+        120
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "values.a",
+          "name": "values.a",
+          "type": "FLOAT,INT,BOOLEAN",
+          "link": 5,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "FLOAT",
+          "type": "FLOAT",
+          "links": []
+        },
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": [
+            7,
+            48
+          ]
+        },
+        {
+          "name": "BOOL",
+          "type": "BOOLEAN",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ComfyMathExpression"
+      },
+      "widgets_values": [
+        "ceil(a / 39)"
+      ],
+      "widgets_values_named": {
+        "expression": "ceil(a / 39)"
+      },
+      "color": "#2a3b4d",
+      "bgcolor": "#1d2a38",
+      "title": "① RIFE 段数 = ceil(帧数 / 39)"
+    },
+    {
+      "id": 3033,
+      "type": "ComfyMathExpression",
+      "pos": [
+        840,
+        1040
+      ],
+      "size": [
+        400,
+        120
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "values.a",
+          "name": "values.a",
+          "type": "FLOAT,INT,BOOLEAN",
+          "link": 6,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "FLOAT",
+          "type": "FLOAT",
+          "links": []
+        },
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": [
+            16
+          ]
+        },
+        {
+          "name": "BOOL",
+          "type": "BOOLEAN",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ComfyMathExpression"
+      },
+      "widgets_values": [
+        "a - 1"
+      ],
+      "widgets_values_named": {
+        "expression": "a - 1"
+      },
+      "color": "#2a3b4d",
+      "bgcolor": "#1d2a38",
+      "title": "① SeedVR2 末段索引 = 段数 - 1"
+    },
+    {
+      "id": 3034,
+      "type": "ComfyMathExpression",
+      "pos": [
+        1280,
+        1040
+      ],
+      "size": [
+        400,
+        120
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "values.a",
+          "name": "values.a",
+          "type": "FLOAT,INT,BOOLEAN",
+          "link": 7,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "FLOAT",
+          "type": "FLOAT",
+          "links": []
+        },
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": [
+            53
+          ]
+        },
+        {
+          "name": "BOOL",
+          "type": "BOOLEAN",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ComfyMathExpression"
+      },
+      "widgets_values": [
+        "a - 1"
+      ],
+      "widgets_values_named": {
+        "expression": "a - 1"
+      },
+      "color": "#2a3b4d",
+      "bgcolor": "#1d2a38",
+      "title": "① RIFE 末段索引 = 段数 - 1"
+    },
+    {
+      "id": 3010,
+      "type": "GetImageSizeAndCount",
+      "pos": [
+        40,
+        1040
+      ],
+      "size": [
+        300,
+        140
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 8
+        }
+      ],
+      "outputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "links": []
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "links": [
+            9
+          ]
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "links": [
+            10
+          ]
+        },
+        {
+          "name": "count",
+          "type": "INT",
+          "links": []
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "Node name for S&R": "GetImageSizeAndCount"
+      },
+      "widgets_values": [],
+      "widgets_values_named": {},
+      "title": "① 读取基片尺寸（决定 ×2.0 / ×1.4167）"
+    },
+    {
+      "id": 3011,
+      "type": "ComfyMathExpression",
+      "pos": [
+        380,
+        1040
+      ],
+      "size": [
+        360,
+        140
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "values.a",
+          "name": "values.a",
+          "type": "FLOAT,INT,BOOLEAN",
+          "link": 9,
+          "shape": 7
+        },
+        {
+          "localized_name": "values.b",
+          "name": "values.b",
+          "type": "FLOAT,INT,BOOLEAN",
+          "link": 10,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "FLOAT",
+          "type": "FLOAT",
+          "links": []
+        },
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": []
+        },
+        {
+          "name": "BOOL",
+          "type": "BOOLEAN",
+          "links": [
+            24
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ComfyMathExpression"
+      },
+      "widgets_values": [
+        "max(a, b) > 1024"
+      ],
+      "widgets_values_named": {
+        "expression": "max(a, b) > 1024"
+      },
+      "color": "#2a3b4d",
+      "bgcolor": "#1d2a38",
+      "title": "① 是否 1MP 档（高/宽 > 1024）"
+    },
+    {
+      "id": 3020,
+      "type": "PrimitiveBoolean",
+      "pos": [
+        3680,
+        0
+      ],
+      "size": [
+        420,
+        80
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "BOOLEAN",
+          "type": "BOOLEAN",
+          "links": [
+            46
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PrimitiveBoolean"
+      },
+      "widgets_values": [
+        true
+      ],
+      "widgets_values_named": {
+        "value": true
+      },
+      "color": "#5a2a4a",
+      "bgcolor": "#7a3a63",
+      "title": "SW_SUP 超分开关（true=SeedVR2 超分 / false=基片直通）"
+    },
+    {
+      "id": 3021,
+      "type": "PrimitiveBoolean",
+      "pos": [
+        3680,
+        120
+      ],
+      "size": [
+        420,
+        80
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "BOOLEAN",
+          "type": "BOOLEAN",
+          "links": [
+            66
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PrimitiveBoolean"
+      },
+      "widgets_values": [
+        true
+      ],
+      "widgets_values_named": {
+        "value": true
+      },
+      "color": "#5a2a4a",
+      "bgcolor": "#7a3a63",
+      "title": "SW_INT 插帧开关（true=RIFE → 60fps / false=保持 24fps）"
+    },
+    {
+      "id": 3040,
+      "type": "StartLoop",
+      "pos": [
+        40,
+        1760
+      ],
+      "size": [
+        360,
+        250
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "parent_iteration",
+          "name": "parent_iteration",
+          "type": "INT",
+          "link": null
+        },
+        {
+          "localized_name": "initial_iteration_value",
+          "name": "initial_iteration_value",
+          "type": "*",
+          "link": null
+        },
+        {
+          "name": "mode.max_iteration",
+          "localized_name": "mode.max_iteration",
+          "type": "INT",
+          "link": 11
+        }
+      ],
+      "outputs": [
+        {
+          "name": "iteration_index",
+          "type": "INT",
+          "links": [
+            12,
+            15
+          ]
+        },
+        {
+          "name": "is_first",
+          "type": "BOOLEAN",
+          "links": []
+        },
+        {
+          "name": "is_last",
+          "type": "BOOLEAN",
+          "links": []
+        },
+        {
+          "name": "list_item",
+          "type": "*",
+          "links": []
+        },
+        {
+          "name": "current_iteration_value",
+          "type": "*",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "StartLoop"
+      },
+      "widgets_values": [
+        "For",
+        0,
+        3,
+        1,
+        true
+      ],
+      "widgets_values_named": {
+        "mode": "For",
+        "mode.start_iteration_index": 0,
+        "mode.max_iteration": 3,
+        "mode.step": 1,
+        "cache_iterations": true
+      },
+      "color": "#3d2f1f",
+      "bgcolor": "#5a4626",
+      "title": "② SeedVR2 超分循环起点（动态段数 = ceil(帧数 / 81)）"
+    },
+    {
+      "id": 3041,
+      "type": "easy simpleMath",
+      "pos": [
+        440,
+        1800
+      ],
+      "size": [
+        250,
+        120
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "a",
+          "name": "a",
+          "type": "*",
+          "link": 12
+        }
+      ],
+      "outputs": [
+        {
+          "name": "int",
+          "type": "INT",
+          "links": []
+        },
+        {
+          "name": "float",
+          "type": "FLOAT",
+          "links": [
+            13
+          ]
+        },
+        {
+          "name": "boolean",
+          "type": "BOOLEAN",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "easy simpleMath"
+      },
+      "widgets_values": [
+        "a * 3.375"
+      ],
+      "widgets_values_named": {
+        "value": "a * 3.375"
+      },
+      "color": "#3d2f1f",
+      "bgcolor": "#5a4626",
+      "title": "② SeedVR2 起始时间 = i × 3.375s"
+    },
+    {
+      "id": 3042,
+      "type": "ComfyMathExpression",
+      "pos": [
+        720,
+        1800
+      ],
+      "size": [
+        420,
+        160
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "values.a",
+          "name": "values.a",
+          "type": "FLOAT,INT,BOOLEAN",
+          "link": 15,
+          "shape": 7
+        },
+        {
+          "localized_name": "values.b",
+          "name": "values.b",
+          "type": "FLOAT,INT,BOOLEAN",
+          "link": 16,
+          "shape": 7
+        },
+        {
+          "localized_name": "values.c",
+          "name": "values.c",
+          "type": "FLOAT,INT,BOOLEAN",
+          "link": 17,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "FLOAT",
+          "type": "FLOAT",
+          "links": [
+            14
+          ]
+        },
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": []
+        },
+        {
+          "name": "BOOL",
+          "type": "BOOLEAN",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ComfyMathExpression"
+      },
+      "widgets_values": [
+        "3.3541667 * (a < b) + (c - a * 3.375) * (a >= b)"
+      ],
+      "widgets_values_named": {
+        "expression": "3.3541667 * (a < b) + (c - a * 3.375) * (a >= b)"
+      },
+      "color": "#2a3b4d",
+      "bgcolor": "#1d2a38",
+      "title": "② SeedVR2 段时长（末段自动收窄到剩余时长）"
+    },
+    {
+      "id": 3043,
+      "type": "Video Slice",
+      "pos": [
+        1180,
+        1760
+      ],
+      "size": [
+        300,
+        180
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "video",
+          "name": "video",
+          "type": "VIDEO",
+          "link": 18
+        },
+        {
+          "localized_name": "start_time",
+          "name": "start_time",
+          "type": "FLOAT",
+          "widget": {
+            "name": "start_time"
+          },
+          "link": 13
+        },
+        {
+          "localized_name": "duration",
+          "name": "duration",
+          "type": "FLOAT",
+          "widget": {
+            "name": "duration"
+          },
+          "link": 14
+        },
+        {
+          "localized_name": "strict_duration",
+          "name": "strict_duration",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "strict_duration"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [
+            19
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "Video Slice"
+      },
+      "widgets_values": [
+        0.0,
+        3.3541667,
+        false
+      ],
+      "widgets_values_named": {
+        "start_time": 0.0,
+        "duration": 3.3541667,
+        "strict_duration": false
+      },
+      "color": "#3d2f1f",
+      "bgcolor": "#5a4626",
+      "title": "② 切一组 81 帧（24fps）"
+    },
+    {
+      "id": 3044,
+      "type": "GetVideoComponents",
+      "pos": [
+        1520,
+        1760
+      ],
+      "size": [
+        280,
+        160
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "video",
+          "name": "video",
+          "type": "VIDEO",
+          "link": 19
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": [
+            20,
+            21
+          ]
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "links": []
+        },
+        {
+          "name": "fps",
+          "type": "FLOAT",
+          "links": []
+        },
+        {
+          "name": "bit_depth",
+          "type": "COMBO",
+          "links": []
+        },
+        {
+          "name": "color_space",
+          "type": "COMBO",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "GetVideoComponents"
+      },
+      "widgets_values": null,
+      "color": "#3d2f1f",
+      "bgcolor": "#5a4626",
+      "title": "② 拆帧"
+    },
+    {
+      "id": 3013,
+      "type": "ResizeImageMaskNode",
+      "pos": [
+        1520,
+        1960
+      ],
+      "size": [
+        300,
+        150
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "input",
+          "name": "input",
+          "type": "COMFY_MATCHTYPE_V3",
+          "link": 20
+        }
+      ],
+      "outputs": [
+        {
+          "name": "resized",
+          "type": "*",
+          "links": [
+            22
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ResizeImageMaskNode"
+      },
+      "widgets_values": [
+        "scale by multiplier",
+        2,
+        "lanczos"
+      ],
+      "widgets_values_named": {
+        "resize_type": "scale by multiplier",
+        "resize_type.multiplier": 2,
+        "scale_method": "lanczos"
+      },
+      "color": "#3d2f1f",
+      "bgcolor": "#5a4626",
+      "title": "② 平衡档 ×2.0 → 1088×1920"
+    },
+    {
+      "id": 3014,
+      "type": "ResizeImageMaskNode",
+      "pos": [
+        1860,
+        1960
+      ],
+      "size": [
+        300,
+        150
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "input",
+          "name": "input",
+          "type": "COMFY_MATCHTYPE_V3",
+          "link": 21
+        }
+      ],
+      "outputs": [
+        {
+          "name": "resized",
+          "type": "*",
+          "links": [
+            23
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ResizeImageMaskNode"
+      },
+      "widgets_values": [
+        "scale by multiplier",
+        1.4167,
+        "lanczos"
+      ],
+      "widgets_values_named": {
+        "resize_type": "scale by multiplier",
+        "resize_type.multiplier": 1.4167,
+        "scale_method": "lanczos"
+      },
+      "color": "#3d2f1f",
+      "bgcolor": "#5a4626",
+      "title": "② 1MP 档 ×1.4167 → 1088×1904"
+    },
+    {
+      "id": 3015,
+      "type": "ComfySwitchNode",
+      "pos": [
+        2220,
+        1960
+      ],
+      "size": [
+        360,
+        140
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "on_false",
+          "name": "on_false",
+          "type": "VIDEO",
+          "link": 22
+        },
+        {
+          "localized_name": "on_true",
+          "name": "on_true",
+          "type": "VIDEO",
+          "link": 23
+        },
+        {
+          "localized_name": "switch",
+          "name": "switch",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "switch"
+          },
+          "link": 24
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "VIDEO",
+          "links": [
+            25,
+            40
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ComfySwitchNode"
+      },
+      "widgets_values": [
+        true
+      ],
+      "widgets_values_named": {
+        "switch": true
+      },
+      "color": "#5a2a4a",
+      "bgcolor": "#7a3a63",
+      "title": "② 自动倍率 IF/ELSE（false=×2.0 / true=×1.4167）"
+    },
+    {
+      "id": 3045,
+      "type": "SeedVR2Preprocess",
+      "pos": [
+        2620,
+        1760
+      ],
+      "size": [
+        280,
+        100
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "resized_images",
+          "name": "resized_images",
+          "type": "IMAGE",
+          "link": 25
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": [
+            26
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SeedVR2Preprocess"
+      },
+      "widgets_values": null,
+      "color": "#3d2f1f",
+      "bgcolor": "#5a4626",
+      "title": "② SeedVR2 Preprocess"
+    },
+    {
+      "id": 3046,
+      "type": "VAELoader",
+      "pos": [
+        2620,
+        2180
+      ],
+      "size": [
+        300,
+        100
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            27,
+            38
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAELoader"
+      },
+      "widgets_values": [
+        "seedvr2_ema_vae_fp16.safetensors"
+      ],
+      "widgets_values_named": {
+        "vae_name": "seedvr2_ema_vae_fp16.safetensors"
+      },
+      "color": "#3d2f1f",
+      "bgcolor": "#5a4626",
+      "title": "② SeedVR2 VAE"
+    },
+    {
+      "id": 3047,
+      "type": "VAEEncodeTiled",
+      "pos": [
+        2620,
+        1920
+      ],
+      "size": [
+        300,
+        220
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "pixels",
+          "name": "pixels",
+          "type": "IMAGE",
+          "link": 26
+        },
+        {
+          "localized_name": "vae",
+          "name": "vae",
+          "type": "VAE",
+          "link": 27,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            28
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEEncodeTiled"
+      },
+      "widgets_values": [
+        512,
+        128,
+        64,
+        8
+      ],
+      "widgets_values_named": {
+        "tile_size": 512,
+        "overlap": 128,
+        "temporal_size": 64,
+        "temporal_overlap": 8
+      },
+      "color": "#3d2f1f",
+      "bgcolor": "#5a4626",
+      "title": "② SeedVR2 Encode Tiled"
+    },
+    {
+      "id": 3049,
+      "type": "SeedVR2TemporalChunk",
+      "pos": [
+        2980,
+        1760
+      ],
+      "size": [
+        320,
+        150
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "latent",
+          "name": "latent",
+          "type": "LATENT",
+          "link": 28
+        }
+      ],
+      "outputs": [
+        {
+          "name": "latents",
+          "type": "LATENT",
+          "links": [
+            30,
+            34
+          ]
+        },
+        {
+          "name": "temporal_overlap",
+          "type": "INT",
+          "links": [
+            36
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SeedVR2TemporalChunk"
+      },
+      "widgets_values": [
+        1,
+        "manual",
+        25
+      ],
+      "widgets_values_named": {
+        "temporal_overlap": 1,
+        "chunking_mode": "manual",
+        "chunking_mode.frames_per_chunk": 25
+      },
+      "color": "#3d2f1f",
+      "bgcolor": "#5a4626",
+      "title": "② 时间分块 25 帧"
+    },
+    {
+      "id": 3048,
+      "type": "UNETLoader",
+      "pos": [
+        2980,
+        2160
+      ],
+      "size": [
+        340,
+        110
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            29,
+            31
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "UNETLoader"
+      },
+      "widgets_values": [
+        "seedvr2_3b_int8_convrot.safetensors",
+        "default"
+      ],
+      "widgets_values_named": {
+        "unet_name": "seedvr2_3b_int8_convrot.safetensors",
+        "weight_dtype": "default"
+      },
+      "color": "#3d2f1f",
+      "bgcolor": "#5a4626",
+      "title": "② SeedVR2 UNet"
+    },
+    {
+      "id": 3050,
+      "type": "SeedVR2Conditioning",
+      "pos": [
+        3340,
+        1760
+      ],
+      "size": [
+        300,
+        120
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "model",
+          "name": "model",
+          "type": "MODEL",
+          "link": 29
+        },
+        {
+          "localized_name": "vae_conditioning",
+          "name": "vae_conditioning",
+          "type": "LATENT",
+          "link": 30
+        }
+      ],
+      "outputs": [
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "links": [
+            32
+          ]
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "links": [
+            33
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SeedVR2Conditioning"
+      },
+      "widgets_values": null,
+      "color": "#3d2f1f",
+      "bgcolor": "#5a4626",
+      "title": "② SeedVR2 Conditioning"
+    },
+    {
+      "id": 3051,
+      "type": "KSampler",
+      "pos": [
+        3340,
+        1940
+      ],
+      "size": [
+        320,
+        260
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "model",
+          "name": "model",
+          "type": "MODEL",
+          "link": 31
+        },
+        {
+          "localized_name": "positive",
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 32
+        },
+        {
+          "localized_name": "negative",
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 33
+        },
+        {
+          "localized_name": "latent_image",
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 34
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            35
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "KSampler"
+      },
+      "widgets_values": [
+        959948902156062,
+        "fixed",
+        1,
+        1.0,
+        "euler",
+        "simple",
+        0.25
+      ],
+      "widgets_values_named": {
+        "seed": 959948902156062,
+        "control_after_generate": "fixed",
+        "steps": 1,
+        "cfg": 1.0,
+        "sampler_name": "euler",
+        "scheduler": "simple",
+        "denoise": 0.25
+      },
+      "color": "#3d2f1f",
+      "bgcolor": "#5a4626",
+      "title": "② SeedVR2 采样 1步 d0.25"
+    },
+    {
+      "id": 3052,
+      "type": "SeedVR2TemporalMerge",
+      "pos": [
+        3700,
+        1760
+      ],
+      "size": [
+        300,
+        120
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "latents",
+          "name": "latents",
+          "type": "LATENT",
+          "link": 35
+        },
+        {
+          "localized_name": "temporal_overlap",
+          "name": "temporal_overlap",
+          "type": "INT",
+          "link": 36
+        }
+      ],
+      "outputs": [
+        {
+          "name": "latent",
+          "type": "LATENT",
+          "links": [
+            37
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SeedVR2TemporalMerge"
+      },
+      "widgets_values": null,
+      "color": "#3d2f1f",
+      "bgcolor": "#5a4626",
+      "title": "② SeedVR2 Temporal Merge"
+    },
+    {
+      "id": 3053,
+      "type": "VAEDecodeTiled",
+      "pos": [
+        4020,
+        1760
+      ],
+      "size": [
+        300,
+        220
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "samples",
+          "name": "samples",
+          "type": "LATENT",
+          "link": 37
+        },
+        {
+          "localized_name": "vae",
+          "name": "vae",
+          "type": "VAE",
+          "link": 38,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            39
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEDecodeTiled"
+      },
+      "widgets_values": [
+        512,
+        128,
+        64,
+        8
+      ],
+      "widgets_values_named": {
+        "tile_size": 512,
+        "overlap": 128,
+        "temporal_size": 64,
+        "temporal_overlap": 8
+      },
+      "color": "#3d2f1f",
+      "bgcolor": "#5a4626",
+      "title": "② SeedVR2 Decode Tiled"
+    },
+    {
+      "id": 3054,
+      "type": "SeedVR2PostProcessing",
+      "pos": [
+        4380,
+        1760
+      ],
+      "size": [
+        320,
+        120
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "link": 39
+        },
+        {
+          "localized_name": "original_resized_images",
+          "name": "original_resized_images",
+          "type": "IMAGE",
+          "link": 40
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": [
+            41
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SeedVR2PostProcessing"
+      },
+      "widgets_values": [
+        "adain"
+      ],
+      "widgets_values_named": {
+        "color_correction_method": "adain"
+      },
+      "color": "#3d2f1f",
+      "bgcolor": "#5a4626",
+      "title": "② SeedVR2 PostProcess（adaIn）"
+    },
+    {
+      "id": 3055,
+      "type": "CreateVideo",
+      "pos": [
+        4740,
+        1760
+      ],
+      "size": [
+        300,
+        170
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "link": 41
+        },
+        {
+          "localized_name": "audio",
+          "name": "audio",
+          "type": "AUDIO",
+          "link": null
+        },
+        {
+          "localized_name": "fps",
+          "name": "fps",
+          "type": "FLOAT",
+          "widget": {
+            "name": "fps"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [
+            42
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CreateVideo"
+      },
+      "widgets_values": [
+        24.0,
+        "auto",
+        "sRGB",
+        "auto",
+        "auto"
+      ],
+      "widgets_values_named": {
+        "fps": 24.0,
+        "bit_depth": "auto",
+        "color_space": "sRGB",
+        "chroma_subsampling": "auto",
+        "codec": "auto"
+      },
+      "color": "#3d2f1f",
+      "bgcolor": "#5a4626",
+      "title": "② 段视频重建（24fps）"
+    },
+    {
+      "id": 3056,
+      "type": "EndLoop",
+      "pos": [
+        5080,
+        1760
+      ],
+      "size": [
+        300,
+        150
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "output_value",
+          "name": "output_value",
+          "type": "*",
+          "link": 42
+        },
+        {
+          "localized_name": "next_iteration_value",
+          "name": "next_iteration_value",
+          "type": "*",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "outputs",
+          "type": "*",
+          "links": [
+            43
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "EndLoop"
+      },
+      "widgets_values": [
+        true
+      ],
+      "widgets_values_named": {
+        "accumulate": true
+      },
+      "color": "#3d2f1f",
+      "bgcolor": "#5a4626",
+      "title": "② SeedVR2 循环终点（累加）"
+    },
+    {
+      "id": 3057,
+      "type": "ConcatenateVideo",
+      "pos": [
+        5400,
+        1760
+      ],
+      "size": [
+        300,
+        120
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "videos.video0",
+          "name": "videos.video0",
+          "type": "VIDEO",
+          "link": 43,
+          "shape": 7
+        },
+        {
+          "localized_name": "complete_audio",
+          "name": "complete_audio",
+          "type": "AUDIO",
+          "link": null,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [
+            45
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ConcatenateVideo"
+      },
+      "widgets_values": [
+        "auto"
+      ],
+      "widgets_values_named": {
+        "codec": "auto"
+      },
+      "color": "#3d2f1f",
+      "bgcolor": "#5a4626",
+      "title": "② 拼接 SeedVR2 各段"
+    },
+    {
+      "id": 3022,
+      "type": "ComfySwitchNode",
+      "pos": [
+        40,
+        3480
+      ],
+      "size": [
+        460,
+        120
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "on_false",
+          "name": "on_false",
+          "type": "VIDEO",
+          "link": 44
+        },
+        {
+          "localized_name": "on_true",
+          "name": "on_true",
+          "type": "VIDEO",
+          "link": 45
+        },
+        {
+          "localized_name": "switch",
+          "name": "switch",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "switch"
+          },
+          "link": 46
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "VIDEO",
+          "links": [
+            47,
+            64
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ComfySwitchNode"
+      },
+      "widgets_values": [
+        true
+      ],
+      "widgets_values_named": {
+        "switch": true
+      },
+      "color": "#5a2a4a",
+      "bgcolor": "#7a3a63",
+      "title": "② 超分分支 IF/ELSE（false=基片直通 / true=SeedVR2 拼接）"
+    },
+    {
+      "id": 3023,
+      "type": "VRAM_Debug",
+      "pos": [
+        40,
+        2880
+      ],
+      "size": [
+        340,
+        250
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "any_input",
+          "type": "*",
+          "link": 47
+        },
+        {
+          "name": "image_pass",
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "model_pass",
+          "type": "MODEL",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "any_output",
+          "type": "*",
+          "links": [
+            55
+          ]
+        },
+        {
+          "name": "image_pass",
+          "type": "IMAGE",
+          "links": []
+        },
+        {
+          "name": "model_pass",
+          "type": "MODEL",
+          "links": []
+        },
+        {
+          "name": "freemem_before",
+          "type": "INT",
+          "links": []
+        },
+        {
+          "name": "freemem_after",
+          "type": "INT",
+          "links": []
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui-kjnodes",
+        "Node name for S&R": "VRAM_Debug"
+      },
+      "widgets_values": [
+        true,
+        true,
+        true
+      ],
+      "widgets_values_named": {
+        "empty_cache": true,
+        "gc_collect": true,
+        "unload_all_models": true
+      },
+      "color": "#223",
+      "bgcolor": "#335",
+      "title": "③ 补帧前释放模型显存/RAM"
+    },
+    {
+      "id": 3060,
+      "type": "StartLoop",
+      "pos": [
+        40,
+        2580
+      ],
+      "size": [
+        360,
+        250
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "parent_iteration",
+          "name": "parent_iteration",
+          "type": "INT",
+          "link": null
+        },
+        {
+          "localized_name": "initial_iteration_value",
+          "name": "initial_iteration_value",
+          "type": "*",
+          "link": null
+        },
+        {
+          "name": "mode.max_iteration",
+          "localized_name": "mode.max_iteration",
+          "type": "INT",
+          "link": 48
+        }
+      ],
+      "outputs": [
+        {
+          "name": "iteration_index",
+          "type": "INT",
+          "links": [
+            49,
+            52
+          ]
+        },
+        {
+          "name": "is_first",
+          "type": "BOOLEAN",
+          "links": []
+        },
+        {
+          "name": "is_last",
+          "type": "BOOLEAN",
+          "links": []
+        },
+        {
+          "name": "list_item",
+          "type": "*",
+          "links": []
+        },
+        {
+          "name": "current_iteration_value",
+          "type": "*",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "StartLoop"
+      },
+      "widgets_values": [
+        "For",
+        0,
+        3,
+        1,
+        true
+      ],
+      "widgets_values_named": {
+        "mode": "For",
+        "mode.start_iteration_index": 0,
+        "mode.max_iteration": 3,
+        "mode.step": 1,
+        "cache_iterations": true
+      },
+      "color": "#253d33",
+      "bgcolor": "#1f5a40",
+      "title": "③ RIFE ×5 补帧循环起点（动态段数 = ceil(帧数 / 39)）"
+    },
+    {
+      "id": 3061,
+      "type": "easy simpleMath",
+      "pos": [
+        440,
+        2640
+      ],
+      "size": [
+        250,
+        120
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "a",
+          "name": "a",
+          "type": "*",
+          "link": 49
+        }
+      ],
+      "outputs": [
+        {
+          "name": "int",
+          "type": "INT",
+          "links": []
+        },
+        {
+          "name": "float",
+          "type": "FLOAT",
+          "links": [
+            50
+          ]
+        },
+        {
+          "name": "boolean",
+          "type": "BOOLEAN",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "easy simpleMath"
+      },
+      "widgets_values": [
+        "a * 1.625"
+      ],
+      "widgets_values_named": {
+        "value": "a * 1.625"
+      },
+      "color": "#3d2f1f",
+      "bgcolor": "#5a4626",
+      "title": "③ RIFE 起始时间 = i × 1.625s"
+    },
+    {
+      "id": 3062,
+      "type": "ComfyMathExpression",
+      "pos": [
+        720,
+        2620
+      ],
+      "size": [
+        420,
+        160
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "values.a",
+          "name": "values.a",
+          "type": "FLOAT,INT,BOOLEAN",
+          "link": 52,
+          "shape": 7
+        },
+        {
+          "localized_name": "values.b",
+          "name": "values.b",
+          "type": "FLOAT,INT,BOOLEAN",
+          "link": 53,
+          "shape": 7
+        },
+        {
+          "localized_name": "values.c",
+          "name": "values.c",
+          "type": "FLOAT,INT,BOOLEAN",
+          "link": 54,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "FLOAT",
+          "type": "FLOAT",
+          "links": [
+            51
+          ]
+        },
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": []
+        },
+        {
+          "name": "BOOL",
+          "type": "BOOLEAN",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ComfyMathExpression"
+      },
+      "widgets_values": [
+        "1.625 * (a < b) + (c - a * 1.625) * (a >= b)"
+      ],
+      "widgets_values_named": {
+        "expression": "1.625 * (a < b) + (c - a * 1.625) * (a >= b)"
+      },
+      "color": "#2a3b4d",
+      "bgcolor": "#1d2a38",
+      "title": "③ RIFE 段时长（末段自动收窄到剩余时长）"
+    },
+    {
+      "id": 3063,
+      "type": "Video Slice",
+      "pos": [
+        1180,
+        2580
+      ],
+      "size": [
+        300,
+        180
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "video",
+          "name": "video",
+          "type": "VIDEO",
+          "link": 55
+        },
+        {
+          "localized_name": "start_time",
+          "name": "start_time",
+          "type": "FLOAT",
+          "widget": {
+            "name": "start_time"
+          },
+          "link": 50
+        },
+        {
+          "localized_name": "duration",
+          "name": "duration",
+          "type": "FLOAT",
+          "widget": {
+            "name": "duration"
+          },
+          "link": 51
+        },
+        {
+          "localized_name": "strict_duration",
+          "name": "strict_duration",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "strict_duration"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [
+            56
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "Video Slice"
+      },
+      "widgets_values": [
+        0.0,
+        1.625,
+        false
+      ],
+      "widgets_values_named": {
+        "start_time": 0.0,
+        "duration": 1.625,
+        "strict_duration": false
+      },
+      "color": "#3d2f1f",
+      "bgcolor": "#5a4626",
+      "title": "③ 切一段 39 源帧（24fps）"
+    },
+    {
+      "id": 3064,
+      "type": "GetVideoComponents",
+      "pos": [
+        1520,
+        2580
+      ],
+      "size": [
+        280,
+        160
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "video",
+          "name": "video",
+          "type": "VIDEO",
+          "link": 56
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": [
+            58
+          ]
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "links": []
+        },
+        {
+          "name": "fps",
+          "type": "FLOAT",
+          "links": []
+        },
+        {
+          "name": "bit_depth",
+          "type": "COMBO",
+          "links": []
+        },
+        {
+          "name": "color_space",
+          "type": "COMBO",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "GetVideoComponents"
+      },
+      "widgets_values": null,
+      "color": "#253d33",
+      "bgcolor": "#1f5a40",
+      "title": "③ 拆帧"
+    },
+    {
+      "id": 3065,
+      "type": "FrameInterpolationModelLoader",
+      "pos": [
+        1840,
+        2480
+      ],
+      "size": [
+        340,
+        120
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "INTERP_MODEL",
+          "type": "INTERP_MODEL",
+          "links": [
+            57
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "FrameInterpolationModelLoader"
+      },
+      "widgets_values": [
+        "rife_v4.26_heavy.safetensors"
+      ],
+      "widgets_values_named": {
+        "model_name": "rife_v4.26_heavy.safetensors"
+      },
+      "color": "#253d33",
+      "bgcolor": "#1f5a40",
+      "title": "③ RIFE 模型（heavy）"
+    },
+    {
+      "id": 3066,
+      "type": "FrameInterpolate",
+      "pos": [
+        1840,
+        2620
+      ],
+      "size": [
+        300,
+        120
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "interp_model",
+          "name": "interp_model",
+          "type": "INTERP_MODEL",
+          "link": 57
+        },
+        {
+          "localized_name": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "link": 58
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            59
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "FrameInterpolate"
+      },
+      "widgets_values": [
+        5
+      ],
+      "widgets_values_named": {
+        "multiplier": 5
+      },
+      "color": "#253d33",
+      "bgcolor": "#1f5a40",
+      "title": "③ RIFE ×5"
+    },
+    {
+      "id": 3067,
+      "type": "VHS_SelectEveryNthImage",
+      "pos": [
+        2180,
+        2620
+      ],
+      "size": [
+        300,
+        120
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "link": 59
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            60
+          ]
+        },
+        {
+          "name": "count",
+          "type": "INT",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VHS_SelectEveryNthImage"
+      },
+      "widgets_values": [
+        2,
+        0
+      ],
+      "widgets_values_named": {
+        "select_every_nth": 2,
+        "skip_first_images": 0
+      },
+      "color": "#253d33",
+      "bgcolor": "#1f5a40",
+      "title": "③ 每 2 帧取 1"
+    },
+    {
+      "id": 3068,
+      "type": "ImageFromBatch",
+      "pos": [
+        2520,
+        2620
+      ],
+      "size": [
+        300,
+        130
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "image",
+          "name": "image",
+          "type": "IMAGE",
+          "link": 60
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            61
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageFromBatch"
+      },
+      "widgets_values": [
+        0,
+        96
+      ],
+      "widgets_values_named": {
+        "batch_index": 0,
+        "length": 96
+      },
+      "color": "#253d33",
+      "bgcolor": "#1f5a40",
+      "title": "③ 裁前 96 帧（末段自动取剩余）"
+    },
+    {
+      "id": 3069,
+      "type": "CreateVideo",
+      "pos": [
+        2860,
+        2580
+      ],
+      "size": [
+        300,
+        170
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "link": 61
+        },
+        {
+          "localized_name": "audio",
+          "name": "audio",
+          "type": "AUDIO",
+          "link": null
+        },
+        {
+          "localized_name": "fps",
+          "name": "fps",
+          "type": "FLOAT",
+          "widget": {
+            "name": "fps"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [
+            62
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CreateVideo"
+      },
+      "widgets_values": [
+        60.0,
+        "auto",
+        "sRGB",
+        "auto",
+        "auto"
+      ],
+      "widgets_values_named": {
+        "fps": 60.0,
+        "bit_depth": "auto",
+        "color_space": "sRGB",
+        "chroma_subsampling": "auto",
+        "codec": "auto"
+      },
+      "color": "#3d2f1f",
+      "bgcolor": "#5a4626",
+      "title": "③ 段视频重建（60fps）"
+    },
+    {
+      "id": 3070,
+      "type": "EndLoop",
+      "pos": [
+        3200,
+        2580
+      ],
+      "size": [
+        300,
+        150
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "output_value",
+          "name": "output_value",
+          "type": "*",
+          "link": 62
+        },
+        {
+          "localized_name": "next_iteration_value",
+          "name": "next_iteration_value",
+          "type": "*",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "outputs",
+          "type": "*",
+          "links": [
+            63
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "EndLoop"
+      },
+      "widgets_values": [
+        true
+      ],
+      "widgets_values_named": {
+        "accumulate": true
+      },
+      "color": "#253d33",
+      "bgcolor": "#1f5a40",
+      "title": "③ RIFE 循环终点（累加）"
+    },
+    {
+      "id": 3071,
+      "type": "ConcatenateVideo",
+      "pos": [
+        3540,
+        2580
+      ],
+      "size": [
+        320,
+        120
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "videos.video0",
+          "name": "videos.video0",
+          "type": "VIDEO",
+          "link": 63,
+          "shape": 7
+        },
+        {
+          "localized_name": "complete_audio",
+          "name": "complete_audio",
+          "type": "AUDIO",
+          "link": null,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [
+            65
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ConcatenateVideo"
+      },
+      "widgets_values": [
+        "auto"
+      ],
+      "widgets_values_named": {
+        "codec": "auto"
+      },
+      "color": "#3d2f1f",
+      "bgcolor": "#5a4626",
+      "title": "③ 拼接 RIFE 各段"
+    },
+    {
+      "id": 3024,
+      "type": "ComfySwitchNode",
+      "pos": [
+        560,
+        3480
+      ],
+      "size": [
+        460,
+        120
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "on_false",
+          "name": "on_false",
+          "type": "VIDEO",
+          "link": 64
+        },
+        {
+          "localized_name": "on_true",
+          "name": "on_true",
+          "type": "VIDEO",
+          "link": 65
+        },
+        {
+          "localized_name": "switch",
+          "name": "switch",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "switch"
+          },
+          "link": 66
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "VIDEO",
+          "links": [
+            67
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ComfySwitchNode"
+      },
+      "widgets_values": [
+        true
+      ],
+      "widgets_values_named": {
+        "switch": true
+      },
+      "color": "#5a2a4a",
+      "bgcolor": "#7a3a63",
+      "title": "③ 插帧分支 IF/ELSE（false=保持当前帧率 / true=RIFE 60fps）"
+    },
+    {
+      "id": 3025,
+      "type": "ConcatenateVideo",
+      "pos": [
+        1080,
+        3480
+      ],
+      "size": [
+        340,
+        140
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "videos.video0",
+          "name": "videos.video0",
+          "type": "VIDEO",
+          "link": 67,
+          "shape": 7
+        },
+        {
+          "localized_name": "complete_audio",
+          "name": "complete_audio",
+          "type": "AUDIO",
+          "link": 68,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [
+            69
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ConcatenateVideo"
+      },
+      "widgets_values": [
+        "auto"
+      ],
+      "widgets_values_named": {
+        "codec": "auto"
+      },
+      "color": "#3d2f1f",
+      "bgcolor": "#5a4626",
+      "title": "④ 合入基片原声"
+    },
+    {
+      "id": 3026,
+      "type": "SaveVideo",
+      "pos": [
+        1480,
+        3480
+      ],
+      "size": [
+        420,
+        150
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "video",
+          "name": "video",
+          "type": "VIDEO",
+          "link": 69
+        }
+      ],
+      "outputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SaveVideo"
+      },
+      "widgets_values": [
+        "action_transfer/final/MiniMax_H3_ActionTransfer_v1.20_final",
+        "auto",
+        "auto",
+        "auto"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "action_transfer/final/MiniMax_H3_ActionTransfer_v1.20_final",
+        "format": "auto",
+        "format.codec": "auto",
+        "codec": "auto"
+      },
+      "color": "#3a2a3f",
+      "bgcolor": "#4d3a5a",
+      "title": "★★★★ 最终成片（超分 / 60fps / 原声）"
+    },
+    {
+      "id": 900,
+      "type": "MarkdownNote",
+      "pos": [
+        0,
+        0
+      ],
+      "size": [
+        1320,
+        680
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [],
+      "widgets_values": [
+        "# MiniMax-H3 动作迁移 · 基片超分插帧工作流 v1.20\n\n## 这一步做什么\n读取上一步「基片动作迁移工作流」输出的基片 MP4，自动完成 **SeedVR2 3B 超分 → RIFE ×5 60fps → 保留原声**，输出最终成片。\n\n## 使用步骤\n1. 在节点 **① 基片 MP4 路径** 粘贴基片绝对路径（直接读取原文件，不复制、不改名、不产生中间副本）。\n2. `SW_SUP` / `SW_INT` 默认开启；只想要其中一项可单独关闭。\n3. 点运行；最终成片保存到 `output/action_transfer/final/`。\n\n## 自适应规则\n- 段数按基片实际帧数动态计算：SeedVR2 `ceil(帧数/81)`，RIFE `ceil(帧数/39)`。\n- 末段切片时长自动收窄到剩余时长，不越界、不丢尾。\n- 基片宽度/高度 > 1024 自动按 1MP 档 ×1.4167（1088×1904），否则 ×2.0（1088×1920）。"
+      ],
+      "widgets_values_named": {
+        "text": "# MiniMax-H3 动作迁移 · 基片超分插帧工作流 v1.20\n\n## 这一步做什么\n读取上一步「基片动作迁移工作流」输出的基片 MP4，自动完成 **SeedVR2 3B 超分 → RIFE ×5 60fps → 保留原声**，输出最终成片。\n\n## 使用步骤\n1. 在节点 **① 基片 MP4 路径** 粘贴基片绝对路径（直接读取原文件，不复制、不改名、不产生中间副本）。\n2. `SW_SUP` / `SW_INT` 默认开启；只想要其中一项可单独关闭。\n3. 点运行；最终成片保存到 `output/action_transfer/final/`。\n\n## 自适应规则\n- 段数按基片实际帧数动态计算：SeedVR2 `ceil(帧数/81)`，RIFE `ceil(帧数/39)`。\n- 末段切片时长自动收窄到剩余时长，不越界、不丢尾。\n- 基片宽度/高度 > 1024 自动按 1MP 档 ×1.4167（1088×1904），否则 ×2.0（1088×1920）。"
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 901,
+      "type": "MarkdownNote",
+      "pos": [
+        1360,
+        0
+      ],
+      "size": [
+        1100,
+        680
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [],
+      "widgets_values": [
+        "## 开关与参数\n\n| 开关 | 默认 | true | false |\n|---|---|---|---|\n| `SW_SUP` 超分 | true | SeedVR2 超分 | 基片直通 |\n| `SW_INT` 插帧 | true | RIFE ×5 → 60fps | 保持 24fps |\n\n**固定参数**：基片输入强制 24fps；SeedVR2 每段 81 帧；RIFE 每段 39 源帧，×5 后每 2 帧取 1，单段裁 96 帧 @60fps；音频直接沿用基片原声。\n\n**存储逻辑**：`VHS_LoadVideoPath` 只读取原路径；最终 `SaveVideo` 写入 `output/action_transfer/final/MiniMax_H3_ActionTransfer_v1.20_final_*.mp4`。"
+      ],
+      "widgets_values_named": {
+        "text": "## 开关与参数\n\n| 开关 | 默认 | true | false |\n|---|---|---|---|\n| `SW_SUP` 超分 | true | SeedVR2 超分 | 基片直通 |\n| `SW_INT` 插帧 | true | RIFE ×5 → 60fps | 保持 24fps |\n\n**固定参数**：基片输入强制 24fps；SeedVR2 每段 81 帧；RIFE 每段 39 源帧，×5 后每 2 帧取 1，单段裁 96 帧 @60fps；音频直接沿用基片原声。\n\n**存储逻辑**：`VHS_LoadVideoPath` 只读取原路径；最终 `SaveVideo` 写入 `output/action_transfer/final/MiniMax_H3_ActionTransfer_v1.20_final_*.mp4`。"
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 902,
+      "type": "MarkdownNote",
+      "pos": [
+        2500,
+        0
+      ],
+      "size": [
+        1100,
+        680
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [],
+      "widgets_values": [
+        "## 循环说明\n\n| 循环 | 动态段数 | 起点 | 段时长 |\n|---|---|---|---|\n| ② SeedVR2 | `ceil(帧数/81)` | `i×3.375s` | 末段收窄到 `总时长 - i×3.375s` |\n| ③ RIFE | `ceil(帧数/39)` | `i×1.625s` | 末段收窄到 `总时长 - i×1.625s` |\n\n- 例：311 帧 / 24fps → SeedVR2 4 段；RIFE 8 段（39 源帧/段，末段 38 帧）。\n- 两段循环都先选 `SW_SUP` 后的视频，再进入 RIFE；关闭超分时 RIFE 直接在基片上插帧。\n- 两个 `StartLoop` 开启 `cache_iterations=true`：迭代索引与切片仍按段变化，重复运行同一输入时可复用未变化的节点结果。"
+      ],
+      "widgets_values_named": {
+        "text": "## 循环说明\n\n| 循环 | 动态段数 | 起点 | 段时长 |\n|---|---|---|---|\n| ② SeedVR2 | `ceil(帧数/81)` | `i×3.375s` | 末段收窄到 `总时长 - i×3.375s` |\n| ③ RIFE | `ceil(帧数/39)` | `i×1.625s` | 末段收窄到 `总时长 - i×1.625s` |\n\n- 例：311 帧 / 24fps → SeedVR2 4 段；RIFE 8 段（39 源帧/段，末段 38 帧）。\n- 两段循环都先选 `SW_SUP` 后的视频，再进入 RIFE；关闭超分时 RIFE 直接在基片上插帧。\n- 两个 `StartLoop` 开启 `cache_iterations=true`：迭代索引与切片仍按段变化，重复运行同一输入时可复用未变化的节点结果。"
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    }
+  ],
+  "links": [
+    [
+      1,
+      100,
+      0,
+      10,
+      0,
+      "IMAGE"
+    ],
+    [
+      2,
+      100,
+      2,
+      10,
+      1,
+      "AUDIO"
+    ],
+    [
+      3,
+      100,
+      1,
+      3030,
+      0,
+      "INT"
+    ],
+    [
+      4,
+      100,
+      1,
+      3031,
+      0,
+      "INT"
+    ],
+    [
+      5,
+      100,
+      1,
+      3032,
+      0,
+      "INT"
+    ],
+    [
+      6,
+      3031,
+      1,
+      3033,
+      0,
+      "INT"
+    ],
+    [
+      7,
+      3032,
+      1,
+      3034,
+      0,
+      "INT"
+    ],
+    [
+      8,
+      100,
+      0,
+      3010,
+      0,
+      "IMAGE"
+    ],
+    [
+      9,
+      3010,
+      1,
+      3011,
+      0,
+      "INT"
+    ],
+    [
+      10,
+      3010,
+      2,
+      3011,
+      1,
+      "INT"
+    ],
+    [
+      11,
+      3031,
+      1,
+      3040,
+      2,
+      "INT"
+    ],
+    [
+      12,
+      3040,
+      0,
+      3041,
+      0,
+      "INT"
+    ],
+    [
+      13,
+      3041,
+      1,
+      3043,
+      1,
+      "FLOAT"
+    ],
+    [
+      14,
+      3042,
+      0,
+      3043,
+      2,
+      "FLOAT"
+    ],
+    [
+      15,
+      3040,
+      0,
+      3042,
+      0,
+      "INT"
+    ],
+    [
+      16,
+      3033,
+      1,
+      3042,
+      1,
+      "INT"
+    ],
+    [
+      17,
+      3030,
+      0,
+      3042,
+      2,
+      "FLOAT"
+    ],
+    [
+      18,
+      10,
+      0,
+      3043,
+      0,
+      "VIDEO"
+    ],
+    [
+      19,
+      3043,
+      0,
+      3044,
+      0,
+      "VIDEO"
+    ],
+    [
+      20,
+      3044,
+      0,
+      3013,
+      0,
+      "IMAGE"
+    ],
+    [
+      21,
+      3044,
+      0,
+      3014,
+      0,
+      "IMAGE"
+    ],
+    [
+      22,
+      3013,
+      0,
+      3015,
+      0,
+      "IMAGE"
+    ],
+    [
+      23,
+      3014,
+      0,
+      3015,
+      1,
+      "IMAGE"
+    ],
+    [
+      24,
+      3011,
+      2,
+      3015,
+      2,
+      "BOOLEAN"
+    ],
+    [
+      25,
+      3015,
+      0,
+      3045,
+      0,
+      "IMAGE"
+    ],
+    [
+      26,
+      3045,
+      0,
+      3047,
+      0,
+      "IMAGE"
+    ],
+    [
+      27,
+      3046,
+      0,
+      3047,
+      1,
+      "VAE"
+    ],
+    [
+      28,
+      3047,
+      0,
+      3049,
+      0,
+      "LATENT"
+    ],
+    [
+      29,
+      3048,
+      0,
+      3050,
+      0,
+      "MODEL"
+    ],
+    [
+      30,
+      3049,
+      0,
+      3050,
+      1,
+      "LATENT"
+    ],
+    [
+      31,
+      3048,
+      0,
+      3051,
+      0,
+      "MODEL"
+    ],
+    [
+      32,
+      3050,
+      0,
+      3051,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      33,
+      3050,
+      1,
+      3051,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      34,
+      3049,
+      0,
+      3051,
+      3,
+      "LATENT"
+    ],
+    [
+      35,
+      3051,
+      0,
+      3052,
+      0,
+      "LATENT"
+    ],
+    [
+      36,
+      3049,
+      1,
+      3052,
+      1,
+      "INT"
+    ],
+    [
+      37,
+      3052,
+      0,
+      3053,
+      0,
+      "LATENT"
+    ],
+    [
+      38,
+      3046,
+      0,
+      3053,
+      1,
+      "VAE"
+    ],
+    [
+      39,
+      3053,
+      0,
+      3054,
+      0,
+      "IMAGE"
+    ],
+    [
+      40,
+      3015,
+      0,
+      3054,
+      1,
+      "IMAGE"
+    ],
+    [
+      41,
+      3054,
+      0,
+      3055,
+      0,
+      "IMAGE"
+    ],
+    [
+      42,
+      3055,
+      0,
+      3056,
+      0,
+      "VIDEO"
+    ],
+    [
+      43,
+      3056,
+      0,
+      3057,
+      0,
+      "*"
+    ],
+    [
+      44,
+      10,
+      0,
+      3022,
+      0,
+      "VIDEO"
+    ],
+    [
+      45,
+      3057,
+      0,
+      3022,
+      1,
+      "VIDEO"
+    ],
+    [
+      46,
+      3020,
+      0,
+      3022,
+      2,
+      "BOOLEAN"
+    ],
+    [
+      47,
+      3022,
+      0,
+      3023,
+      0,
+      "*"
+    ],
+    [
+      48,
+      3032,
+      1,
+      3060,
+      2,
+      "INT"
+    ],
+    [
+      49,
+      3060,
+      0,
+      3061,
+      0,
+      "INT"
+    ],
+    [
+      50,
+      3061,
+      1,
+      3063,
+      1,
+      "FLOAT"
+    ],
+    [
+      51,
+      3062,
+      0,
+      3063,
+      2,
+      "FLOAT"
+    ],
+    [
+      52,
+      3060,
+      0,
+      3062,
+      0,
+      "INT"
+    ],
+    [
+      53,
+      3034,
+      1,
+      3062,
+      1,
+      "INT"
+    ],
+    [
+      54,
+      3030,
+      0,
+      3062,
+      2,
+      "FLOAT"
+    ],
+    [
+      55,
+      3023,
+      0,
+      3063,
+      0,
+      "*"
+    ],
+    [
+      56,
+      3063,
+      0,
+      3064,
+      0,
+      "VIDEO"
+    ],
+    [
+      57,
+      3065,
+      0,
+      3066,
+      0,
+      "INTERP_MODEL"
+    ],
+    [
+      58,
+      3064,
+      0,
+      3066,
+      1,
+      "IMAGE"
+    ],
+    [
+      59,
+      3066,
+      0,
+      3067,
+      0,
+      "IMAGE"
+    ],
+    [
+      60,
+      3067,
+      0,
+      3068,
+      0,
+      "IMAGE"
+    ],
+    [
+      61,
+      3068,
+      0,
+      3069,
+      0,
+      "IMAGE"
+    ],
+    [
+      62,
+      3069,
+      0,
+      3070,
+      0,
+      "VIDEO"
+    ],
+    [
+      63,
+      3070,
+      0,
+      3071,
+      0,
+      "*"
+    ],
+    [
+      64,
+      3022,
+      0,
+      3024,
+      0,
+      "VIDEO"
+    ],
+    [
+      65,
+      3071,
+      0,
+      3024,
+      1,
+      "VIDEO"
+    ],
+    [
+      66,
+      3021,
+      0,
+      3024,
+      2,
+      "BOOLEAN"
+    ],
+    [
+      67,
+      3024,
+      0,
+      3025,
+      0,
+      "VIDEO"
+    ],
+    [
+      68,
+      100,
+      2,
+      3025,
+      1,
+      "AUDIO"
+    ],
+    [
+      69,
+      3025,
+      0,
+      3026,
+      0,
+      "VIDEO"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 0,
+      "title": "说明区（先读这里）",
+      "bounding": [
+        -40,
+        -70,
+        3660,
+        740
+      ],
+      "color": "#444",
+      "font_size": 24
+    },
+    {
+      "id": 1,
+      "title": "🎛 功能开关（超分 / 插帧）",
+      "bounding": [
+        3620,
+        -70,
+        500,
+        300
+      ],
+      "color": "#8a3a66",
+      "font_size": 24
+    },
+    {
+      "id": 2,
+      "title": "① 基片输入 + 自适应尺寸判断（原路径直读）",
+      "bounding": [
+        -40,
+        780,
+        1880,
+        540
+      ],
+      "color": "#2f7a6a",
+      "font_size": 24
+    },
+    {
+      "id": 3,
+      "title": "② SeedVR2 3B 超分循环（动态段数 → 1088×1920 / 1088×1904）",
+      "bounding": [
+        -40,
+        1680,
+        5780,
+        660
+      ],
+      "color": "#8A8A00",
+      "font_size": 24
+    },
+    {
+      "id": 4,
+      "title": "③ RIFE ×5 补帧循环（动态段数 → 60fps）",
+      "bounding": [
+        -40,
+        2420,
+        3940,
+        880
+      ],
+      "color": "#8A5A00",
+      "font_size": 24
+    },
+    {
+      "id": 5,
+      "title": "④ 音频 + 最终输出（保留基片原声）",
+      "bounding": [
+        -40,
+        3380,
+        2040,
+        320
+      ],
+      "color": "#6a4a7a",
+      "font_size": 24
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.32,
+      "offset": [
+        80,
+        80
+      ]
+    }
+  },
+  "version": 0.4,
+  "definitions": {
+    "subgraphs": []
+  }
+}

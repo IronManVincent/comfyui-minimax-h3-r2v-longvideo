@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>动作迁移 v1.20 · 基片 / 超分插帧 / 全链路三工作流</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0f1218;
+      --panel: #171c26;
+      --panel-2: #1e2532;
+      --line: rgba(255, 255, 255, 0.09);
+      --text: #eef2f8;
+      --muted: #9aa7ba;
+      --accent: #7dd3fc;
+      --accent-2: #c4b5fd;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(125, 211, 252, 0.12), transparent 32rem),
+        radial-gradient(circle at 88% 12%, rgba(196, 181, 253, 0.1), transparent 30rem),
+        var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.65;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code { background: rgba(255,255,255,0.07); padding: 2px 6px; border-radius: 6px; font-size: 0.92em; }
+    .wrap { width: min(1120px, calc(100% - 32px)); margin: 0 auto; padding: 36px 0 60px; }
+    header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
+    h1 { margin: 0; font-size: clamp(26px, 4vw, 40px); letter-spacing: -0.02em; }
+    .subtitle { margin: 8px 0 0; color: var(--muted); font-size: 15px; max-width: 760px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 999px;
+      border: 1px solid rgba(125, 211, 252, 0.35); background: rgba(125, 211, 252, 0.1); color: var(--accent);
+      font-size: 13px; white-space: nowrap;
+    }
+    .grid { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: 22px; align-items: start; }
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.015)), var(--panel);
+      border: 1px solid var(--line); border-radius: 18px; padding: 18px; box-shadow: 0 16px 48px rgba(0,0,0,0.28);
+    }
+    .card h2 { margin: 0 0 12px; font-size: 17px; }
+    .card p { margin: 0 0 12px; color: var(--muted); font-size: 14px; }
+    .video-shell { border-radius: 14px; overflow: hidden; background: #000; border: 1px solid var(--line); }
+    video { display: block; width: 100%; height: auto; max-height: 760px; background: #000; }
+    .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .pill { padding: 5px 10px; border-radius: 999px; background: var(--panel-2); border: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+    img.shot { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }
+    .flow { display: grid; gap: 12px; }
+    .step {
+      display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 12px; align-items: start;
+      padding: 12px 14px; border-radius: 12px; background: var(--panel-2); border: 1px solid var(--line);
+    }
+    .num {
+      width: 30px; height: 30px; border-radius: 999px; display: grid; place-items: center;
+      background: rgba(125,211,252,0.14); border: 1px solid rgba(125,211,252,0.35); color: var(--accent);
+      font-weight: 700; font-size: 13px;
+    }
+    .step h3 { margin: 0 0 4px; font-size: 15px; }
+    .step p { margin: 0; font-size: 13px; }
+    .caption { color: var(--muted); font-size: 13px; margin: 10px 0 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 12px; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; background: rgba(255,255,255,0.025); }
+    td:first-child { color: var(--text); font-weight: 600; }
+    .full { margin-top: 22px; }
+    .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; padding: 10px 16px; border-radius: 10px;
+      border: 1px solid var(--line); background: var(--panel-2); color: var(--text); font-size: 14px;
+    }
+    .btn.primary { border-color: rgba(125, 211, 252, 0.45); background: rgba(125, 211, 252, 0.14); color: var(--accent); }
+    footer { margin-top: 28px; color: var(--muted); font-size: 13px; }
+    @media (max-width: 820px) {
+      .grid { grid-template-columns: 1fr; }
+      .wrap { padding-top: 24px; }
+      th, td { padding: 9px 8px; }
+      video { max-height: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>动作迁移 v1.20 · 三工作流拆分</h1>
+        <p class="subtitle">基片动作迁移 / 基片超分插帧 / 全链路动作迁移：先出 24fps 基片抽卡验收，再把选中的基片原路径交给后期；不复制、不改名、不产生中间副本。</p>
+      </div>
+      <span class="badge">RTX 5060 8GB · SeedVR2 ×2 + RIFE ×5</span>
+    </header>
+
+    <div class="grid">
+      <section class="card">
+        <h2>基片超分插帧回归成片（v7 基片原路径）</h2>
+        <div class="video-shell">
+          <video controls playsinline preload="metadata" poster="../assets/examples/action_transfer_v120_poster.jpg">
+            <source src="../assets/examples/action_transfer_v120_demo.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="meta">
+          <span class="pill">1088×1920</span>
+          <span class="pill">60fps · 765 帧 · 12.741s</span>
+          <span class="pill">H.264 + AAC 立体声</span>
+          <span class="pill">1473s（24m33s）</span>
+        </div>
+        <p class="caption">v7 基片（311 帧）原路径直接读取；与已验收 v7 成片对比：同为 765 帧 / 12.741s，画面 SSIM 0.9874，原声相关系数 0.9979。</p>
+      </section>
+
+      <section class="card">
+        <h2>三套工作流怎么分工</h2>
+        <div class="flow">
+          <div class="step">
+            <div class="num">1</div>
+            <div>
+              <h3>基片动作迁移 v1.20</h3>
+              <p>参考图 + 参考视频 / 白模 + 提示词 → 24fps 基片 MP4；自动深度白模、17n+5 末帧补齐、平衡档 / 1MP 档人脸分档；不跑超分插帧。</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="num">2</div>
+            <div>
+              <h3>基片超分插帧 v1.20</h3>
+              <p><code>VHS_LoadVideoPath</code> 粘贴基片绝对路径 → SeedVR2 超分 + RIFE ×5 60fps；按帧数动态分段，末段自动收窄；保留基片原声。</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="num">3</div>
+            <div>
+              <h3>全链路动作迁移 v1.20</h3>
+              <p>基片段与后期段合并版；用于一步跑通，以及两个子工作流迭代验收后的能力汇总。</p>
+            </div>
+          </div>
+        </div>
+        <table>
+          <thead><tr><th>项目</th><th>v1.20 行为</th></tr></thead>
+          <tbody>
+            <tr><td>SeedVR2 分段</td><td><code>ceil(实际帧数 / 81)</code> 段，每段 81 帧 → 4 段覆盖 311 帧基片</td></tr>
+            <tr><td>RIFE 分段</td><td><code>ceil(实际帧数 / 39)</code> 段，×5 插值后每 2 帧取 1，末段自动收窄</td></tr>
+            <tr><td>自动倍率</td><td>基片宽 / 高 &gt; 1024 → ×1.4167（1088×1904）；否则 ×2.0（1088×1920）</td></tr>
+            <tr><td>原路径存储</td><td>基片 <code>output/action_transfer/base/</code>；全链路预览 <code>preview/</code>；最终成片 <code>final/</code></td></tr>
+            <tr><td>循环缓存</td><td>两个 <code>StartLoop</code> 开启 <code>cache_iterations=true</code>；重复运行同一输入可复用未变化节点结果</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+
+    <section class="card full">
+      <h2>成片 1fps 联系表（12 帧）</h2>
+      <img class="shot" src="../assets/examples/action_transfer_v120_frames.jpg" alt="动作迁移 v1.20 成片 1fps 联系表">
+      <p class="caption">画面连续，无花屏、断帧或拼接重影；手部动作、表情与镜头衔接与已验收 v7 成片保持一致。</p>
+    </section>
+
+    <section class="card full">
+      <h2>本地回归测试摘要</h2>
+      <table>
+        <thead>
+          <tr><th>测试</th><th>输入 / 参数</th><th>耗时</th><th>输出</th><th>结论</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>三套结构校验</td><td><code>validate_workflow.py</code></td><td>—</td><td>base / post / full</td><td>0 项问题；ComfyUI UI 加载正常</td></tr>
+          <tr><td>短片段冒烟</td><td>v7 基片前 48 帧（<code>frame_load_cap=48</code>）</td><td>225.27s</td><td>1088×1920 / 60fps / 117 帧 / 1.947s</td><td>成功；临时输出已清理</td></tr>
+          <tr><td>完整回归</td><td>v7 基片原路径 311 帧</td><td>1473s（24m33s）</td><td>1088×1920 / 60fps / 765 帧 / 12.741s / H.264+AAC</td><td>SSIM 0.9874，原声相关性 0.9979</td></tr>
+        </tbody>
+      </table>
+      <p class="caption">本轮按要求未重跑 v7 基片 H3 全流程；基片版与全链路版复用已验证主链节点，完成结构校验与 UI 加载检查。</p>
+    </section>
+
+    <div class="links">
+      <a class="btn primary" href="action-transfer.md">动作迁移详细文档</a>
+      <a class="btn" href="../workflows/minimax_h3_r2v_action_transfer_base_v1.20.json">下载基片动作迁移 v1.20</a>
+      <a class="btn" href="../workflows/minimax_h3_r2v_action_transfer_post_v1.20.json">下载基片超分插帧 v1.20</a>
+      <a class="btn" href="../workflows/minimax_h3_r2v_action_transfer_full_v1.20.json">下载全链路动作迁移 v1.20</a>
+      <a class="btn" href="../README.md">返回项目主页</a>
+    </div>
+
+    <footer>在线预览页 · 动作迁移 v1.20 · 生成于本地测试（RTX 5060 8GB）</footer>
+  </div>
+</body>
+</html>

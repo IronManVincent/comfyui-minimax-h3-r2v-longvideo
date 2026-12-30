@@ -190,13 +190,13 @@ class MiniMaxH3LongVideoDirector:
                 "global_prompt": ("STRING", {
                     "multiline": True,
                     "default": "青春活力的少女写真，纯乐器配乐，无人声，光影柔和",
-                    "tooltip": "通用提示词，应用于所有分镜头"
+                    "tooltip": "通用提示词；新建工作流由独立「全局提示词」节点连接，旧版仍可直接编辑"
                 }),
                 "shots_data": ("STRING", {
                     "multiline": False,
                     "default": "",
                     "hidden": True,
-                    "tooltip": "分镜头数据JSON（由前端UI自动管理，无需手动编辑）"
+                    "tooltip": "分镜头数据JSON；新建工作流由独立「分镜头列表」节点连接，旧版自动兜底"
                 }),
             },
             "optional": {
@@ -664,10 +664,65 @@ class MiniMaxH3LongVideoDirector:
         return (final_images, final_audio, float(FPS), shot_count, info_json)
 
 
+class MiniMaxH3GlobalPrompt:
+    """全局提示词独立节点：与导演参数节点分离，便于在主图单独排版。"""
+
+    @classmethod
+    def INPUT_TYPES(cls):
+        return {
+            "required": {
+                "global_prompt": ("STRING", {
+                    "multiline": True,
+                    "default": "青春活力的少女写真，纯乐器配乐，无人声，光影柔和",
+                    "tooltip": "通用提示词，应用于所有分镜头",
+                }),
+            }
+        }
+
+    RETURN_TYPES = ("STRING",)
+    RETURN_NAMES = ("global_prompt",)
+    FUNCTION = "render"
+    CATEGORY = "MiniMax H3/LongVideo"
+    DESCRIPTION = "长视频导演台的全局提示词输入，独立于参数与分镜列表节点。"
+
+    def render(self, global_prompt):
+        return (global_prompt,)
+
+
+class MiniMaxH3ShotList:
+    """分镜头列表独立节点：承载可动态增删/自适应高度的分镜编辑器。"""
+
+    @classmethod
+    def INPUT_TYPES(cls):
+        return {
+            "required": {
+                "shots_data": ("STRING", {
+                    "multiline": False,
+                    "default": "",
+                    "hidden": True,
+                    "tooltip": "分镜头数据JSON（由前端分镜编辑器自动管理，无需手动编辑）",
+                }),
+            }
+        }
+
+    RETURN_TYPES = ("STRING",)
+    RETURN_NAMES = ("shots_data",)
+    FUNCTION = "render"
+    CATEGORY = "MiniMax H3/LongVideo"
+    DESCRIPTION = "长视频导演台的分镜头列表，支持前端卡片编辑与动态增删。"
+
+    def render(self, shots_data):
+        return (shots_data,)
+
+
 NODE_CLASS_MAPPINGS = {
     "MiniMaxH3LongVideoDirector": MiniMaxH3LongVideoDirector,
+    "MiniMaxH3GlobalPrompt": MiniMaxH3GlobalPrompt,
+    "MiniMaxH3ShotList": MiniMaxH3ShotList,
 }
 
 NODE_DISPLAY_NAME_MAPPINGS = {
-    "MiniMaxH3LongVideoDirector": "MiniMax-H3 长视频导演",
+    "MiniMaxH3LongVideoDirector": "MiniMax-H3 长视频导演（参数）",
+    "MiniMaxH3GlobalPrompt": "MiniMax-H3 全局提示词",
+    "MiniMaxH3ShotList": "MiniMax-H3 分镜头列表",
 }

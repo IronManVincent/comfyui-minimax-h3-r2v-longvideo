@@ -685,7 +685,7 @@
           "widget": {
             "name": "output_megapixels"
           },
-          "link": null,
+          "link": 767,
           "shape": 7
         },
         {
@@ -758,15 +758,6 @@
             "name": "music_duck_db"
           },
           "link": null
-        },
-        {
-          "localized_name": "output_megapixels",
-          "name": "output_megapixels",
-          "type": "FLOAT",
-          "widget": {
-            "name": "output_megapixels"
-          },
-          "link": 767
         }
       ],
       "outputs": [
@@ -3556,7 +3547,7 @@
       618,
       0,
       10,
-      24,
+      15,
       "FLOAT"
     ],
     [

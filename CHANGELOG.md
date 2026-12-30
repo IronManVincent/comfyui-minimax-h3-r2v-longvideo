@@ -4,6 +4,49 @@
 
 ---
 
+## [动作迁移 · 三工作流拆分 v1.20] - 2026-12-30
+
+### 版本定位
+
+动作迁移从单条长链拆为三套独立工作流，作为一套整体迭代、质检与发版：
+
+- **基片动作迁移**：参考图 + 参考视频/白模 + 提示词 → 24fps 低分辨率基片，只负责抽卡验收；
+- **基片超分插帧**：基片 MP4 原路径 → SeedVR2 超分 + RIFE ×5 60fps 最终成片，直接读取原文件不复制；
+- **全链路动作迁移**：基片段 + 后期段合并版，用于一步跑通与子工作流验收结果汇总。
+
+对应工作流：
+
+- `workflows/minimax_h3_r2v_action_transfer_base_v1.20.json`（61 节点 / 108 连线 / 3 分组）
+- `workflows/minimax_h3_r2v_action_transfer_post_v1.20.json`（52 节点 / 69 连线 / 6 分组）
+- `workflows/minimax_h3_r2v_action_transfer_full_v1.20.json`（108 节点 / 175 连线 / 7 分组）
+
+### 核心变化
+
+- **两段式执行**：日常先跑基片确认手部动线、表情与镜头，再把选中的基片路径交给「基片超分插帧」，避免废片占用超分插帧算力。
+- **动态分段**：后期按基片实际帧数计算 SeedVR2 `ceil(帧数/81)` 段与 RIFE `ceil(帧数/39)` 段，末段时长自动收窄；自动按基片尺寸选择 ×2.0（1088×1920）或 ×1.4167（1088×1904）。
+- **原路径直读**：`VHS_LoadVideoPath` 读取基片绝对路径，不复制、不改名、不产生中间副本；最终成片输出到 `output/action_transfer/final/`。
+- **循环缓存**：两个 `StartLoop` 开启 `cache_iterations=true`，迭代索引与切片仍按段变化，重复运行同一输入时可复用未变化节点结果。
+- **默认参考图统一为奶猫桃桃**：`ComfyUI/input/dance_catgirl_ref_look5b.png` 直接重命名为 `ComfyUI/input/奶猫桃桃.png`（不复制）；动作迁移 v1.20 `LoadImage #3` 与长视频开发版 `v2.16.0` `LoadImage #7` 默认值同步更新。
+- **文档排版**：README 功能卡片从六列一行改为两列三行大图，图片宽度 100%；重写动作迁移文档为 v1.20 三工作流说明，并补充文档排版约定。
+- **校验器兼容**：`tools/validate_workflow.py` 适配当前 ComfyUI 动态输入、带空格节点名、原生子图 GUID 与 `widgets_values_named`，增加连线双向一致性校验。
+
+### 本地实测（RTX 5060 8GB，服务端执行耗时）
+
+| 测试 | 输入 / 参数 | 耗时 | 输出 | 结果 |
+|---|---|---:|---|---|
+| 三套结构校验 | `validate_workflow.py` | — | 3 套工作流 | 0 项问题 |
+| 后期短片段冒烟 | v7 基片前 48 帧（`frame_load_cap=48`） | 225.27s | 1088×1920 / 60fps / 117 帧 / 1.947s | 成功；临时输出已清理 |
+| 后期完整回归 | v7 基片原路径 311 帧 | 1473s（24m33s） | 1088×1920 / 60fps / 765 帧 / 12.741s / H.264+AAC | 成功；与已验收 v7 成片 SSIM 0.9874，原声相关性 0.9979 |
+
+### 注意事项
+
+- 三套工作流均通过 `tools/validate_workflow.py` 结构校验（0 FAIL / 0 WARN）并在本地 ComfyUI 页面加载无缺失节点；按要求未重跑 v7 基片 H3 全流程，基片版与全链路版未单独跑 GPU 全流程。
+- 后期工作流按 24fps 基片设计；RIFE 末段帧数存在小幅边界偏差（311 帧基片输出 765 帧，而非理论 777/778 帧）。
+- 版本归档：根目录保留 v1.20 三件套、本地验收回退版 v1.19 与正式稳定版 v1.16；v1.17 / v1.18 移入 `workflows/archive/`。长视频 v2.14.0 同步归档，根目录保留 v2.16.0（当前）与 v2.15.0（上一稳定版）。
+- 发布素材：`docs/action-transfer-v1.20-preview.html`、`assets/examples/action_transfer_v120_demo.mp4`、`_poster.jpg`、`_frames.jpg`、`_frames_wide.jpg`；GitHub Release：`action-transfer-v1.20`。
+
+---
+
 ## [人物参考图 · 锁五官换装换景 v1.0] - 2026-12-29
 
 ### 版本定位
@@ -39,6 +82,71 @@
 - **发版素材**：`assets/examples/character_ref_identity_swap/`（`original_identity_ref.jpg`、`identity_swap_A.jpg`、`identity_swap_B.jpg`、`identity_swap_hero.jpg`、`identity_swap_face_compare.jpg`、`identity_swap_v10_architecture.png`、`identity_swap_v10_workflow_map.png`）；生成脚本 `tools/build_identity_swap_v10_assets.py`。
 - **示例文档**：[docs/examples.md](docs/examples.md) 新增「七、人物参考图示例（v1.0）」章节。
 - **GitHub Release**：`character-ref-identity-swap-v1.0`；提交 `2f5349b`。
+
+---
+
+## [长视频导演台 v2.16.0] - 2026-12-28
+
+### 版本定位
+
+长视频导演台 **节点拆分与画布治理版**：修复打开即红标的重复输入槽问题；把全局提示词、分镜头列表从导演参数节点拆出为独立用户编辑节点，导演节点只保留模型/上下文/画质等参数；分镜头列表节点随分镜数量动态变高/变矮（约 3 条以上改为内部滚动）；重新整理 6 个功能分组、主图用户参数与内部自动控制区的对齐和间距。
+
+对应工作流：`workflows/minimax_h3_r2v_longvideo_v2.16.0.json`（52 节点 / 72 连线 / 6 分组；`MiniMaxH3GlobalPrompt`、`MiniMaxH3ShotList` 为新拆分节点）。
+
+### 主要改动
+
+- **红标修复**：节点 `MiniMaxH3LongVideoDirector #10` 的 `inputs` 中 `output_megapixels` 重复出现两次，导致前端节点输入槽冲突；v2.16 清理为单槽并保留连接，同时修复 v2.14/v2.15 的同一缺陷。
+- **剧本与分镜拆分**：新增 `MiniMaxH3GlobalPrompt`（#700，全局提示词）与 `MiniMaxH3ShotList`（#701，分镜头列表），通过 STRING 连线接入导演节点；旧版导演节点保留内置控件兼容。
+- **动态自适应高度**：`web/director_ui.js` 改为挂载到 `MiniMaxH3ShotList`，新增/删除分镜后按数量实时 `setSize`，1 条约 570px、2 条约 850px、3 条约 1120px，更高时封顶并内部滚动。
+- **布局整理**：分组调整为模型加载、剧本与分镜、导演参数、输出与用户开关、SeedVR2 内部循环、自动高清/修脸内部逻辑 6 区；无分组重叠；用户开关 `SW_HD`、`SW_FACE_FIX` 留在主图输出区，内部路由/表达式/倍率节点集中标注为内部逻辑。
+
+### 验证记录
+
+- 本地重启 ComfyUI 后 `/api/object_info` 已注册 `MiniMaxH3GlobalPrompt`、`MiniMaxH3ShotList`；通过 API 连接 `PreviewAny` 实际执行成功（`prompt_id=726cabbe-42a4-42ce-9654-67b3adec6230`）。
+- 结构校验：v2.16 节点类型全部可解析、无重复输入槽、无悬空连线、6 个分组无重叠；v2.14/v2.15 重复输入槽已清理；v2.14/v2.15/v2.16 的 `link 767`（`output_megapixels`）槽位修正为 node 10 slot 15。
+- 本地页面加载：豆包内置浏览器加载 v2.16.0 工作流成功，无缺失节点弹窗，默认参考图显示 `奶猫桃桃.png`；验证边界：本版为结构/画布迭代，仅做结构校验与页面加载验证，未重跑 H3 长视频 GPU 生成，成片质量以 v2.15.0 实测为准。
+- 发布素材：`docs/longvideo-v216-preview.html`、`assets/examples/longvideo_v216_canvas.jpg`；GitHub Release：`longvideo-v2.16.0`。
+
+---
+
+## [动作迁移 v1.17] - 2026-12-28
+
+### 版本定位
+
+动作迁移工作流 **三模式输入 + 动态时长 + 原声兜底** 正式版：同一张工作流既支持「只有参考图 + 提示词直出」（Mode A）、「参考图 + 原始视频自动生成 DA3 深度白模」（Mode B），也支持「参考图 + 别人做好的外部白模直接动作迁移」（Mode C）；不再固定 10 秒，由输入视频帧数驱动 H3 长度、SeedVR2 超分段、RIFE 补帧段数与横竖屏选档；原声开关默认开启，有音轨 1:1 复用、无音轨自动回退 H3 生成。
+
+对应工作流：`workflows/minimax_h3_r2v_action_transfer_v1.17.json`（111 节点 / 178 连线 / 8 分组；新增自定义节点 `MiniMaxH3ActionPlan`）。
+
+### 原理与工作流设计
+
+- **三模式入口分流，主链一份**：`SW_REF #207` 决定是否动作迁移；`SW_WHITE #215` 在 DA3 子图与 `VHS_LoadVideo #310` 外部白模间切换；提示词 / 视频帧 / 音轨三路惰性 `ComfySwitchNode` 汇合后，共用 H3 → SeedVR2 → RIFE → 合轨。未选中的分支不执行。
+- **动态计划节点 `MiniMaxH3ActionPlan`（#320）**：输入当前生效视频帧数 / 音轨与 #5 `fallback_seconds`；输出 `h3_length`（向上对齐 `17n+5`，上限 3592）、`seedvr_chunks=ceil(length/81)`、`rife_total_frames=round(length×2.5)`、`rife_chunks=ceil(round(length×2.5)/66)`、`has_audio`、`is_landscape`。节点 5 的 10 秒仅作 Mode A 回退值。
+- **RIFE 补帧公式**：每段 27 源帧 → `FrameInterpolate ×5`（输出 131 帧）→ 每 2 帧取 1 → 66 帧 @60fps；#51 起点 `i×1.1s`、#57 裁 66 帧；拼接后由 #329 裁 `round(frames×2.5)` → #330 `CreateVideo(60fps)`。
+- **原声有效性闸门**：#331 仅在 `has_audio=true` 时透传原声；#332 最终条件 = `SW_REF AND SW_AUD AND has_audio`；否则 #206 自动选 H3 音轨。
+- **横竖屏自适应**：#321 `ResolutionSelector` 按输入方向选 0.5MP（竖 544×960 / 横 960×544）；SeedVR2 目标竖 1088×1920 / 横 1920×1088；`SW_FACE_FIX=true` 仍保留 1MP 档。
+- **DA3 子图动态时长**：`300.frame_count / 24` → #302 duration；`frame_load_cap=0`；`#300 custom_width=0` 保留原视频偶数尺寸，由 DA3 子图内 0.88MP 缩放统一处理，避免 1282×720 缩到 768 宽时出奇数高度导致 libx264 编码失败。
+- **默认值**：参考图 `campus_girl_new_outfit_v117.png`；#4 写入 8 秒横版六段式中文提示词；输出前缀 `video/MiniMax_H3_ActionTransfer_v1.17`；#300 原始视频 `action_transfer_v117_raw_ref.mp4`；#310 外部白模 `action_transfer_v117_white_8s.mp4`。
+
+### 实测性能与质量（RTX 5060 8GB，服务端执行耗时）
+
+| 测试 | 关键开关 | 耗时 | 输出规格 | 结果 |
+|---|---|---:|---|---|
+| Mode C 8s 全链（主测试） | `SW_REF=true` `SW_WHITE=true` `SW_AUD=true` `SW_SUP=true` `SW_INT=true` `SW_FACE_FIX=false` | **2825s（47m05s）** | 1920×1088 / 60.01fps / 478 帧 / 7.965s / H.264 High + AAC stereo 44.1kHz 128kbps / 10.65MB | ✅ 惰性跳过 DA3；原声左声道相关 0.9983；双马尾/服饰/高踢腿/推手/舞蹈成立，无明显结构崩坏 |
+| Mode A 2s 冒烟 | `SW_REF=false` `SW_SUP=false` `SW_INT=false` `fallback=1.625s` | 218.8s | 544×960 / 24.03fps / 39 帧 / 1.623s / H3 生成 AAC 32kHz stereo | 成功；无参考视频时按 fallback 1.625s 生成，音轨自动由 H3 生成 |
+| Mode B 2s 冒烟 | `SW_REF=true` `SW_WHITE=false` 原始视频 2s `SW_SUP=false` `SW_INT=false` | 383.9s | 960×544 / 24.02fps / 56 帧 / 2.331s / AAC 44.1kHz stereo | 成功；DA3 自动白模跑通，48 帧对齐为 H3 合法长度 56 帧，保留原声 |
+| Mode C 无音轨 2s 冒烟 | `SW_REF=true` `SW_WHITE=true` `SW_AUD=true` 无音轨白模 2s `SW_SUP=false` `SW_INT=false` | __STIMEN__ | __SPECN__ | __RESN__ |
+
+- **音频验证**：成片解码 7.988s，输入白模原声 RMS 0.15678 / 峰值 0.7884，成片 RMS 0.15637 / 峰值 0.7831，相关系数 0.9983，确认复用原声而非 H3 生成。
+- **已知差异 / 限制**：8s 目标 480 帧，成片 478 帧（少 2 帧，音画同步正常，待排查）；动作由模型参考重编而非逐帧骨骼复刻；28s 超长白模需后续 H3 分段循环 + 拼接，当前稳定参考范围约 2–15s；成片 3s 附近头顶裁切继承自输入白模构图。
+
+### 文档重构与发版素材
+
+- **长期文档规范落地**：本版起，发版文档/预览页除成果外，统一补齐「定位与场景 → 原理 → 工作流/节点数据流与开关实现 → 关键参数 → 性能耗时质量实测 → 成果 → 限制」。
+- **预览页新建**：[动作迁移 v1.17 原理与实测](https://ironmanvincent.github.io/comfyui-minimax-h3-r2v-longvideo/docs/action-transfer-v117-preview.html)（内嵌成片视频、架构图、分组地图、三模式/六开关真值表、动态时长算例、实测表、白模↔成片对照、细节与参考图）。
+- **详细文档重写**：[docs/action-transfer.md](docs/action-transfer.md)（三模式真值表、架构与分组地图、动态时长公式与 8s 算例、音频真值表、参数、实测、限制与 FAQ）。
+- **新增素材**：`assets/examples/action_transfer_v117_demo.mp4`（已去除内嵌 prompt 元数据）、`action_transfer_v117_compare.jpg`、`action_transfer_v117_details.jpg`、`action_transfer_v117_poster.jpg`、`action_transfer_v117_reference.jpg`、`action_transfer_v117_architecture.png`、`action_transfer_v117_workflow_map.png`。第三方外部白模原视频不随仓库分发。
+- **归档**：根目录保留 v1.17（当前主推）与 v1.16（上一稳定版）；v1.13、v1.11 移入 `workflows/archive/`。
+- **GitHub Release**：`action-transfer-v1.17`
 
 ---
 

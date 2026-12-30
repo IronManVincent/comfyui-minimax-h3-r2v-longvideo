@@ -1,6 +1,8 @@
-# 长视频导演台 v2.15.0（当前工作流：`workflows/minimax_h3_r2v_longvideo_v2.15.0.json`）
+# 长视频导演台 v2.16.0（当前工作流：`workflows/minimax_h3_r2v_longvideo_v2.16.0.json`）
 
-> **v2.15.0 背景低频闪烁修复（当前）**：在逐镜 `stabilize` 防抖之后新增非生成式 `deflicker` 低频亮度稳定（默认开启，可在导演节点关闭），只校正背景环境照明的时域亮度波动，不重绘、不磨皮；`stabilize → deflicker → porcelain_grade` 依次执行。v2.14 最小回归窗区相邻帧亮度 std 2.05 / 最大跳变 5.91，v2.15 实测 0.74 / 1.54，同一底片受控 A/B 为 0.48 / 0.87，新增耗时约 2.4s。保留 v2.14 按钮修复与 v2.13 远景小脸自动修复能力。
+> **v2.16.0 节点拆分与画布治理（当前）**：将全局提示词、分镜头列表拆成独立节点 `MiniMaxH3GlobalPrompt` / `MiniMaxH3ShotList`，修复重复输入槽导致节点标红与 `output_megapixels` 连线槽位错位（link 767 → node 10 slot 15）；画布按 6 个功能分区分组重排，用户参数外露、内部参数收子图；默认参考图统一为 `ComfyUI/input/奶猫桃桃.png`。本版不改变生成算法与提示词直出、远景小脸修复能力。
+>
+> **v2.15.0 背景低频闪烁修复**：在逐镜 `stabilize` 防抖之后新增非生成式 `deflicker` 低频亮度稳定（默认开启，可在导演节点关闭），只校正背景环境照明的时域亮度波动，不重绘、不磨皮；`stabilize → deflicker → porcelain_grade` 依次执行。v2.14 最小回归窗区相邻帧亮度 std 2.05 / 最大跳变 5.91，v2.15 实测 0.74 / 1.54，同一底片受控 A/B 为 0.48 / 0.87，新增耗时约 2.4s。保留 v2.14 按钮修复与 v2.13 远景小脸自动修复能力。
 >
 > **v2.14.0 界面与兼容性迭代**：修复 ComfyUI Nodes 2.0（Vue 节点）下分镜编辑器挂载失败、功能区按钮无响应的问题；功能区只保留「➕ 添加分镜头」「➖ 删除最后一段」，移除重置与五段模板；清理重复扩展路由；分镜卡片暗色 UI 与节点尺寸自适应。默认仍为 `SW_FACE_FIX=false`、`SW_HD=false` 的 0.4MP 直出路径，不改变原有提示词直出与远景修复能力。
 >
@@ -8,7 +10,8 @@
 >
 > **门控口径**：`MiniMaxH3FaceTierGate` 使用 480×848 代理图保持阈值不变（<80px 强制 1MP）；开启修复时导演台已按 1MP 采样，SeedVR2 倍率自动切到 ×1.4167。
 >
-> ▶ **当前版在线预览**：[v2.15.0 背景闪烁修复演示](https://ironmanvincent.github.io/comfyui-minimax-h3-r2v-longvideo/docs/longvideo-v215-preview.html)（实测成片 + OFF/ON 受控对比 + 数据表）。
+> ▶ **当前版在线预览**：[v2.16.0 画布布局与节点拆分预览](https://ironmanvincent.github.io/comfyui-minimax-h3-r2v-longvideo/docs/longvideo-v216-preview.html)（v2.16.0 画布截图 + 节点/连线变更说明）。
+> ▶ **v2.15.0 实测演示**：[v2.15.0 背景闪烁修复演示](https://ironmanvincent.github.io/comfyui-minimax-h3-r2v-longvideo/docs/longvideo-v215-preview.html)（实测成片 + OFF/ON 受控对比 + 数据表）。
 > ▶ **早期稳定版在线预览**：[v2.13.0 远景修复与曝光对比演示](https://ironmanvincent.github.io/comfyui-minimax-h3-r2v-longvideo/docs/longvideo-v213-preview.html)（OFF / ON 实测成片 + 第19帧对比图）。对比图：[`assets/examples/longvideo_v213_face_fix_compare.jpg`](../assets/examples/longvideo_v213_face_fix_compare.jpg)。
 
 基于 ComfyUI 的 MiniMax-H3 参考生视频（Reference-to-Video）长视频工作流。项目提供两种实现方式：**导演台自定义节点**（动态增删分镜头，v2.0.0）与**多节点工作流**（固定 5 段标准人像写真，v2.1.0），集成 Larry Turbo 加速，在 RTX 5060 8GB 上可稳定生成带音频的长视频。
@@ -217,7 +220,7 @@ git clone https://github.com/pythongosssss/ComfyUI-Custom-Scripts.git
 ### 第三步：加载参考图
 
 1. 找到 **LoadImage** 节点
-2. 点击上传按钮，选择一张人物参考图
+2. 点击上传按钮，选择一张人物参考图；当前开发版 v2.16.0 与动作迁移 v1.20 已统一默认参考图为 `ComfyUI/input/奶猫桃桃.png`
 3. 参考图建议：清晰的单人正面/半身照，720p 分辨率最佳
 
 ### 第四步：使用导演台节点

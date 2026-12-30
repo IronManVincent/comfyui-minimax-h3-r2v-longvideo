@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>长视频导演台 v2.16.0 · 节点拆分与画布治理</title>
+  <style>
+    :root { color-scheme: dark; --bg:#0f1218; --panel:#171c26; --panel2:#1e2532; --line:rgba(255,255,255,.09); --text:#eef2f8; --muted:#9aa7ba; --accent:#fbbf24; --accent2:#7dd3fc; }
+    * { box-sizing: border-box; }
+    body { margin:0; background: radial-gradient(circle at 15% 8%, rgba(251,191,36,.10), transparent 30rem), radial-gradient(circle at 85% 5%, rgba(125,211,252,.10), transparent 28rem), var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; line-height:1.65; }
+    a { color:var(--accent2); text-decoration:none; } a:hover { text-decoration:underline; }
+    code { background:rgba(255,255,255,.07); padding:2px 6px; border-radius:6px; font-size:.92em; }
+    .wrap { width:min(1120px, calc(100% - 32px)); margin:0 auto; padding:36px 0 60px; }
+    header { display:flex; flex-wrap:wrap; align-items:end; justify-content:space-between; gap:16px; margin-bottom:22px; }
+    h1 { margin:0; font-size:clamp(26px,4vw,40px); letter-spacing:-.02em; }
+    .subtitle { margin:8px 0 0; color:var(--muted); max-width:780px; font-size:15px; }
+    .badge { display:inline-flex; align-items:center; gap:8px; padding:7px 12px; border-radius:999px; border:1px solid rgba(251,191,36,.35); background:rgba(251,191,36,.1); color:var(--accent); font-size:13px; white-space:nowrap; }
+    .card { background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.015)), var(--panel); border:1px solid var(--line); border-radius:18px; padding:18px; box-shadow:0 16px 48px rgba(0,0,0,.28); }
+    .card h2 { margin:0 0 12px; font-size:18px; }
+    .card p { margin:0 0 12px; color:var(--muted); font-size:14px; }
+    .full { margin-top:22px; }
+    img.shot { display:block; width:100%; height:auto; border-radius:12px; border:1px solid var(--line); }
+    .caption { color:var(--muted); font-size:13px; margin:10px 0 0; }
+    table { width:100%; border-collapse:collapse; font-size:14px; margin-top:12px; }
+    th, td { padding:10px 12px; text-align:left; border-bottom:1px solid var(--line); vertical-align:top; }
+    th { color:var(--muted); font-weight:600; background:rgba(255,255,255,.025); }
+    td:first-child { font-weight:600; }
+    .grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:22px; align-items:start; }
+    .links { display:flex; flex-wrap:wrap; gap:12px; margin-top:18px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; padding:10px 16px; border-radius:10px; border:1px solid var(--line); background:var(--panel2); color:var(--text); font-size:14px; }
+    .btn.primary { border-color:rgba(251,191,36,.45); background:rgba(251,191,36,.12); color:var(--accent); }
+    footer { margin-top:28px; color:var(--muted); font-size:13px; }
+    @media(max-width:820px){ .grid{grid-template-columns:1fr;} .wrap{padding-top:24px;} th,td{padding:9px 8px;} }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>长视频导演台 v2.16.0 · 画布与节点治理</h1>
+        <p class="subtitle">全局提示词与分镜头列表拆成独立节点，修复重复输入槽红标与 <code>output_megapixels</code> 连线槽位；画布按 6 个功能分区分组重排，默认参考图统一为 <code>奶猫桃桃.png</code>。本版不改变生成算法与已有能力。</p>
+      </div>
+      <span class="badge">52 节点 · 72 连线 · 6 分组</span>
+    </header>
+
+    <section class="card">
+      <h2>v2.16.0 画布总览（ComfyUI 本地加载）</h2>
+      <img class="shot" src="../assets/examples/longvideo_v216_canvas.jpg" alt="长视频导演台 v2.16.0 画布分组总览">
+      <p class="caption">本地 ComfyUI 加载 <code>minimax_h3_r2v_longvideo_v2.16.0.json</code> 后以「适应视图」截取；6 个功能分区按颜色聚合成上下两排，用户参数节点外露、内部实现收进子图。</p>
+    </section>
+
+    <div class="grid">
+      <section class="card">
+        <h2>本版改了什么</h2>
+        <table>
+          <thead><tr><th>项目</th><th>变更</th></tr></thead>
+          <tbody>
+            <tr><td>提示词拆分</td><td>新增 <code>MiniMaxH3GlobalPrompt</code> 独立全局提示词节点，修改全局风格无需打开导演台内部</td></tr>
+            <tr><td>分镜列表拆分</td><td>新增 <code>MiniMaxH3ShotList</code> 独立分镜列表节点，动态增删分镜与导演台采样解耦</td></tr>
+            <tr><td>红标修复</td><td>清理导演台节点重复输入槽，解决打开时节点标红/输入槽冲突</td></tr>
+            <tr><td>连线修复</td><td><code>link 767</code> 目标槽位由错误的 24 改为 15，并回写 <code>output_megapixels</code> 输入 link 字段</td></tr>
+            <tr><td>默认参考图</td><td><code>LoadImage #7</code> 默认值改为 <code>奶猫桃桃.png</code>（768×1344）</td></tr>
+            <tr><td>画布布局</td><td>按模型加载 / 参考图与提示词 / 分镜与导演台 / 编码解码 / 高清与修复 / 输出归档 6 区分组重排</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="card">
+        <h2>校验与兼容性</h2>
+        <table>
+          <thead><tr><th>检查</th><th>结果</th></tr></thead>
+          <tbody>
+            <tr><td>UI 加载</td><td>ComfyUI 本地页面加载 v2.16.0，无缺失节点弹窗，默认参考图显示奶猫桃桃</td></tr>
+            <tr><td>结构校验</td><td><code>validate_workflow.py</code> 检查 v2.14 / v2.15 / v2.16：链接一致性 FAIL = 0</td></tr>
+            <tr><td>旧式序列化</td><td>15 项 WARN 为旧版节点 widgets 槽位差异，ComfyUI 加载时自动迁移，不影响运行</td></tr>
+            <tr><td>同步修复</td><td>v2.14.0 / v2.15.0 / v2.16.0 三份工作流均修复 <code>link 767</code> 槽位</td></tr>
+            <tr><td>能力延续</td><td>保留 v2.15 <code>deflicker</code> 背景低频闪烁抑制、v2.14 按钮修复与 v2.13 远景小脸自动修复</td></tr>
+          </tbody>
+        </table>
+        <p class="caption">本版为工作流结构与画布布局迭代，未重跑视频生成；生成质量以 v2.15.0 实测为准。</p>
+      </section>
+    </div>
+
+    <div class="links">
+      <a class="btn primary" href="minimax-longvideo.md">长视频导演台详细文档</a>
+      <a class="btn" href="../workflows/minimax_h3_r2v_longvideo_v2.16.0.json">下载 v2.16.0 工作流</a>
+      <a class="btn" href="longvideo-v215-preview.html">v2.15.0 背景闪烁修复演示</a>
+      <a class="btn" href="../README.md">返回项目主页</a>
+    </div>
+    <footer>在线预览页 · 长视频导演台 v2.16.0 · 本地 ComfyUI 加载验证</footer>
+  </div>
+</body>
+</html>

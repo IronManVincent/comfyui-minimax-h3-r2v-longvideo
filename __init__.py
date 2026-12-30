@@ -10,7 +10,7 @@ import importlib.util
 WEB_DIRECTORY = "./web"
 
 # 动态导入nodes子模块
-_NODE_MODULES = ["director", "utils", "wallpaper_tone", "face_tier_gate"]
+_NODE_MODULES = ["director", "utils", "wallpaper_tone", "face_tier_gate", "action_plan"]
 for mod_name in _NODE_MODULES:
     try:
         importlib.import_module(f".nodes.{mod_name}", __name__)
@@ -46,6 +46,15 @@ try:
     print(f"[MiniMaxH3-LongVideo] 已加载人脸质检/自动分档节点: {list(_g_mappings.keys())}")
 except Exception as e:
     print(f"[MiniMaxH3-LongVideo] 加载人脸质检/自动分档节点失败: {e}")
+
+try:
+    from .nodes.action_plan import NODE_CLASS_MAPPINGS as _a_mappings
+    from .nodes.action_plan import NODE_DISPLAY_NAME_MAPPINGS as _a_display
+    NODE_CLASS_MAPPINGS.update(_a_mappings)
+    NODE_DISPLAY_NAME_MAPPINGS.update(_a_display)
+    print(f"[MiniMaxH3-LongVideo] 已加载动作迁移计划节点: {list(_a_mappings.keys())}")
+except Exception as e:
+    print(f"[MiniMaxH3-LongVideo] 加载动作迁移计划节点失败: {e}")
 
 # 加载内置人像后期节点包（custom_nodes/ComfyUI-PhotoEnhancePost）
 _PHOTO_ENHANCE_DIR = os.path.join(os.path.dirname(__file__), "custom_nodes", "ComfyUI-PhotoEnhancePost")
