@@ -220,7 +220,8 @@ git clone https://github.com/pythongosssss/ComfyUI-Custom-Scripts.git
 ### 第三步：加载参考图
 
 1. 找到 **LoadImage** 节点
-2. 点击上传按钮，选择一张人物参考图；当前开发版 v2.16.0 与动作迁移 v1.20 已统一默认参考图为 `ComfyUI/input/奶猫桃桃.png`
+2. 点击上传按钮，选择一张人物参考图
+   > 当前开发版 v2.16.0 与动作迁移 v1.20 已统一默认参考图为 `ComfyUI/input/奶猫桃桃.png`
 3. 参考图建议：清晰的单人正面/半身照，720p 分辨率最佳
 
 ### 第四步：使用导演台节点

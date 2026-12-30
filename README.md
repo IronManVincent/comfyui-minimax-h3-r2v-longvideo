@@ -299,3 +299,5 @@ git clone https://github.com/IronManVincent/comfyui-minimax-h3-r2v-longvideo.git
 
 ## 📄 License
 
+MIT License — 详见 [LICENSE](LICENSE) 文件。
+
