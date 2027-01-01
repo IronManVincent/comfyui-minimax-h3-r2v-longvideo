@@ -15,11 +15,14 @@
 
 | 版本 | 文件 | 状态 | 说明 |
 |------|------|------|------|
-| v1.20 基片动作迁移 | `../minimax_h3_r2v_action_transfer_base_v1.20.json` | 当前主推 | 只出 24fps 基片，自动深度白模、人脸分档；参考图使用前在 `LoadImage` 节点自选 |
-| v1.20 基片超分插帧 | `../minimax_h3_r2v_action_transfer_post_v1.20.json` | 当前主推 | 基片原路径直读不复制，SeedVR2 + RIFE ×5 动态分段，60fps 成片；保留原声 |
-| v1.20 全链路动作迁移 | `../minimax_h3_r2v_action_transfer_full_v1.20.json` | 当前主推 | 基片段 + 后期段合并，一步跑通与子工作流验收结果汇总 |
-| v1.19 | `../minimax_h3_r2v_action_transfer_v1.19.json` | 上一验收版 | 直出动作迁移主链：末帧补齐到 17n+5 与固定后期循环；v1.20 拆分前的单链完整版 |
-| v1.16 | `../minimax_h3_r2v_action_transfer_v1.16.json` | 上一正式稳定版 | 新增 `SW_FACE_FIX` 人脸质检 / 自动分档总开关（默认关）；39 帧小样自动选平衡档 / 1MP 档 |
+| v1.21 基片动作迁移 | `../minimax_h3_r2v_action_transfer_base_v1.21.json` | 当前主推 | 只出 24fps 基片；新增 `SW_COLOR_REF` 参考帧类型开关（深度白模 / 原色参考帧）；参考图使用前在 `LoadImage` 节点自选 |
+| v1.21 基片超分插帧 | `../minimax_h3_r2v_action_transfer_post_v1.21.json` | 当前主推 | 基片原路径直读不复制，SeedVR2 + RIFE ×5 动态分段，60fps 成片；随三件套同步版本号，无功能改动 |
+| v1.21 全链路动作迁移 | `../minimax_h3_r2v_action_transfer_full_v1.21.json` | 当前主推 | 基片段 + 后期段合并，含 `SW_COLOR_REF` 开关；一步跑通与子工作流验收结果汇总 |
+| v1.20 基片动作迁移 | `../minimax_h3_r2v_action_transfer_base_v1.20.json` | 上一稳定版 | 只出 24fps 基片，自动深度白模、人脸分档；v1.21 回退版 |
+| v1.20 基片超分插帧 | `../minimax_h3_r2v_action_transfer_post_v1.20.json` | 上一稳定版 | 基片原路径直读不复制，SeedVR2 + RIFE ×5 动态分段，60fps 成片；保留原声 |
+| v1.20 全链路动作迁移 | `../minimax_h3_r2v_action_transfer_full_v1.20.json` | 上一稳定版 | 基片段 + 后期段合并，一步跑通与子工作流验收结果汇总 |
+| v1.19 | `../minimax_h3_r2v_action_transfer_v1.19.json` | 回退分支 | 直出动作迁移主链：末帧补齐到 17n+5 与固定后期循环；v1.20 拆分前的单链完整版 |
+| v1.16 | `../minimax_h3_r2v_action_transfer_v1.16.json` | 回退分支 | 新增 `SW_FACE_FIX` 人脸质检 / 自动分档总开关（默认关）；39 帧小样自动选平衡档 / 1MP 档 |
 | v1.13 | `minimax_h3_r2v_action_transfer_v1.13.json` | 已归档（2026-12-28） | 原始视频自动生成深度白模 → 人物动作迁移，2× 超分 + 60fps 补帧 |
 | v1.11 | `minimax_h3_r2v_action_transfer_v1.11.json` | 已归档（2026-12-28） | 手工深度白模输入的动作迁移基线，2× 超分 + 60fps 补帧 |
 

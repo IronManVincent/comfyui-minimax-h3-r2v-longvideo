@@ -4,6 +4,45 @@
 
 ---
 
+## [动作迁移 · 参考帧类型开关 v1.21] - 2027-01-01
+
+### 版本定位
+
+在 v1.20 三工作流基础上做最小功能升级，新增 `SW_COLOR_REF` 参考帧类型开关；同时补充一个 12s 厚漆生长参考案例（v1.54），用于说明 `SW_COLOR_REF=true` 的原色参考帧路线。
+
+对应工作流：
+
+- `workflows/minimax_h3_r2v_action_transfer_base_v1.21.json`（63 节点 / 111 连线，v1.20 为 61 节点 / 108 连线）
+- `workflows/minimax_h3_r2v_action_transfer_post_v1.21.json`（52 节点 / 69 连线，无功能改动）
+- `workflows/minimax_h3_r2v_action_transfer_full_v1.21.json`（110 节点 / 178 连线，v1.20 为 108 节点 / 175 连线）
+
+### 核心变化
+
+- **`SW_COLOR_REF` 开关**：基片 / 全链路新增 `PrimitiveBoolean #2401`（默认 `false`）与 `ComfySwitchNode #2402`；`false` 走 `on_false ← 302:0` DA3 深度白模（保持 v1.20 行为），`true` 走 `on_true ← 300:0` 原色参考视频帧。
+- **节点 303 输入切换**：参考帧降采样输入由固定 `302:0` 改为 `2402:0`，其余缩放参数保持 `lanczos / 0.22MP / 16`。
+- **三件套同步**：post v1.21 仅同步版本号与节点说明，无功能改动；base / full 新增节点与 4 条连线（2401–2404），`last_node_id` / `last_link_id` 同步更新。
+- **参考图脱敏**：`LoadImage #3` 默认参考图设为空，使用前选择自己的 768×1344 竖版人像图；Markdown Note 与标题移除本地素材名。
+- **厚漆生长参考案例（v1.54）**：12s 竖版厚漆生长成片（参考视频 720×1280 / 24fps / 288 帧 / 12.0s；基片 544×960 / 294 帧 / 12.25s；最终 1088×1920 / 60fps / 723 帧 / 12.042s）；`SW_COLOR_REF=true`、`SW_AUD=false`、`SW_FACE_FIX=false`；提示词全文、参数与复现步骤写入 `docs/action-transfer.md` 与 `docs/examples.md`（提示词已脱敏为通用角色指代）。
+- **文档与预览**：新增 `docs/action-transfer-v1.54-preview.html`；README 动作迁移卡片、在线预览入口、工作流表与版本说明同步到 v1.21；v1.20 文档与回归数据保留。
+
+### 实测（RTX 5060 8GB / 16GB 内存）
+
+| 测试 | 输入 / 参数 | 耗时 | 输出 | 结果 |
+|---|---|---:|---|---|
+| 三套结构校验 | `tools/validate_workflow.py` | — | base / post / full v1.21 | 0 项问题 |
+| 开关冒烟（`SW_COLOR_REF=true`） | 1.0s 时长 / 39 帧 / seed 2027010121 / 短提示词 | 209s | 544×960 / 24fps / 1.63s / H.264 + AAC | 成功；验证 `on_true ← 300:0` 原色参考帧通路 |
+| 开关冒烟（`SW_COLOR_REF=false`） | 同上 | 209s | 544×960 / 24fps / 1.625s / 39 帧 | 成功；验证 `on_false ← 302:0` DA3 深度白模通路，与 v1.20 行为一致 |
+
+### 注意事项
+
+- v1.21 只新增参考帧来源开关，未改动模型、LoRA、采样步数、默认分辨率或后期链路；`SW_COLOR_REF=false` 与 v1.20 行为一致。
+- 本次未重跑 12s 基片 H3 全流程；v1.54 案例复用已验收成片与后期输出，v1.21 通过结构校验与短片段开关冒烟验证执行通路。
+- 公开文档不包含参考原图 / 原始动作视频与本地绝对路径；厚漆生长提示词已脱敏为「参考图中的成年东亚少女」。
+- 版本归档：根目录保留 v1.21 三件套（当前主推）与 v1.20 三件套（上一稳定版）；v1.19 / v1.16 保留为回退分支，更早版本在 `workflows/archive/`。
+- 发布素材：`docs/action-transfer-v1.54-preview.html`、`assets/examples/action_transfer_v154_final.mp4`、`_poster.jpg`、`_frames_wide.jpg`。
+
+---
+
 ## [动作迁移 · 三工作流拆分 v1.20] - 2026-12-30
 
 ### 版本定位

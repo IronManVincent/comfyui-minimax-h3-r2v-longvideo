@@ -1,13 +1,13 @@
 ﻿# 🎬 ComfyUI MiniMax-H3 影像工作流
 
-六条互不依赖的 ComfyUI 工作流，覆盖**长视频生成**、**动作迁移**、**人物资产四视图**、**人物参考图（锁五官换装换景）**、**人像后期**与**横版 4K 壁纸生成**。每个工作流独立演进版本，按需取用；动作迁移自 v1.20 起拆为「基片动作迁移 / 基片超分插帧 / 全链路」三套子工作流，作为一套整体发版。
+六条互不依赖的 ComfyUI 工作流，覆盖**长视频生成**、**动作迁移**、**人物资产四视图**、**人物参考图（锁五官换装换景）**、**人像后期**与**横版 4K 壁纸生成**。每个工作流独立演进版本，按需取用；动作迁移自 v1.20 起拆为「基片动作迁移 / 基片超分插帧 / 全链路」三套子工作流，作为一套整体发版；v1.21 新增 `SW_COLOR_REF` 参考帧类型开关（深度白模 / 原色参考帧）。
 
 > **仓库命名说明**：仓库名 `comfyui-minimax-h3-r2v-longvideo` 沿用了最初的 MiniMax-H3 长视频导演台名称；当前仓库已扩展为六条互不依赖的影像工作流统一代码仓（长视频导演台 / 动作迁移 / 人物资产四视图 / 人物参考图 / 人像后期 / 4K 壁纸），各工作流独立版本、独立文档、按需取用。
 
 ![License](https://img.shields.io/badge/License-MIT-green)
 ![Platform](https://img.shields.io/badge/Platform-ComfyUI-blue)
 ![LongVideo](https://img.shields.io/badge/LongVideo-v2.16.0-orange)
-![ActionTransfer](https://img.shields.io/badge/Action%20Transfer-v1.20-purple)
+![ActionTransfer](https://img.shields.io/badge/Action%20Transfer-v1.21-purple)
 ![CharacterAsset](https://img.shields.io/badge/Character%20Asset-v0.3-pink)
 ![CharacterRef](https://img.shields.io/badge/Character%20Ref%20Identity%20Swap-v1.0-ff69b4)
 ![Portrait](https://img.shields.io/badge/Portrait%20Photo%20Enhance-v0.12-brightgreen)
@@ -36,15 +36,15 @@
 </tr>
 <tr>
 <td width="58%" valign="middle">
-  <a href="docs/action-transfer-v1.20-preview.html"><img src="assets/examples/action_transfer_v120_frames_wide.jpg" alt="动作迁移 v1.20 基片 / 超分插帧 / 全链路三工作流回归成片联系表" width="100%"></a>
+  <a href="docs/action-transfer-v1.54-preview.html"><img src="assets/examples/action_transfer_v154_frames_wide.jpg" alt="动作迁移 v1.21 厚漆生长 12s 参考案例成片联系表" width="100%"></a>
 </td>
 <td width="42%" valign="middle">
-  <h3>💃 动作迁移 <code>v1.20</code>（三件套）</h3>
+  <h3>💃 动作迁移 <code>v1.21</code>（三件套）</h3>
   <p><b>先把动作做对，再把画质拉满</b>：基片动作迁移只管生成 24fps 基片，基片超分插帧只管 SeedVR2 超分 + RIFE 60fps，全链路是两者合并版。</p>
-  <p>• 两步走：先抽基片验收手部 / 表情 / 镜头，再只对选中基片超分插帧<br>
-  • 后期原路径直读不复制，按帧数动态分段，末段自动收窄<br>
-  • 311 帧基片回归 1473s，SSIM 0.9874</p>
-  <p><a href="https://ironmanvincent.github.io/comfyui-minimax-h3-r2v-longvideo/docs/action-transfer-v1.20-preview.html">▶ 在线预览</a> · <a href="docs/action-transfer.md">📖 详细文档</a> · <a href="workflows/minimax_h3_r2v_action_transfer_base_v1.20.json">⬇ 基片</a> / <a href="workflows/minimax_h3_r2v_action_transfer_post_v1.20.json">后期</a> / <a href="workflows/minimax_h3_r2v_action_transfer_full_v1.20.json">全链路</a></p>
+  <p>• 新增 <code>SW_COLOR_REF</code>：深度白模 / 原色参考帧一键切换，支持厚漆生长等材质特效迁移<br>
+  • 两步走：先抽基片验收手部 / 表情 / 镜头，再只对选中基片超分插帧；原路径直读、动态分段<br>
+  • 附 12s 厚漆生长参考案例（v1.54）完整提示词与参数；311 帧回归 1473s，SSIM 0.9874</p>
+  <p><a href="https://ironmanvincent.github.io/comfyui-minimax-h3-r2v-longvideo/docs/action-transfer-v1.54-preview.html">▶ 在线预览</a> · <a href="docs/action-transfer.md">📖 详细文档</a> · <a href="workflows/minimax_h3_r2v_action_transfer_base_v1.21.json">⬇ 基片</a> / <a href="workflows/minimax_h3_r2v_action_transfer_post_v1.21.json">后期</a> / <a href="workflows/minimax_h3_r2v_action_transfer_full_v1.21.json">全链路</a></p>
 </td>
 </tr>
 <tr>
@@ -110,7 +110,7 @@
 | 工作流 | 当前版本 | 在线预览 / 演示 | 详细文档 |
 |---|---|---|---|
 | 长视频导演台 | v2.16.0 | [v2.16 画布与节点拆分](https://ironmanvincent.github.io/comfyui-minimax-h3-r2v-longvideo/docs/longvideo-v216-preview.html) · [v2.15 背景闪烁修复演示](https://ironmanvincent.github.io/comfyui-minimax-h3-r2v-longvideo/docs/longvideo-v215-preview.html) · [v2.13 远景修复演示（归档）](https://ironmanvincent.github.io/comfyui-minimax-h3-r2v-longvideo/docs/longvideo-v213-preview.html) | [minimax-longvideo.md](docs/minimax-longvideo.md) |
-| 动作迁移 | v1.20（三件套） | [v1.20 三工作流拆分与后期回归成片](https://ironmanvincent.github.io/comfyui-minimax-h3-r2v-longvideo/docs/action-transfer-v1.20-preview.html) · [v1.16 远景小脸修复（回退版）](https://ironmanvincent.github.io/comfyui-minimax-h3-r2v-longvideo/docs/action-transfer-v116-far-preview.html) · [v1.13 深度白模同步播放（归档）](https://ironmanvincent.github.io/comfyui-minimax-h3-r2v-longvideo/docs/action-transfer-preview.html) | [action-transfer.md](docs/action-transfer.md) |
+| 动作迁移 | v1.21（三件套） | [v1.54 厚漆生长 12s 参考案例](https://ironmanvincent.github.io/comfyui-minimax-h3-r2v-longvideo/docs/action-transfer-v1.54-preview.html) · [v1.20 三工作流回归](https://ironmanvincent.github.io/comfyui-minimax-h3-r2v-longvideo/docs/action-transfer-v1.20-preview.html) · [v1.16 远景小脸修复（回退版）](https://ironmanvincent.github.io/comfyui-minimax-h3-r2v-longvideo/docs/action-transfer-v116-far-preview.html) · [v1.13 深度白模同步播放（归档）](https://ironmanvincent.github.io/comfyui-minimax-h3-r2v-longvideo/docs/action-transfer-preview.html) | [action-transfer.md](docs/action-transfer.md) |
 | 人物资产四视图 | v0.3 | [v0.3 原理、工作流设计与实测演示](https://ironmanvincent.github.io/comfyui-minimax-h3-r2v-longvideo/docs/character-asset-v03-preview.html) | [character-asset-sheet.md](docs/character-asset-sheet.md) |
 | 人物参考图 · 锁五官换装换景 | v1.0 | [v1.0 双方案演示](https://ironmanvincent.github.io/comfyui-minimax-h3-r2v-longvideo/docs/character-ref-identity-swap-v10-preview.html) | [character-ref-identity-swap.md](docs/character-ref-identity-swap.md) |
 | 人像后期 | v0.12 | [查看明暗对比、1:1 细节与实测](docs/portrait-photo-enhance.md) | [portrait-photo-enhance.md](docs/portrait-photo-enhance.md) |
@@ -121,7 +121,7 @@
 | 工作流 | 当前主推 | 上一稳定 / 回退 | 已归档版本 |
 |---|---|---|---|
 | 长视频导演台 | [v2.16.0](workflows/minimax_h3_r2v_longvideo_v2.16.0.json) | [v2.15.0](workflows/minimax_h3_r2v_longvideo_v2.15.0.json) | [v2.14.0](workflows/archive/minimax_h3_r2v_longvideo_v2.14.0.json) · [v2.13.0](workflows/archive/minimax_h3_r2v_longvideo_v2.13.0.json) · [v2.11.0](workflows/archive/minimax_h3_r2v_longvideo_v2.11.0.json) · [v2.0.0](workflows/archive/minimax_h3_r2v_longvideo_v2.0.0.json) |
-| 动作迁移 | [基片 v1.20](workflows/minimax_h3_r2v_action_transfer_base_v1.20.json) · [基片超分插帧 v1.20](workflows/minimax_h3_r2v_action_transfer_post_v1.20.json) · [全链路 v1.20](workflows/minimax_h3_r2v_action_transfer_full_v1.20.json) | [v1.19](workflows/minimax_h3_r2v_action_transfer_v1.19.json) · [v1.16](workflows/minimax_h3_r2v_action_transfer_v1.16.json) | [v1.18](workflows/archive/minimax_h3_r2v_action_transfer_v1.18.json) · [v1.17](workflows/archive/minimax_h3_r2v_action_transfer_v1.17.json) · [v1.13](workflows/archive/minimax_h3_r2v_action_transfer_v1.13.json) · [v1.11](workflows/archive/minimax_h3_r2v_action_transfer_v1.11.json) |
+| 动作迁移 | [基片 v1.21](workflows/minimax_h3_r2v_action_transfer_base_v1.21.json) · [基片超分插帧 v1.21](workflows/minimax_h3_r2v_action_transfer_post_v1.21.json) · [全链路 v1.21](workflows/minimax_h3_r2v_action_transfer_full_v1.21.json) | [基片 v1.20](workflows/minimax_h3_r2v_action_transfer_base_v1.20.json) · [post v1.20](workflows/minimax_h3_r2v_action_transfer_post_v1.20.json) · [full v1.20](workflows/minimax_h3_r2v_action_transfer_full_v1.20.json) | [v1.18](workflows/archive/minimax_h3_r2v_action_transfer_v1.18.json) · [v1.17](workflows/archive/minimax_h3_r2v_action_transfer_v1.17.json) · [v1.13](workflows/archive/minimax_h3_r2v_action_transfer_v1.13.json) · [v1.11](workflows/archive/minimax_h3_r2v_action_transfer_v1.11.json) |
 | 人物资产四视图 | [v0.3](workflows/qwen_character_asset_sheet_v0.3.json) | — | — |
 | 人物参考图（锁五官换装换景） | [v1.0](workflows/qwen_character_ref_identity_swap_v1.0.json) | — | — |
 | 人像后期 | [v0.12](workflows/portrait_photo_enhance_v0.12.json) | — | — |
@@ -153,7 +153,7 @@ git clone https://github.com/IronManVincent/comfyui-minimax-h3-r2v-longvideo.git
 | 文档 | 内容 |
 |---|---|
 | [长视频导演台详细文档](docs/minimax-longvideo.md) | 功能特点、速度与硬件、安装依赖、模型清单、导演台界面、架构、参数、FAQ |
-| [动作迁移详细文档](docs/action-transfer.md) | v1.20 三工作流拆分（基片 / 基片超分插帧 / 全链路）、动态分段、原路径直读、开关与参数、实测性能质量与限制 |
+| [动作迁移详细文档](docs/action-transfer.md) | v1.21 `SW_COLOR_REF` 参考帧类型开关、三工作流拆分、厚漆生长 12s 参考案例（v1.54）、动态分段、原路径直读、开关与参数、实测性能质量与限制 |
 | [人物资产四视图详细文档](docs/character-asset-sheet.md) | 定位场景、工作原理、5 分组 / 19 节点职责、双 SwitchNode 开关真值、关键参数、实测性能与质量、成果展示、安装与限制 |
 | [人物参考图详细文档](docs/character-ref-identity-swap.md) | 定位场景、锁五官原理、4 分组 / 15 节点职责、双路数据流、参数与提示词结构、实测性能与质量、安装与限制 |
 | [人像后期详细文档](docs/portrait-photo-enhance.md) | 处理链路、明暗效果对比、1:1 细节、实测指标、安装使用、调参速查、性能 |
@@ -168,7 +168,7 @@ git clone https://github.com/IronManVincent/comfyui-minimax-h3-r2v-longvideo.git
 | 工作流 | 当前版本 | 本次重点 |
 |---|---|---|
 | 长视频导演台 | **v2.16.0** | 全局提示词 / 分镜列表拆为独立节点，修复重复输入槽红标与 `output_megapixels` 槽位，6 分组画布重排；生成能力延续 v2.15 `deflicker` 与 v2.13 远景小脸修复 |
-| 动作迁移 | **v1.20** | **基片 / 超分插帧 / 全链路三工作流拆分**：先抽 24fps 基片确认动作与镜头，再只对选中基片做 SeedVR2 ×2 + RIFE ×5；后期原路径直读不复制，动态分段；后期子工作流以 311 帧基片完整回归 1473s、SSIM 0.9874、原声相关 0.9979 |
+| 动作迁移 | **v1.21** | **新增 `SW_COLOR_REF` 参考帧类型开关**：`false` 保持 DA3 深度白模，`true` 使用原色参考视频帧，支持厚漆 / 颜料 / 材质生长类参考迁移；补充 12s 厚漆生长案例（v1.54）完整提示词与参数。三工作流拆分与后期回归数据沿用 v1.20：311 帧基片 1473s、SSIM 0.9874、原声相关 0.9979 |
 | 人物资产四视图 | **v0.3** | **文生 / 参考图二合一**：19 节点 / 5 分组、单开关双 SwitchNode、2K 原生 → 4K 超分；实测 103.3–317.0s；新参考图升级为港风红唇 + 绿缎面会客厅；文档补全原理、工作流设计与完整实测 |
 | 人物参考图 · 锁五官换装换景 | **v1.0** | 只锁五官、不锁造型；15 节点 / 4 分组，A/B 同 seed 双路并行输出 768×1344；RTX 5060 8GB 双路 88.4–113.0s；详细文档、在线预览与原始图对比素材齐全 |
 | 人像后期 | **v0.12** | 参考图亮度自适应、亮图高光保护、氛围感水光妆、全图 4K 真实细节 |
@@ -257,7 +257,22 @@ git clone https://github.com/IronManVincent/comfyui-minimax-h3-r2v-longvideo.git
 
 ---
 
-### 动作迁移 v1.20 · 基片 / 超分插帧 / 全链路三工作流拆分
+### 动作迁移 v1.21 · 参考帧类型开关与厚漆生长参考案例
+
+在 v1.20 三工作流基础上做最小功能升级：
+
+- **新增 `SW_COLOR_REF` 开关**（基片 / 全链路，节点 2401 `PrimitiveBoolean` + 2402 `ComfySwitchNode`）：`false`（默认）= DA3 深度白模，保持 v1.20 行为；`true` = 直接使用原色参考视频帧，保留原片色彩与材质层次。
+- **节点连线**：节点 303 参考帧输入由固定 `302:0` 改为 `2402:0`；`on_false ← 302:0`、`on_true ← 300:0`；未选中分支由 `ComfySwitchNode` 惰性跳过。
+- **三件套同步**：`base v1.21`（63 节点 / 111 连线）· `post v1.21`（52 节点 / 69 连线，无功能改动）· `full v1.21`（110 节点 / 178 连线）。
+- **参考案例**：12s 厚漆生长（v1.54）演示 `SW_COLOR_REF=true`：参考视频提供镜头与动作节拍，头肩身份图锁角色，厚涂颜料自下而上构建人物与服饰；成片 1088×1920 / 60fps / 723 帧 / 12.042s。
+- **完整提示词 / 参数 / 素材**：[docs/action-transfer.md](docs/action-transfer.md) 与 [docs/examples.md](docs/examples.md) 已收录脱敏提示词全文与复现步骤。
+- **校验**：三套 v1.21 通过 `tools/validate_workflow.py`（0 项问题）；短片段开关冒烟验证 `SW_COLOR_REF=true` 与 `false` 两条通路（各 209s，544×960 / 24fps / 39 帧 / 1.63s）。
+- **在线预览**：[v1.54 厚漆生长 12s 参考案例](https://ironmanvincent.github.io/comfyui-minimax-h3-r2v-longvideo/docs/action-transfer-v1.54-preview.html)。
+- **工作流文件**：[base v1.21](workflows/minimax_h3_r2v_action_transfer_base_v1.21.json) · [post v1.21](workflows/minimax_h3_r2v_action_transfer_post_v1.21.json) · [full v1.21](workflows/minimax_h3_r2v_action_transfer_full_v1.21.json)。
+
+---
+
+### 动作迁移 v1.20 · 基片 / 超分插帧 / 全链路三工作流拆分（上一稳定版，原文保留）
 
 将原来「动作迁移 + 超分插帧」一条长链拆成三套独立工作流：**基片动作迁移**只负责出低分辨率基片；**基片超分插帧**只读取基片路径做 SeedVR2 超分与 RIFE 60fps；**全链路**是两者合并版。日常每次动作迁移分两步执行，先在基片上抽卡确认手部动作、表情与镜头，再把选中的基片交给后期，避免废片占用超分插帧耗时。
 

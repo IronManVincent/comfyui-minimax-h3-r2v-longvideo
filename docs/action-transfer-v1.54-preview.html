@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>动作迁移 v1.21 · 厚漆生长 12s 参考案例（v1.54）</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0f1218;
+      --panel: #171c26;
+      --panel-2: #1e2532;
+      --line: rgba(255, 255, 255, 0.09);
+      --text: #eef2f8;
+      --muted: #9aa7ba;
+      --accent: #7dd3fc;
+      --accent-2: #f5d7a1;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(245, 215, 161, 0.13), transparent 32rem),
+        radial-gradient(circle at 88% 12%, rgba(196, 181, 253, 0.1), transparent 30rem),
+        var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.65;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code { background: rgba(255,255,255,0.07); padding: 2px 6px; border-radius: 6px; font-size: 0.92em; }
+    .wrap { width: min(1120px, calc(100% - 32px)); margin: 0 auto; padding: 36px 0 60px; }
+    header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
+    h1 { margin: 0; font-size: clamp(26px, 4vw, 40px); letter-spacing: -0.02em; }
+    .subtitle { margin: 8px 0 0; color: var(--muted); font-size: 15px; max-width: 780px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 999px;
+      border: 1px solid rgba(245, 215, 161, 0.4); background: rgba(245, 215, 161, 0.1); color: var(--accent-2);
+      font-size: 13px; white-space: nowrap;
+    }
+    .grid { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: 22px; align-items: start; }
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.015)), var(--panel);
+      border: 1px solid var(--line); border-radius: 18px; padding: 18px; box-shadow: 0 16px 48px rgba(0,0,0,0.28);
+    }
+    .card h2 { margin: 0 0 12px; font-size: 17px; }
+    .card p { margin: 0 0 12px; color: var(--muted); font-size: 14px; }
+    .video-shell { border-radius: 14px; overflow: hidden; background: #000; border: 1px solid var(--line); }
+    video { display: block; width: 100%; height: auto; max-height: 760px; background: #000; }
+    .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .pill { padding: 5px 10px; border-radius: 999px; background: var(--panel-2); border: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+    img.shot { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 12px; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; background: rgba(255,255,255,0.025); }
+    td:first-child { color: var(--text); font-weight: 600; }
+    .full { margin-top: 22px; }
+    .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; padding: 10px 16px; border-radius: 10px;
+      border: 1px solid var(--line); background: var(--panel-2); color: var(--text); font-size: 14px;
+    }
+    .btn.primary { border-color: rgba(125, 211, 252, 0.45); background: rgba(125, 211, 252, 0.14); color: var(--accent); }
+    footer { margin-top: 28px; color: var(--muted); font-size: 13px; }
+    @media (max-width: 820px) {
+      .grid { grid-template-columns: 1fr; }
+      .wrap { padding-top: 24px; }
+      th, td { padding: 9px 8px; }
+      video { max-height: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>动作迁移 v1.21 · 厚漆生长 12s 参考案例</h1>
+        <p class="subtitle">参考视频只提供镜头与动作节拍，角色身份由头肩参考图锁定；<code>SW_COLOR_REF=true</code> 保留原色参考帧，让厚涂颜料自下而上构建人物与服饰。</p>
+      </div>
+      <span class="badge">RTX 5060 8GB · SeedVR2 ×2 + RIFE ×5</span>
+    </header>
+
+    <div class="grid">
+      <section class="card">
+        <h2>厚漆生长成片（12s / 60fps）</h2>
+        <div class="video-shell">
+          <video controls playsinline preload="metadata" poster="../assets/examples/action_transfer_v154_poster.jpg">
+            <source src="../assets/examples/action_transfer_v154_final.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="meta">
+          <span class="pill">1088×1920</span>
+          <span class="pill">60fps · 723 帧 · 12.042s</span>
+          <span class="pill">H.264 + AAC</span>
+          <span class="pill">浅奶油白无缝空场</span>
+        </div>
+        <p class="caption">成片由 12.25s / 294 帧基片经 SeedVR2 超分与 RIFE 补帧得到；画面自下而上依次构建鞋、袜腿、短裙、上衣、手臂、头脸与双马尾。</p>
+      </section>
+
+      <section class="card">
+        <h2>复现参数</h2>
+        <table>
+          <thead><tr><th>项目</th><th>设置</th></tr></thead>
+          <tbody>
+            <tr><td>工作流</td><td>动作迁移三件套 v1.21：base → post；<code>SW_COLOR_REF=true</code>（v1.54 原始测试用 v1.20 + 脚本改线，v1.21 起为界面开关）</td></tr>
+            <tr><td>身份参考图</td><td>1536×1536 头肩留白竖版人像（仓库不分发原图，使用前在 LoadImage 自选）</td></tr>
+            <tr><td>动作参考视频</td><td>720×1280 / 24fps / 288 帧 / 12.0s；提供镜头、姿态、走位与节拍</td></tr>
+            <tr><td>模型</td><td>MiniMax-H3 Ref2VA pruned int8 + Turbo LoRA（strength 1.0）</td></tr>
+            <tr><td>采样</td><td>8 steps · simple · 544×960 · seed 2027010154</td></tr>
+            <tr><td>开关</td><td><code>SW_REF=true</code> · <code>SW_COLOR_REF=true</code> · <code>SW_AUD=false</code> · <code>SW_FACE_FIX=false</code></td></tr>
+            <tr><td>后期</td><td>SeedVR2 ×2 → 1088×1920；RIFE ×5 → 60fps；保留基片音轨</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+
+    <section class="card full">
+      <h2>成片 1fps 联系表（6×2）</h2>
+      <img class="shot" src="../assets/examples/action_transfer_v154_frames_wide.jpg" alt="动作迁移 v1.54 厚漆生长成片 1fps 联系表">
+      <p class="caption">从地面漆浪到鞋、腿袜、短裙、上衣、手臂、脸部与双马尾完成；厚漆逐段卷起剥落，露出最终材质与角色身份。</p>
+    </section>
+
+    <section class="card full">
+      <h2>这一步改了什么</h2>
+      <table>
+        <thead><tr><th>维度</th><th>v1.20 默认</th><th>v1.21 新增 / 本案例</th></tr></thead>
+        <tbody>
+          <tr><td>参考帧来源</td><td>DA3 自动深度白模</td><td><code>SW_COLOR_REF</code> 新增开关：<code>false</code> 保持白模；<code>true</code> 直接使用原色参考视频帧</td></tr>
+          <tr><td>适用场景</td><td>舞蹈 / 走位 / 表情动作迁移</td><td>厚漆 / 颜料 / 材质生长等需要保留原片色彩与材质层次的参考迁移</td></tr>
+          <tr><td>镜头与动作</td><td>参考视频提供动作骨架</td><td>参考视频同时提供镜头轨迹、景别与节拍；提示词只补充角色、服饰与特效</td></tr>
+          <tr><td>身份锁定</td><td>LoadImage 头肩 / 半身参考图</td><td>头肩留白身份图只锁脸、发型、发饰；身体与服饰由提示词在对应部位生成</td></tr>
+        </tbody>
+      </table>
+      <p class="caption">完整提示词、素材说明与复现步骤见 <a href="action-transfer.md">docs/action-transfer.md</a> 与 <a href="examples.md">docs/examples.md</a>。</p>
+    </section>
+
+    <div class="links">
+      <a class="btn primary" href="action-transfer.md">动作迁移详细文档</a>
+      <a class="btn" href="../workflows/minimax_h3_r2v_action_transfer_base_v1.21.json">下载基片动作迁移 v1.21</a>
+      <a class="btn" href="../workflows/minimax_h3_r2v_action_transfer_post_v1.21.json">下载基片超分插帧 v1.21</a>
+      <a class="btn" href="../workflows/minimax_h3_r2v_action_transfer_full_v1.21.json">下载全链路动作迁移 v1.21</a>
+      <a class="btn" href="../README.md">返回项目主页</a>
+    </div>
+
+    <footer>在线预览页 · 动作迁移 v1.21 / 厚漆生长参考案例 · 测试环境：RTX 5060 8GB</footer>
+  </div>
+</body>
+</html>
