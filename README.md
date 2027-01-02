@@ -11,7 +11,7 @@
 ![CharacterAsset](https://img.shields.io/badge/Character%20Asset-v0.3-pink)
 ![CharacterRef](https://img.shields.io/badge/Character%20Ref%20Identity%20Swap-v1.0-ff69b4)
 ![Portrait](https://img.shields.io/badge/Portrait%20Photo%20Enhance-v0.12-brightgreen)
-![Wallpaper](https://img.shields.io/badge/Wallpaper%204K-v1.3-amber)
+![Wallpaper](https://img.shields.io/badge/Wallpaper%204K-v1.7-amber)
 ![GPU](https://img.shields.io/badge/GPU-RTX%205060%208GB-red)
 
 ---
@@ -88,15 +88,15 @@
 </tr>
 <tr>
 <td width="58%" valign="middle">
-  <a href="docs/qwen-wallpaper-4k.md"><img src="assets/examples/wallpaper_4k/hero.jpg" alt="横版 4K 壁纸 v1.3 通透校正与真人质感" width="100%"></a>
+  <a href="docs/qwen-wallpaper-4k.md"><img src="assets/examples/wallpaper_4k/hero_v1.7.jpg" alt="横版 4K 壁纸 v1.7 Kandinsky ImageSR 2.0 超分与真人质感" width="100%"></a>
 </td>
 <td width="42%" valign="middle">
-  <h3>🖼️ 横版 4K 壁纸 <code>v1.3</code></h3>
-  <p><b>中文提示词 → 3840×2160 壁纸</b>：Qwen-Image 2.1 2K 直出，分位数通透校正，不抠图、无人物蒙版。</p>
-  <p>• 补黑白场 + 中性高光去黄 / 暗部去绿<br>
-  • RealESRGAN 4× + Lanczos 4K<br>
-  • 内置 3 条完整提示词，覆盖海岸 / 城市夜景 / 宠物</p>
-  <p><a href="docs/qwen-wallpaper-4k.md">📖 详细文档</a> · <a href="workflows/qwen_wallpaper_4k_v1.3.json">⬇ 工作流</a></p>
+  <h3>🖼️ 横版 4K 壁纸 <code>v1.7</code></h3>
+  <p><b>中文提示词 → 3840×2160 壁纸</b>：Qwen-Image 2.1 2K 直出，通透校正，Kandinsky ImageSR 2.0 原生 1.5× 单步扩散超分。</p>
+  <p>• 2K→4K 不再 4× 放大再缩小，细节更清楚且肤质自然<br>
+  • 眼神光 / 睫毛 / 发丝 / 毛孔 / 缎面织纹 100% 可辨<br>
+  • 先修底图锁骨与双手，无高 alpha 锐化；全流程 234.4s</p>
+  <p><a href="docs/qwen-wallpaper-4k.md">📖 详细文档</a> · <a href="workflows/qwen_wallpaper_4k_v1.7.json">⬇ 工作流</a></p>
 </td>
 </tr>
 </table>
@@ -114,7 +114,7 @@
 | 人物资产四视图 | v0.3 | [v0.3 原理、工作流设计与实测演示](https://ironmanvincent.github.io/comfyui-minimax-h3-r2v-longvideo/docs/character-asset-v03-preview.html) | [character-asset-sheet.md](docs/character-asset-sheet.md) |
 | 人物参考图 · 锁五官换装换景 | v1.0 | [v1.0 双方案演示](https://ironmanvincent.github.io/comfyui-minimax-h3-r2v-longvideo/docs/character-ref-identity-swap-v10-preview.html) | [character-ref-identity-swap.md](docs/character-ref-identity-swap.md) |
 | 人像后期 | v0.12 | [查看明暗对比、1:1 细节与实测](docs/portrait-photo-enhance.md) | [portrait-photo-enhance.md](docs/portrait-photo-enhance.md) |
-| 横版 4K 壁纸 | v1.3 | [查看通透校正、提示词与成图](docs/qwen-wallpaper-4k.md) | [qwen-wallpaper-4k.md](docs/qwen-wallpaper-4k.md) |
+| 横版 4K 壁纸 | v1.7 | [查看 v1.7 超分链路、提示词与成图](docs/qwen-wallpaper-4k.md) | [qwen-wallpaper-4k.md](docs/qwen-wallpaper-4k.md) |
 
 ### 工作流文件
 
@@ -125,7 +125,7 @@
 | 人物资产四视图 | [v0.3](workflows/qwen_character_asset_sheet_v0.3.json) | — | — |
 | 人物参考图（锁五官换装换景） | [v1.0](workflows/qwen_character_ref_identity_swap_v1.0.json) | — | — |
 | 人像后期 | [v0.12](workflows/portrait_photo_enhance_v0.12.json) | — | — |
-| 横版 4K 壁纸 | [v1.3](workflows/qwen_wallpaper_4k_v1.3.json) | [v1.2](workflows/qwen_wallpaper_4k_v1.2.json) | [v1.1](workflows/archive/qwen_wallpaper_4k_v1.1.json) · [v1.0](workflows/archive/qwen_wallpaper_4k_v1.0.json) |
+| 横版 4K 壁纸 | [v1.7](workflows/qwen_wallpaper_4k_v1.7.json) | [v1.3](workflows/qwen_wallpaper_4k_v1.3.json) | [v1.2](workflows/archive/qwen_wallpaper_4k_v1.2.json) · [v1.1](workflows/archive/qwen_wallpaper_4k_v1.1.json) · [v1.0](workflows/archive/qwen_wallpaper_4k_v1.0.json) |
 
 > **排版约定**：每个工作流独占一行（左图右文），图片保持原始比例并给足宽度；图片、视频、联系表、流程图与对比图优先于大段文字，短句 / 表格呈现，手机端与桌面端都能看清。
 
@@ -157,7 +157,7 @@ git clone https://github.com/IronManVincent/comfyui-minimax-h3-r2v-longvideo.git
 | [人物资产四视图详细文档](docs/character-asset-sheet.md) | 定位场景、工作原理、5 分组 / 19 节点职责、双 SwitchNode 开关真值、关键参数、实测性能与质量、成果展示、安装与限制 |
 | [人物参考图详细文档](docs/character-ref-identity-swap.md) | 定位场景、锁五官原理、4 分组 / 15 节点职责、双路数据流、参数与提示词结构、实测性能与质量、安装与限制 |
 | [人像后期详细文档](docs/portrait-photo-enhance.md) | 处理链路、明暗效果对比、1:1 细节、实测指标、安装使用、调参速查、性能 |
-| [横版 4K 壁纸详细文档](docs/qwen-wallpaper-4k.md) | 通透校正链路、3 条完整提示词、安装使用、调参速查、实测与限制、v1.0/v1.1 归档说明 |
+| [横版 4K 壁纸详细文档](docs/qwen-wallpaper-4k.md) | Kandinsky ImageSR 2.0 原生 1.5× 超分链路、v1.7 完整提示词与 100% 对照、安装使用、调参速查、实测与限制、v1.3 历史文档 |
 | [提示词与示例](docs/examples.md) | 长视频 / 人物参考图等完整提示词、模型配置、测试参数 |
 | [更新日志](CHANGELOG.md) | 历史版本与详细变更记录 |
 
@@ -172,12 +172,40 @@ git clone https://github.com/IronManVincent/comfyui-minimax-h3-r2v-longvideo.git
 | 人物资产四视图 | **v0.3** | **文生 / 参考图二合一**：19 节点 / 5 分组、单开关双 SwitchNode、2K 原生 → 4K 超分；实测 103.3–317.0s；新参考图升级为港风红唇 + 绿缎面会客厅；文档补全原理、工作流设计与完整实测 |
 | 人物参考图 · 锁五官换装换景 | **v1.0** | 只锁五官、不锁造型；15 节点 / 4 分组，A/B 同 seed 双路并行输出 768×1344；RTX 5060 8GB 双路 88.4–113.0s；详细文档、在线预览与原始图对比素材齐全 |
 | 人像后期 | **v0.12** | 参考图亮度自适应、亮图高光保护、氛围感水光妆、全图 4K 真实细节 |
-| 横版 4K 壁纸 | **v1.3** | 新增 `WQ_TransparencyGrade` 通透校正：分位数补黑白场 + 中性高光去黄/暗部去绿，不抠图、无人物蒙版；提示词同步写入通透法与真人感约束 |
+| 横版 4K 壁纸 | **v1.7** | **Kandinsky ImageSR 2.0 原生 1.5× 单步扩散超分**：2K→4K 不再 4× 放大再缩小；新底图重写肩颈均匀受光与双臂自然垂放；全流程 234.4s，拉普拉斯/梯度/高通为 2K Lanczos 基线的 8.03× / 1.48× / 1.72×，100% 肤质自然 |
 
 ---
 
 <details>
 <summary><b>📌 各工作流发版说明与历史版本（点击展开）</b></summary>
+
+### 横版 4K 壁纸 v1.7 · Kandinsky ImageSR 2.0 原生 1.5× 超分
+
+一条中文提示词生成 16:9 2K 底图，经 `WQ_TransparencyGrade` 通透校正后，用 **Kandinsky ImageSR 2.0 INT8 ConvRot** 单步扩散模型原生 1.5× 直接超分到 3840×2160。相比 v1.3 的 `RealESRGAN 4× → Lanczos 缩小`，不再经历 4× 生成后再重采样平均；v1.7 也不叠加高 alpha 锐化，避免“指标高但皮肤发硬”。
+
+![横版 4K 壁纸 v1.7 成图：暮色海景公寓·黑色缎面裙](assets/examples/wallpaper_4k/hero_v1.7.jpg)
+
+| 对照项 | v1.3（上一稳定） | v1.7（当前主推） |
+|---|---|---|
+| 超分 | RealESRGAN 4× → Lanczos 3840×2160 | Kandinsky ImageSR 2.0 原生 1.5× → 3840×2160 |
+| 超分模型 | `RealESRGAN_x4plus` | `Kandinsky-ImageSR-2.0-INT8-ConvRot` + FLUX `ae.safetensors` |
+| 细节后处理 | 无 | `ColorTransfer`（wavelet / per_frame / 1.0） |
+| 实测耗时 | 258.5s | 234.4s |
+
+**100% 细节对照**（左 2K Lanczos 4K / 右 v1.7 Kandinsky 4K）
+
+![面部 100% 对照](assets/examples/wallpaper_4k/wallpaper_v1.7_cmp_face.jpg)
+
+![右锁骨 100% 对照](assets/examples/wallpaper_4k/wallpaper_v1.7_cmp_clavicle.jpg)
+
+- **结构**：29 节点 / 27 连线 / 5 分组；ComfyUI 0.50.0+ 原生 Kandinsky 节点，无第三方超分节点。
+- **实测（RTX 5060 8GB）**：全流程 234.4s；4K 输出 3840×2160 PNG；相对 2K Lanczos 基线，拉普拉斯 8.027×、梯度 1.482×、高通 1.715×，≥250 高光溢出 0.0005%。
+- **底图与质检**：v1.7 案例重写肩颈均匀漫射光 + 右侧暖灯反射补光 + 双臂自然垂放；底图右锁骨 / 肩颈干净，4K 未放大瑕疵；眼 / 唇 / 发丝 / 皮肤毛孔 / 缎面细织纹自然增强，双手五指正常，无硬边光晕或塑料感。
+- **已知限制**：仅验证 1 组提示词 × 1 个 seed × 1 次完整流程；扩散超分 creativity 建议不超过 6，需 100% 肤质与锁骨检查；8GB 显存单任务运行。
+- **工作流文件**：[qwen_wallpaper_4k_v1.7.json](workflows/qwen_wallpaper_4k_v1.7.json) · 上一稳定版 [v1.3](workflows/qwen_wallpaper_4k_v1.3.json)。
+- 详细说明、参数与完整提示词见 [docs/qwen-wallpaper-4k.md](docs/qwen-wallpaper-4k.md)。
+
+---
 
 ### 人物参考图 · 锁五官换装换景 v1.0（双方案）
 

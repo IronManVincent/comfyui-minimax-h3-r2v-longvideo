@@ -4,6 +4,43 @@
 
 ---
 
+## [壁纸 v1.7] - 2027-01-03
+
+### 版本定位
+
+**Kandinsky ImageSR 2.0 原生 1.5× 超分版**：在 v1.3 的 Qwen-Image 2.1 2K 底图 + `WQ_TransparencyGrade` 通透校正基础上，弃用 `RealESRGAN 4× → Lanczos 缩小`，改用 ComfyUI 0.50.0+ 原生 **Kandinsky ImageSR 2.0 INT8 ConvRot** 单步扩散模型，以原生 1.5× 直接输出 3840×2160；底图提示词同步重写，重点解决肩颈/锁骨受光与手部结构。对应工作流：`workflows/qwen_wallpaper_4k_v1.7.json`（29 节点 / 27 连线 / 5 分组）。
+
+### 核心变化
+
+- **超分链路替换**：`RealESRGAN_x4plus 4× → 10240×5760 → Lanczos 缩 3840×2160` 改为 `ImageScaleBy bicubic 1.5× → SplitImageToTileList 1024 / overlap 256 → VAEEncode（FLUX ae）→ KandinskyImageSRScheduler scale 1.5 / creativity 6 → SamplerCustomAdvanced（euler + ConditioningEmpty + BasicGuider + DisableNoise）→ VAEDecode → ImageMergeTileList 3840×2160 → ColorTransfer（wavelet / per_frame / 1.0）`，避免 4× 生成的高频在缩小时被重采样平均，也不叠加高 alpha 锐化。
+- **新底图提示词**：改为蓝调暮色海景公寓客厅；双臂自然垂放裙侧，肩颈左右对称平展；左前方落地窗冷调漫射主光 + 右侧暖灯与浅色墙面反射补光；负向追加锁骨凹陷 / 锁骨阴影 / 肩部凹陷 / 肩颈不对称 / 手臂扭转 / 缺手 / 手指融合等约束；默认 seed `2027010311`。
+- **保留 2K 底图**：不降到 1080p；1080p 像素少约 44%，脸、锁骨、手部真实信息更少，超分更依赖模型补造。v1.7 保留 2560×1440 底图并只做 1.5× 原生超分，同时保存 2K 底图供质检对照。
+- **依赖变化**：新增 `Kandinsky-ImageSR-2.0-INT8-ConvRot.safetensors`（`models/diffusion_models`）与 FLUX `ae.safetensors`（`models/vae`）；不再需要 `RealESRGAN_x4plus`；需 ComfyUI 0.50.0+ 原生节点，无第三方超分节点。
+- **归档与清理**：根目录保留 v1.7（当前主推）与 v1.3（上一稳定版）；v1.2 移至 `workflows/archive/qwen_wallpaper_4k_v1.2.json`；v1.1 / v1.0 继续保留在归档目录。
+- **预览素材**：新增 `assets/examples/wallpaper_4k/hero_v1.7.jpg`、`wallpaper_v1.7_cmp_face.jpg`、`wallpaper_v1.7_cmp_clavicle.jpg`、`wallpaper_v1.7_cmp_chest.jpg`；保留既有 v1.3 / v1.2 素材。
+
+### 实测（RTX 5060 8GB）
+
+| 测试 | 参数 | 耗时 | 输出 | 结果 |
+|---|---|---:|---|---|
+| 固定底图 Kandinsky A/B | 1.5× c4 / c6 / c8；2.0× c4→缩 4K | 33.1s / 33.1s / 30.1s / 51.1s | 3840×2160 | c6 细节与肤质平衡最佳；c8 纹理发硬 |
+| v1.7 全流程 | 2560×1440 / 40 步 / CFG 1 / seed 2027010311 / Kandinsky 1.5× c6 | **234.4s** | 4K 3840×2160 PNG（约 10.2 MB）+ 2K 2560×1440 PNG | 一次跑通 |
+
+以同一 2K 底图 Lanczos 4K 为基线：拉普拉斯方差 14.652 → 117.607（**8.027×**）；平均梯度 8.4645 → 12.5477（**1.482×**）；高通 std 2.0686 → 3.5474（**1.715×**）；≥250 高光溢出 0.0005%。
+
+100% 分区质检：面部 / 眼部眼神光、虹膜、睫毛、唇纹明显更清楚，皮肤毛孔与细绒毛增强但无脆硬颗粒或塑料感；右锁骨 / 肩颈干净无凹痕；发丝飞丝清晰无白边；胸线饱满、细肩带对称、黑缎细织纹更清楚；双手五指 / 指甲 / 关节正常；海面灯火保持柔和虚化。
+
+### 兼容性与注意事项
+
+- 需 **ComfyUI 0.50.0+**；旧版缺少 `KandinskyImageSRScheduler` / `SplitImageToTileList` / `ImageMergeTileList` / `ColorTransfer`，请先升级。
+- 仍依赖主仓库节点包中的 `WQ_TransparencyGrade`（`nodes/wallpaper_tone.py`）；更新节点包后需重启 ComfyUI。
+- 扩散超分对光滑皮肤仍有轻微脑补风险；`creativity` 建议不超过 6，7–8 容易发硬；不要额外叠加锐化。
+- 底图先天瑕疵超分只会放大，肩颈 / 锁骨 / 手部必须先看 2K 底图；保留 2K 底图输出便于 QC。
+- 本版仅验证 1 组提示词 × 1 个 seed × 1 次完整流程；批量 seed 与多画幅模板仍属路线图；8GB 显存建议单任务运行。
+- 发布素材：`docs/qwen-wallpaper-4k.md`、`assets/examples/wallpaper_4k/hero_v1.7.jpg` 与 3 张 100% 对照图；GitHub Release：`wallpaper-v1.7`。
+
+---
+
 ## [动作迁移 · 参考帧类型开关 v1.21] - 2027-01-01
 
 ### 版本定位
@@ -382,7 +419,7 @@
 
 ---
 
-## [壁纸 v1.3] - 2026-12-26
+## [壁纸 v1.3] - 2026-12-26（已被 v1.7 取代）
 
 ### 版本定位
 

@@ -655,6 +655,86 @@ non_diegetic_music:
 
 ---
 
+## 八、横版 4K 壁纸示例（v1.7 · 暮色海景公寓）
+
+### 基本信息
+
+| 项目 | 内容 |
+|---|---|
+| 工作流 | `workflows/qwen_wallpaper_4k_v1.7.json`（29 节点 / 27 连线 / 5 分组） |
+| 输入 | 中文正向提示词；默认 seed `2027010311` |
+| 中间输出 | 2K 底图 2560×1440 PNG（`Qwen2.1壁纸_16x9_2K_v1.7_base_00001_.png`） |
+| 最终输出 | 4K 成片 3840×2160 PNG（`Qwen2.1壁纸_16x9_4K_v1.7_00001_.png`，约 10.2 MB） |
+| 实测环境 | RTX 5060 8GB / 16GB 内存 / ComfyUI 0.50.0 |
+| 全流程耗时 | 234.4s（3m54s），一次成功 |
+
+![横版 4K 壁纸 v1.7 成图](../assets/examples/wallpaper_4k/hero_v1.7.jpg)
+
+### 模型配置
+
+| 角色 | 模型 | 目录 |
+|---|---|---|
+| 2K 扩散模型 | `qwen_image_2.1_int8_convrot.safetensors` | `models/diffusion_models` |
+| 文本编码器 | `qwen3vl_8b_int8_convrot.safetensors` | `models/text_encoders` |
+| Qwen VAE | `qwen_image_2.1_vae_bf16.safetensors` | `models/vae` |
+| 超分模型 | `Kandinsky-ImageSR-2.0-INT8-ConvRot.safetensors` | `models/diffusion_models` |
+| 超分 VAE | `ae.safetensors`（FLUX） | `models/vae` |
+
+### 生成参数
+
+| 阶段 | 参数 |
+|---|---|
+| 2K 文生图 | 2560×1440 / 40 步 / CFG 1.0 / `euler` / `simple` / seed `2027010311` |
+| 通透校正 | `WQ_TransparencyGrade`：`tone_strength 0.55 / cast_strength 0.55 / soft_fill 0 / protect_skin true` |
+| 预放大 | `ImageScaleBy`：`bicubic` / 1.5× → 3840×2160 |
+| 分块 | `SplitImageToTileList` 1024×1024 / overlap 256；`ImageMergeTileList` 3840×2160 / overlap 256 |
+| Kandinsky 超分 | `KandinskyImageSRScheduler`：scale 1.5 / creativity 6；`euler`；`ConditioningEmpty` + `BasicGuider` + `DisableNoise` + `SamplerCustomAdvanced` |
+| 色彩对齐 | `ColorTransfer`：`wavelet` / `per_frame` / 1.0（参考为 1.5× bicubic 输入） |
+
+### 正向提示词
+
+<details>
+<summary><b>点击展开：正向提示词全文</b></summary>
+
+```text
+一张 16:9 横版 4K 电影感写实人像壁纸，七分身构图；人物位于画面右侧约 40% 区域，左侧留出大面积落地窗暮色海景与天空负空间。18 岁成年东亚少女站在傍晚蓝调时刻的高层海景公寓客厅落地窗前，身体侧向画面左侧约 30°，肩线舒展开阔并自然转向镜头，头轻轻回转向镜头，双眼安静直视镜头，眼神清澈有光，嘴角带着松弛克制的极浅微笑，像被朋友随手抓拍到的一瞬，不刻意摆拍，气质清冷自信、带一点都市夜归的慵懒感。她有一张清冷柔和的鹅蛋脸：细长杏眼、自然野生眉、小巧挺直鼻梁、饱满唇形、淡玫瑰裸色唇釉；乌黑长直发自然披散，一侧发丝别在耳后，几缕细碎发被窗缝微风轻轻吹起，发丝边缘有干净冷暖轮廓光。冷白肌肤通透有血色，水润紧致有胶原蛋白感；真实人像抓拍而非商业精修：五官保留自然轻微不对称，鼻梁与左脸颊有几颗极淡的小痣，面颊有轻微自然血色与肤色不均，唇纹清晰，皮肤保留细小毛孔、细软绒毛和极轻的纹理起伏，眼下有很淡的自然卧蚕与细纹，整体半哑光柔雾底、T 区与额头干爽不油亮，低磨皮未精修，绝无美颜滤镜与塑料感，脸颈肩胸与手臂肤色统一。肩颈线条修长舒展，左右肩对称平展，锁骨平缓自然、肩头与锁骨窝受柔和漫射光照亮，没有凹陷、没有深色阴影或多余折痕；超模身材比例，约八头身，肩线平展，腰肢纤细，胸部饱满圆润挺拔，臀部线条流畅；站姿自然舒展，双腿并排站直、不交叉不交叠，骨盆略向一侧轻顶形成自然 S 曲线，画面下缘裁切在大腿中段、膝盖以下不在画面内。双臂自然垂放在身体两侧、手肘微弯，双手自然放松轻贴裙侧；左右手各一只、五指清楚、互不遮挡；手臂线条纤细流畅，不遮住胸口与腰线。她身穿黑色真丝缎面深 V 吊带修身长裙：左右两条细肩带对称落在双肩、不滑落；深 V 领口开到胸下，胸下立体收腰剪裁与内置半杯束胸托出饱满圆润挺拔的胸型与清晰乳沟，腰部收紧，裙身贴合腰臀曲线自然垂落；缎面高光柔和流动、黑色沉实不发灰。场景是蓝调时刻的高层海景公寓客厅：右侧整面落地窗外是深蓝海面、远处海湾城市的细小灯火与暮色云层；室内右侧一盏暖色落地灯发出柔和琥珀光，地面与玻璃有极淡反光，背景浅景深自然虚化、简洁不杂乱。光影：主光为左前方落地窗透入的柔和暮色天光，中性偏冷、大面积漫反射，均匀照亮面部、颈侧、双肩与锁骨，肩颈转折处保留浅而柔和的立体感；右侧暖色落地灯与室内浅色墙面形成温暖反射补光，轻轻托亮画面右侧肩头与锁骨，不给皮肤染黄；前方极弱中性补光，暗部保留层次；整体略暗调、人物与真实室内环境融为一体，不把脸打平、不像棚拍打光；高光清透克制不过曝，背景海面干净偏蓝灰、暖灯高光干净偏琥珀，肤色冷白通透不灰不青。真实相机定焦手持抓拍，50mm f/2.0、距离约 2.2 米、平视略高约 3°，焦平面在眼睛，背景自然奶油虚化；发丝清晰有自然飞丝与轻微毛躁，真实肤质与面料纹理清楚，自然传感器噪点与极细微 35mm 胶片颗粒，轻微自然暗角；不是商业棚拍、不是美颜滤镜、非塑料肤、非蜡像、非3D渲染、非CG、非油画、非过度锐化；画面中只出现这一位女性，无文字无水印。
+```
+
+</details>
+
+### 负向提示词
+
+```text
+worst quality, low quality, blurry, deformed, bad anatomy, bad hands, extra fingers, missing fingers, extra arms, extra limbs, extra people, watermark, text, logo, signature, border, frame, anime, cartoon, illustration, 3d render, cg, plastic skin, wax skin, doll face, over-retouched, over-smoothed, over-sharpened, oversaturated, blown highlights, crushed shadows, flat lighting, hazy, milky highlights, yellow cast, green cast, dull eyes, blank expression, stiff pose, crossed legs, bare feet, single shoulder strap, slip strap, flat chest, small chest, covered chest, bulky clothing, robe covering chest, mature woman, aged skin, wrinkles, eye bags, tanned skin, beauty filter, airbrushed, perfectly symmetrical face, studio lighting, over-polished, mannequin, waxy skin, synthetic texture, smooth plastic skin, clavicle hollow, sunken collarbone, clavicle shadow, shoulder indentation, deformed clavicle, asymmetrical shoulders, neck strain, harsh shadow on chest, anatomical anomaly, twisted arm, missing hand, fused fingers
+```
+
+### 实测与质检
+
+| 指标 | 2K Lanczos 4K 基线 | v1.7 Kandinsky 1.5× c6 | 倍数 |
+|---|---:|---:|---:|
+| 拉普拉斯方差 | 14.652 | 117.607 | **8.027×** |
+| 平均梯度 | 8.4645 | 12.5477 | **1.482×** |
+| 高通 std | 2.0686 | 3.5474 | **1.715×** |
+| ≥250 高光溢出 | 0.0% | 0.0005% | 无新增溢出 |
+
+**100% 局部对照（左 2K Lanczos 4K / 右 v1.7 Kandinsky 4K）**
+
+![面部 100% 对照](../assets/examples/wallpaper_4k/wallpaper_v1.7_cmp_face.jpg)
+
+![右锁骨 100% 对照](../assets/examples/wallpaper_4k/wallpaper_v1.7_cmp_clavicle.jpg)
+
+![胸线与缎面 100% 对照](../assets/examples/wallpaper_4k/wallpaper_v1.7_cmp_chest.jpg)
+
+### 经验总结
+
+- **2K→4K 不要固定 4× 再缩小**：4× 生成的高频在缩小重采样中被平均；Kandinsky ImageSR 2.0 原生 1.5× 直接到 3840×2160，细节更清楚且肤质自然。
+- **先修底图再超分**：肩颈 / 锁骨阴影、手部结构问题必须在 2K 底图阶段重写提示词或换 seed；超分只会放大瑕疵。
+- **保留 2K 底图输出**：同时保存 2K 与 4K，便于 100% 对照和确认细节增益来自超分而非底图变化。
+- **creativity 6 是平衡点**：c4 略保守，c6 细节明显且自然，c8 肩颈纹理开始发硬；不要额外叠加高 alpha 锐化。
+- **量化 + 100% 目视一起看**：拉普拉斯 8× 只是辅助，仍需逐区检查眼、唇、发丝、锁骨、胸线、双手、面料与背景。
+
+---
+
 ## 相关链接
 
 - [主文档 README](../README.md)
